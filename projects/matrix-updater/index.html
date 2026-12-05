@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Updater Demo</title>
+<meta name="description" content="Interactive recreation of a five-step Office Scripts workflow that prepares and validates a campaign matrix. Fictional data.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE work: an engineering demo, exact and quiet, in the portfolio's own black/white/grey identity
+   IDEA an Excel workbook with an Office Scripts pane: the matrix is cleaned, mapped and validated in front of you
+   PICTURE the spreadsheet itself, cells changing as each script runs, flagged cells inverted
+   COLOUR #090909 ground, #ededed ink, greys; inverted white cells mark problems (no extra hues)
+   TYPE Helvetica Neue stack (as the portfolio), monospace for code and cells
+   LAYOUT laptop: pipeline left, sheet right, log and QA under; phone: title, controls, sheet, pipeline */
+:root{--bg:#090909;--panel:#131313;--ink:#ededed;--mute:#a1a1a1;--dim:#6f6f6f;--line:#2d2d2d;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:13px}
+.top a{text-decoration:none;color:var(--mute)}.top a:hover{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;padding:44px 0 32px;align-items:end}
+.intro h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:500;margin:0}
+.intro h1 span{color:var(--mute)}
+.intro p{color:var(--mute);margin:16px 0 0;max-width:560px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi div{padding:14px 12px 0 0}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.kpi small{color:var(--mute);font-size:12px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<div class="wrap">
+  <nav class="top"><a href="../../#royal">&larr; Gabrielly Balão · Portfolio</a><span style="color:var(--dim)">Fictional data · logic simplified</span></nav>
+  <header class="intro">
+    <div>
+      <h1>Matrix Updater.<br><span>Five scripts, one checked matrix.</span></h1>
+      <p>A recreation of the Excel + Office Scripts workflow I built to prepare and validate a campaign matrix before it feeds email sends. Press <b>Run scripts</b> to watch the raw extract get cleaned, mapped and checked. Press <b>Break the data</b> to plant new errors and see validation catch them.</p>
+    </div>
+    <div class="kpi">
+      <div><b>3–4 h</b><small>manual, per matrix</small></div>
+      <div><b>~5 min</b><small>with the scripts</small></div>
+      <div><b id="kDemo">—</b><small>this demo run</small></div>
+    </div>
+  </header>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--mute)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.clock{margin-left:auto;font:13px var(--mono);color:var(--mute);white-space:nowrap}
+.clock b{color:var(--ink);font-weight:500}
+.main{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:24px;padding:24px 0 12px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.pipe{order:2}}
+</style>
+<div class="wrap">
+  <div class="bar">
+    <button class="btn primary" id="run">Run scripts</button>
+    <button class="btn" id="brk">Break the data</button>
+    <button class="btn" id="rst">Reset</button>
+    <span class="clock">elapsed <b id="clk">0.0 s</b> · <span id="cnt"></span></span>
+  </div>
+  <div class="main">
+
+<style>
+.pipe{display:grid;gap:8px}
+.step{border:1px solid var(--line);background:var(--panel)}
+.step .h{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.step .n{width:28px;height:28px;border:1px solid var(--line);display:grid;place-items:center;font:12px var(--mono);color:var(--mute)}
+.step.run .n{border-color:var(--ink);color:var(--ink)}
+.step.done .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step h3{margin:0;font-size:15px;font-weight:600}
+.step p{margin:0;font-size:12.5px;color:var(--mute)}
+.step .st{font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.step.done .st{color:var(--ink)}
+.prog{height:2px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s linear}
+.step details{border-top:1px solid var(--line)}
+.step summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--mute);list-style:none;min-height:36px}
+.step summary::before{content:"+ "}
+.step details[open] summary::before{content:"– "}
+.step pre{margin:0;padding:12px 14px;font:11.5px/1.6 var(--mono);color:#cfcfcf;background:#0d0d0d;overflow-x:auto;border-top:1px solid var(--line)}
+</style>
+    <aside class="pipe" id="pipe" aria-label="Office Scripts pipeline"></aside>
+
+<style>
+.sheetbox{border:1px solid var(--line);background:var(--panel)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);font-size:12.5px;overflow-x:auto}
+.tabs span{padding:9px 14px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tabs span.on{color:var(--ink);background:var(--bg)}
+.sheet{max-height:520px;overflow:auto}
+table{border-collapse:collapse;font:12px/1.4 var(--mono);width:100%}
+th,td{border-right:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;padding:6px 9px;white-space:nowrap;text-align:left}
+thead th{position:sticky;top:0;background:#1a1a1a;color:var(--mute);font-weight:500;z-index:2}
+td.rn,th.rn{color:var(--dim);text-align:right;background:#111;position:sticky;left:0;z-index:1}
+thead th.rn{z-index:3}
+td.chg{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:#5a5a5a;color:#fff}100%{background:transparent}}
+td.bad{background:var(--ink);color:var(--bg);font-weight:600}
+td.bad::after{content:" !"}
+tr.out td:not(.rn){color:var(--dim)}
+tr.hit td{outline:1px solid var(--ink);outline-offset:-1px}
+.tag{display:inline-block;padding:0 6px;border:1px solid var(--line);font-size:11px}
+.tag.ok{border-color:var(--mute);color:var(--ink)}
+.tag.chk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+    <section aria-label="Workbook">
+      <div class="sheetbox">
+        <div class="tabs"><span class="on" id="tabM">Matrix</span><span id="tabU">Upload ready</span><span id="tabR">Needs review</span><span>Lookups</span></div>
+        <div class="sheet" id="sheet"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 0 40px}
+.panel{border:1px solid var(--line);background:var(--panel);padding:16px 18px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:600}
+.log{font:12px/1.7 var(--mono);color:#cfcfcf;max-height:230px;overflow:auto;margin:0}
+.log span{color:var(--dim)}
+.qa{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.qa li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qa li b{font-weight:500;white-space:nowrap}
+.qa .rows{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.qa .rows button{border:1px solid var(--line);background:transparent;font:11.5px var(--mono);padding:3px 8px;min-height:30px;cursor:pointer}
+.qa .rows button:hover{border-color:var(--ink)}
+.empty{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:760px){.under{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap under">
+  <section class="panel"><h2>Run log</h2><pre class="log" id="log"><span>Waiting. Press Run scripts.</span></pre></section>
+  <section class="panel"><h2>QA report</h2><div id="qa"><p class="empty">Validation results appear after script 4.</p></div></section>
+</div>
+
+<style>
+.notes{border-top:1px solid var(--line);padding:40px 0 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.notes h2{font-size:18px;font-weight:600;margin:0 0 8px}
+.notes p{color:var(--mute);margin:0;font-size:14.5px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap notes">
+  <div><h2>What I built</h2><p>A sequence of five TypeScript Office Scripts that turn a raw campaign extract into an upload-ready matrix: import, normalise, map offer codes from lookup tables, validate, and export. I wrote it with AI assistance and verified every step against manual output.</p></div>
+  <div><h2>How I tested it</h2><p>I ran the scripts against matrices I had prepared by hand and compared them cell by cell. In one reported test, 29,325 of 29,325 rows matched. Validation flags anything it can't resolve, so a person reviews it instead of the error reaching a send.</p></div>
+  <div><h2>Why it mattered</h2><p>The matrix used to take 3–4 hours of manual work per campaign, with roughly 52 campaigns a year. Cutting it to about five minutes moved that time into earlier QA. Timings and volume are approximate, as reported.</p></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const SEG = {Caribbean:"CAR",Europe:"EUR",Alaska:"ALK",Bahamas:"BAH",Mexico:"MEX"};
+const PROD = {"Wi-Fi":"WIFI",Dining:"DINE",Excursions:"SHORE",Photo:"PHOTO",Spa:"SPA",Beverage:"BEV"};
+const SHIPS = ["SOL","AUR","MER","TID","HAL"];
+const RAWH = ["camp_id","seg","prod","offer_cd","disc","start_dt","end_dt","ship"];
+const H = ["Campaign","Segment","Product","Offer code","Discount","Start","End","Ship"];
+const F = ["camp","seg","prod","offer","disc","start","end","ship"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+function messyDate(y, m, d){
+  const f = Math.floor(rnd() * 4);
+  if (f === 0) return `${m}/${d}/${y}`;
+  if (f === 1) return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  if (f === 2) return `${MON[m-1]} ${d}, ${y}`;
+  return `${d}-${MON[m-1]}-${String(y).slice(2)}`;
+}
+function messyCase(s){ const f = Math.floor(rnd()*4); return f===0 ? ` ${s.toLowerCase()}` : f===1 ? s.toUpperCase() : f===2 ? `${s}  ` : s; }
+
+function makeRows(){
+  seed = 7; const rows = []; const segs = Object.keys(SEG), prods = Object.keys(PROD);
+  for (let i = 0; i < 240; i++){
+    const seg = segs[i % 5], prod = prods[Math.floor(i / 5) % 6], drop = 1 + Math.floor(i / 30);
+    const d0 = 1 + Math.floor(rnd() * 3), disc = pick([20,25,30,35,40,45,50]);
+    rows.push({camp:`FS12-D${String(drop).padStart(2,"0")}`, seg:messyCase(seg), prod,
+      offer: rnd() < .55 ? "" : `${PROD[prod]}-${SEG[seg]}`,
+      disc: rnd() < .5 ? `${disc} %` : String(disc/100), start:messyDate(2026,12,d0), end:messyDate(2026,12,d0+7+Math.floor(rnd()*3)),
+      ship: rnd() < .3 ? pick(SHIPS).toLowerCase() : pick(SHIPS)});
+  }
+  rows[17] = {...rows[16]};
+  rows[41].seg = "carribean";
+  rows[88].end = "Dec 1, 2026"; rows[88].start = "12/9/2026";
+  rows[133].disc = "70 %";
+  rows[190].ship = "";
+  return rows;
+}
+
+const BREAKS = [
+  ["a duplicate row", r => { const i = 1 + Math.floor(rnd() * (r.length-1)); r[i] = {...r[i-1]}; return i; }],
+  ["an end date before its start date", r => { const i = Math.floor(rnd()*r.length); r[i].start = "12/12/2026"; r[i].end = "12/2/2026"; return i; }],
+  ["a discount over the 50% cap", r => { const i = Math.floor(rnd()*r.length); r[i].disc = "65 %"; return i; }],
+  ["a segment typo", r => { const i = Math.floor(rnd()*r.length); r[i].seg = "Alsaka"; r[i].offer = ""; return i; }],
+  ["a missing ship code", r => { const i = Math.floor(rnd()*r.length); r[i].ship = " "; return i; }],
+  ["an unreadable date", r => { const i = Math.floor(rnd()*r.length); r[i].start = "TBD"; return i; }]
+];
+
+function parseDate(s){
+  s = String(s).trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return s;
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return `${m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;
+  if ((m = s.match(/^([A-Za-z]{3}) (\d{1,2}), (\d{4})$/))) return `${m[3]}-${String(MON.indexOf(m[1])+1).padStart(2,"0")}-${m[2].padStart(2,"0")}`;
+  if ((m = s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2})$/))) return `20${m[3]}-${String(MON.indexOf(m[2])+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return s;
+}
+const title = s => s.trim().toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+
+const STEPS = [
+  {name:"Import", desc:"Pull the extract into the Matrix sheet and standardise headers.",
+   code:`function main(workbook: ExcelScript.Workbook) {
+  const src = workbook.getWorksheet("Extract");
+  const dst = workbook.getWorksheet("Matrix");
+  const values = src.getUsedRange().getValues();
+  const headers = values[0].map(h => HEADER_MAP[String(h).trim()] ?? h);
+  const body = values.slice(1).map(r => r.map(v =>
+    typeof v === "string" ? v.trim() : v));
+  dst.getRange("A1").getResizedRange(body.length, headers.length - 1)
+     .setValues([headers, ...body]);
+}`,
+   run(S){ let n = 0; S.headers = H; S.rows.forEach((r,i) => F.forEach(f => { const t = String(r[f]).trim(); if (t !== r[f]) { r[f] = t; S.chg.add(i+":"+f); n++; } }));
+     return [`Imported ${S.rows.length} rows from Extract`, `Standardised ${H.length} headers`, `Trimmed whitespace in ${n} cells`]; }},
+  {name:"Normalize", desc:"One format for dates, discounts, segments and ship codes.",
+   code:`const toIso = (v: string | number): string => {
+  if (typeof v === "number") return excelSerialToIso(v);
+  for (const p of DATE_PATTERNS) {
+    const m = p.re.exec(v.trim());
+    if (m) return p.toIso(m);
+  }
+  return v; // left as-is, Validate will flag it
+};
+row[DISC] = pct(row[DISC]);        // "35 %" or 0.35 -> 35
+row[SEG]  = titleCase(row[SEG]);   // " caribbean" -> "Caribbean"
+row[SHIP] = String(row[SHIP]).toUpperCase();`,
+   run(S){ let d=0,p=0,c=0; S.rows.forEach((r,i) => {
+       const set = (f,v,k) => { if (v !== r[f]) { r[f] = v; S.chg.add(i+":"+f); k(); } };
+       set("start", parseDate(r.start), () => d++); set("end", parseDate(r.end), () => d++);
+       const n = parseFloat(String(r.disc).replace("%","")); if (!isNaN(n)) set("disc", (n <= 1 ? Math.round(n*100) : Math.round(n)) + "%", () => p++);
+       set("seg", r.seg ? title(r.seg) : r.seg, () => c++); set("ship", r.ship.toUpperCase(), () => c++); });
+     return [`Converted ${d} dates to ISO 8601`, `Normalised ${p} discounts to whole percentages`, `Fixed casing in ${c} segment and ship cells`]; }},
+  {name:"Map", desc:"Fill missing offer codes from the product × segment lookup.",
+   code:`const lookup = new Map<string, string>(
+  workbook.getWorksheet("Lookups").getUsedRange().getValues()
+    .slice(1).map(([prod, seg, code]) => [\`\${prod}|\${seg}\`, String(code)])
+);
+for (const row of rows) {
+  if (!row[OFFER]) {
+    row[OFFER] = lookup.get(\`\${row[PROD]}|\${row[SEG]}\`) ?? "";
+  }
+}`,
+   run(S){ let n=0,miss=0; S.rows.forEach((r,i) => { if (!r.offer) { const c = SEG[r.seg] && PROD[r.prod] ? `${PROD[r.prod]}-${SEG[r.seg]}` : ""; if (c) { r.offer = c; S.chg.add(i+":offer"); n++; } else miss++; } });
+     return [`Mapped ${n} offer codes from Lookups`, miss ? `${miss} row(s) had no lookup match, left blank for Validate` : "Every row matched a lookup entry"]; }},
+  {name:"Validate", desc:"Required fields, known codes, date order, discount cap, duplicates.",
+   code:`const issues: Issue[] = [];
+rows.forEach((r, i) => {
+  REQUIRED.forEach(c => { if (!r[c]) issues.push({ i, c, rule: "Missing value" }); });
+  if (!VALID_SEGMENTS.has(r[SEG])) issues.push({ i, c: SEG, rule: "Unknown segment" });
+  if (!isIso(r[START]) || !isIso(r[END])) issues.push({ i, c: START, rule: "Unreadable date" });
+  else if (r[END] < r[START]) issues.push({ i, c: END, rule: "End before start" });
+  if (r[DISC] > 50) issues.push({ i, c: DISC, rule: "Over discount cap" });
+  const key = [r[CAMP], r[SEG], r[PROD]].join("|");
+  if (seen.has(key)) issues.push({ i, c: CAMP, rule: "Duplicate row" });
+  seen.add(key);
+});
+writeQaReport(workbook, issues);`,
+   run(S){ const seen = new Set(), add = (i,f,rule) => { (S.issues[rule] ??= []).push(i); S.bad.add(i+":"+f); };
+     S.issues = {}; S.bad = new Set();
+     S.rows.forEach((r,i) => {
+       ["camp","seg","prod","start","end","ship"].forEach(f => { if (!String(r[f]).trim()) add(i,f,"Missing value"); });
+       if (r.seg && !SEG[r.seg]) add(i,"seg","Unknown segment");
+       if (r.seg && SEG[r.seg] && !r.offer) add(i,"offer","Missing offer code");
+       const iso = /^\d{4}-\d{2}-\d{2}$/;
+       if (!iso.test(r.start) || !iso.test(r.end)) add(i, iso.test(r.start) ? "end" : "start", "Unreadable date");
+       else if (r.end < r.start) add(i,"end","End before start");
+       if (parseInt(r.disc) > 50) add(i,"disc","Over discount cap");
+       const k = [r.camp,r.seg,r.prod].join("|"); if (seen.has(k)) add(i,"camp","Duplicate row"); seen.add(k);
+     });
+     S.flagged = new Set(Object.values(S.issues).flat());
+     S.status = true;
+     return [`Checked ${S.rows.length} rows against 6 rules`, `${S.flagged.size} row(s) flagged for review`, `${S.rows.length - S.flagged.size} row(s) passed every check`]; }},
+  {name:"Export", desc:"Split clean rows into Upload ready and flagged rows into Needs review.",
+   code:`const ready = rows.filter((_, i) => !flagged.has(i));
+const review = rows.filter((_, i) => flagged.has(i));
+writeSheet(workbook, "Upload ready", [HEADERS, ...ready]);
+writeSheet(workbook, "Needs review", [[...HEADERS, "Issue"], ...review]);
+console.log(\`\${ready.length} ready, \${review.length} to review\`);`,
+   run(S){ S.exported = true; $("tabU").textContent = `Upload ready (${S.rows.length - S.flagged.size})`; $("tabR").textContent = `Needs review (${S.flagged.size})`;
+     return [`Wrote ${S.rows.length - S.flagged.size} rows to Upload ready`, `Wrote ${S.flagged.size} rows to Needs review`, "Matrix ready for upload"]; }}
+];
+
+let S, BASE = [], busy = false, t0 = 0, tick = null;
+const clone = a => a.map(r => ({...r}));
+function fresh(rows){ S = {rows, headers:RAWH, chg:new Set(), bad:new Set(), issues:null, flagged:new Set(), status:false, exported:false, done:0};
+  $("tabU").textContent = "Upload ready"; $("tabR").textContent = "Needs review"; }
+
+function renderPipe(cur){
+  $("pipe").innerHTML = STEPS.map((s,i) => {
+    const cls = i < S.done ? "done" : i === cur ? "run" : "";
+    const st = i < S.done ? "done" : i === cur ? "running" : "idle";
+    return `<div class="step ${cls}"><div class="h"><span class="n">${i+1}</span><div><h3>${s.name}</h3><p>${s.desc}</p></div><span class="st">${st}</span></div><div class="prog"><i id="pg${i}" style="width:${i < S.done ? 100 : 0}%"></i></div><details><summary>View code</summary><pre>${s.code.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre></details></div>`;
+  }).join("");
+}
+
+function renderSheet(){
+  const head = `<tr><th class="rn">#</th>${S.headers.map(h => `<th>${h}</th>`).join("")}${S.status ? "<th>Status</th>" : ""}</tr>`;
+  const body = S.rows.map((r,i) => {
+    const out = S.exported && S.flagged.has(i);
+    const cells = F.map(f => { const k = i+":"+f; const c = [S.chg.has(k) ? "chg" : "", S.bad.has(k) ? "bad" : ""].join(" ").trim(); const v = String(r[f]).replace(/ /g,"·"); return `<td${c ? ` class="${c}"` : ""}>${v === "" ? "&nbsp;" : v.replace(/</g,"&lt;")}</td>`; }).join("");
+    const st = S.status ? `<td><span class="tag ${S.flagged.has(i) ? "chk" : "ok"}">${S.flagged.has(i) ? "Check" : "OK"}</span></td>` : "";
+    return `<tr id="r${i}"${out ? ' class="out"' : ""}><td class="rn">${i+2}</td>${cells}${st}</tr>`;
+  }).join("");
+  $("sheet").innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  $("cnt").textContent = `${S.rows.length} rows`;
+}
+
+function renderQA(){
+  if (!S.issues) { $("qa").innerHTML = '<p class="empty">Validation results appear after script 4.</p>'; return; }
+  const ks = Object.keys(S.issues);
+  $("qa").innerHTML = ks.length ? `<ul class="qa">${ks.map(k => `<li><span>${k}</span><b>${S.issues[k].length} row(s)</b><div class="rows">${[...new Set(S.issues[k])].map(i => `<button data-r="${i}">row ${i+2}</button>`).join("")}</div></li>`).join("")}</ul>` : '<p class="empty">No issues. Every row passed.</p>';
+}
+
+function log(lines){ const el = $("log"); if (el.dataset.fresh !== "1") { el.innerHTML = ""; el.dataset.fresh = "1"; }
+  const ts = ((performance.now() - t0)/1000).toFixed(1).padStart(5," ");
+  el.innerHTML += lines.map(l => `<span>${ts}s</span>  ${l.replace(/</g,"&lt;")}\n`).join(""); el.scrollTop = el.scrollHeight; }
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function runAll(){
+  if (busy) return; busy = true; [$("run"),$("brk"),$("rst")].forEach(b => b.disabled = true);
+  if (S.done) fresh(clone(BASE));
+  $("log").dataset.fresh = "0"; t0 = performance.now();
+  tick = setInterval(() => { $("clk").textContent = ((performance.now()-t0)/1000).toFixed(1) + " s"; }, 100);
+  for (let i = 0; i < STEPS.length; i++){
+    renderPipe(i); await wait(30); const pg = $("pg"+i); if (pg) pg.style.width = "100%";
+    log([`▶ Script ${i+1}: ${STEPS[i].name}`]); await wait(900);
+    S.chg = new Set(); const out = STEPS[i].run(S); S.done = i+1;
+    renderSheet(); renderQA(); log(out.map(l => "  " + l)); await wait(350);
+  }
+  renderPipe(-1); clearInterval(tick);
+  const secs = ((performance.now()-t0)/1000).toFixed(1); $("clk").textContent = secs + " s"; $("kDemo").textContent = secs + " s";
+  log([`✓ Done in ${secs}s on ${S.rows.length} fictional rows`]);
+  busy = false; [$("run"),$("brk"),$("rst")].forEach(b => b.disabled = false); $("run").textContent = "Run again";
+}
+
+function reset(){ BASE = makeRows(); fresh(clone(BASE));
+  renderPipe(-1); renderSheet(); renderQA(); $("run").textContent = "Run scripts"; $("clk").textContent = "0.0 s";
+  $("log").innerHTML = "<span>Raw extract loaded: messy dates, casing, blanks and 5 planted errors. Press Run scripts.</span>"; $("log").dataset.fresh = "0"; }
+
+function breakData(){
+  if (busy) return; const base = clone(BASE);
+  seed = (Date.now() % 100000) + 11; const picks = [], used = new Set();
+  while (picks.length < 3) { const b = Math.floor(rnd() * BREAKS.length); if (!used.has(b)) { used.add(b); picks.push(BREAKS[b]); } }
+  const rowsHit = picks.map(([label, fn]) => [label, fn(base)]);
+  BASE = base; fresh(clone(BASE));
+  renderPipe(-1); renderSheet(); renderQA(); $("run").textContent = "Run scripts";
+  $("log").dataset.fresh = "0";
+  $("log").innerHTML = `<span>Planted ${rowsHit.map(([l,i]) => `${l} (row ${i+2})`).join(", ")}. Run the scripts to see if Validate catches them.</span>`;
+  rowsHit.forEach(([,i]) => { const tr = $("r"+i); if (tr) tr.classList.add("hit"); });
+}
+
+$("run").addEventListener("click", runAll);
+$("brk").addEventListener("click", breakData);
+$("rst").addEventListener("click", reset);
+$("qa").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; const tr = $("r"+b.dataset.r); if (!tr) return;
+  document.querySelectorAll("tr.hit").forEach(t => t.classList.remove("hit")); tr.classList.add("hit");
+  const box = $("sheet"); box.scrollTo({top: tr.offsetTop - 40, behavior:"smooth"}); box.scrollIntoView({block:"nearest", behavior:"smooth"}); });
+reset();
+}
+</script>
+</body>
+</html>

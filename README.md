@@ -1,6 +1,6 @@
 # Gabrielly Balão — Professional Portfolio
 
-English-language portfolio for Gabrielly de Oliveira Balão, focused on CRM & Marketing Operations, B2B Growth Strategy and Customer Lifecycle.
+English-language portfolio for Gabrielly de Oliveira Balão, CRM & Lifecycle Engineer: Salesforce Marketing Cloud, lifecycle email and journeys, automation and AI-assisted development. Built to show work that hiring teams can open and try.
 
 Live site: https://gygaty.github.io/
 
@@ -24,21 +24,23 @@ GitHub's official instructions: https://docs.github.com/en/pages/getting-started
 
 ## Visual direction
 
-Permanent dark theme (no switch), entirely sans-serif, and strictly black, white and grey. A narrower desktop column, original thin-line SVG icons and conceptual process diagrams make the same case content more visual. The design uses restrained navigation, generous spacing and clear typography, with Zara, Chanel and Apple as references rather than copied branding.
+Permanent dark theme (no switch), entirely sans-serif, and strictly black, white and grey; inverted white blocks mark what matters. The page leads with proof: large figures from the CV, then interactive demos with live miniatures, an approach section, experience with numbers, AI workflow and toolbox. The design uses restrained navigation, generous spacing and clear typography, with Zara, Chanel and Apple as references rather than copied branding.
 
 ## Editing
 
 - `index.html`: English copy, case studies, contact information and page metadata.
 - `assets/style.css`: Responsive design, reduced-motion support and print layout.
+- `assets/Gabrielly_Balao_CV.pdf`: Downloadable CV linked from the header, hero and contact.
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
 - `assets/favicon.svg`: Original typographic favicon.
-- `projects/dynamic-email-proof/`: Standalone interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers), linked from the SFMC execution card.
+- `projects/dynamic-email-proof/`: Interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers).
+- `projects/matrix-updater/`: Interactive recreation of the five-step Office Scripts workflow that prepares and validates a campaign matrix (fictional data, simplified logic).
 
 No analytics, cookies, forms, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.
 
 ## Evidence boundaries
 
-Case content comes from the owner's supplied project descriptions. The Matrix timing (3–4 hours to approximately 5 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The EuNerd diagram is explicitly conceptual. The dynamic email proof is a recreation with a fictional brand and sample data; it reproduces no company template, assets, code or customer data.
+Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. The Matrix timing (3–4 hours to approximately 5 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
 
 ## Ownership
 

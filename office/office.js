@@ -239,10 +239,10 @@ async function build(){
   add(B(.36, .07, .05), M({ map: canvasTex(256, 52, (g, w, h) => { g.fillStyle = "#c9a46a"; g.fillRect(0, 0, w, h); g.fillStyle = "#21160a"; g.font = "26px Anton"; g.textBaseline = "middle"; g.fillText("G. BALÃO · LIFECYCLE", 12, h / 2 + 2); }), metalness: .5, roughness: .35 }), 0, .83, -1.16, null, { rx: -.35 });
   // framed portrait on the desk
   { const fr = new THREE.Group(); fr.position.set(-.62, .795, -1.3); fr.rotation.set(-.12, .45, 0); scene.add(fr);
-    add(B(.17, .21, .015), M({ color: "#c9a46a", metalness: .8, roughness: .3 }), 0, .105, 0, fr);
+    add(B(.17, .215, .015), M({ color: "#c9a46a", metalness: .8, roughness: .3 }), 0, .108, 0, fr);
     add(B(.02, .12, .015), M({ color: "#2a1a10" }), 0, .06, -.05, fr, { rx: .5 });
     const photoTex = new THREE.TextureLoader().load("../assets/img/gabrielly-balao.jpg", t => { t.colorSpace = THREE.SRGBColorSpace; });
-    add(new THREE.PlaneGeometry(.14, .168), M({ map: photoTex, roughness: .5 }), 0, .105, .009, fr, { cast: false }); }
+    add(new THREE.PlaneGeometry(.14, .175), M({ map: photoTex, roughness: .5 }), 0, .108, .009, fr, { cast: false }); }
   const lamp = new THREE.Group(); lamp.position.set(1.0, .795, -1.95); scene.add(lamp);
   add(C(.09, .1, .03), M({ color: "#c9a46a", metalness: .8, roughness: .3 }), 0, 0, 0, lamp); add(C(.012, .012, .42), M({ color: "#c9a46a", metalness: .8, roughness: .3 }), 0, .21, 0, lamp);
   add(C(.09, .17, .2, 24), M({ color: "#2f6f73", roughness: .5, side: THREE.DoubleSide }), 0, .46, 0, lamp, { cast: false });

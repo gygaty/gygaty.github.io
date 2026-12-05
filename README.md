@@ -34,13 +34,13 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
 - `assets/favicon.svg`: Original typographic favicon.
 - `projects/dynamic-email-proof/`: Interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers).
-- `projects/matrix-updater/`: Interactive recreation of the five-step Office Scripts workflow that prepares and validates a campaign matrix (fictional data, simplified logic).
+- `projects/matrix-updater/`: Interactive recreation of the Office Scripts workflow (four standard scripts plus an on-demand one for new categories) that prepares and validates weekly campaign data (fictional data, simplified logic).
 
 No analytics, cookies, forms, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.
 
 ## Evidence boundaries
 
-Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. The Matrix timing (3–4 hours to approximately 5 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
+Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. The Matrix timing (3–4 hours to approximately 10 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
 
 ## Ownership
 

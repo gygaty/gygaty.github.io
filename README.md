@@ -1,6 +1,6 @@
 # Gabrielly Balão — Professional Portfolio
 
-English-language portfolio for Gabrielly de Oliveira Balão, CRM & Lifecycle Engineer: Salesforce Marketing Cloud, lifecycle email and journeys, automation and AI-assisted development. Built to show work that hiring teams can open and try.
+English-language portfolio for Gabrielly de Oliveira Balão, CRM & Marketing Operations: Salesforce Marketing Cloud, lifecycle email and journeys, automation and AI-assisted development. Built to show work that hiring teams can open and try.
 
 Live site: https://gygaty.github.io/
 

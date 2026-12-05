@@ -14,7 +14,7 @@ An interactive recreation of a personalised pre-cruise flash-sale email that I b
 | Onboard credit banner | Shown only when the guest's remaining onboard credit is $50.00 or more |
 | Rewards card offer | Shown only when the guest is not in the cardholder data extension (30,000 points = $300 onboard credit) |
 | Countdown | Days from the send date to the sail date |
-| Loyalty status | Badge from the loyalty tier, with a fallback for guests who have none |
+| Loyalty status | Badge from the loyalty tier, with a default badge for guests who have none |
 
 The side panel names the rule behind each module and shows an AMPscript-style snippet of how it is built. You can also switch between Desktop and Mobile, turn cardholder status on or off, and move the onboard credit balance to watch the email change.
 

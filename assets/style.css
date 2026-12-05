@@ -186,6 +186,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .earlier li b { color: var(--ink); font-weight: 500; }
 @media (max-width: 900px) { .xp article { grid-template-columns: minmax(0, 1fr); gap: 12px; } .xp .proof { border-left: 0; padding-left: 0; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); } .earlier { grid-template-columns: minmax(0, 1fr); gap: 12px; } .earlier ul { grid-template-columns: minmax(0, 1fr); } }
 
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; border-top: 1px solid var(--line); padding-top: clamp(32px, 4vw, 48px); }
+.about img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 863; object-fit: cover; border: 1px solid var(--line); }
+.about h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.035em; font-weight: 500; margin-bottom: 18px; text-wrap: balance; }
+.about h2 span { color: var(--muted); }
+.about p { color: var(--muted); max-width: 560px; font-size: 17px; margin-top: 10px; }
+@media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } .about img { max-width: 260px; } }
+
 /* AI + toolbox */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .box { border: 1px solid var(--line); background: var(--panel); padding: 26px; }

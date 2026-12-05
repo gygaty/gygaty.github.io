@@ -32,12 +32,13 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 - `assets/style.css`: Responsive design, reduced-motion support and print layout.
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
 - `assets/favicon.svg`: Original typographic favicon.
+- `projects/dynamic-email-proof/`: Standalone interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers), linked from the SFMC execution card.
 
 No analytics, cookies, forms, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.
 
 ## Evidence boundaries
 
-Case content comes from the owner's supplied project descriptions. The Matrix timing (3–4 hours to approximately 5 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The EuNerd diagram is explicitly conceptual.
+Case content comes from the owner's supplied project descriptions. The Matrix timing (3–4 hours to approximately 5 minutes) is approximate. The 29,325 / 29,325 row figure reflects one reported test. Approximately 52 annual campaigns is an estimate. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The EuNerd diagram is explicitly conceptual. The dynamic email proof is a recreation with a fictional brand and sample data; it reproduces no company template, assets, code or customer data.
 
 ## Ownership
 

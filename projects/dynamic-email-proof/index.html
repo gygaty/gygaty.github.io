@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic FS Email Proof</title>
+<meta name="description" content="Interactive recreation of a personalised pre-cruise flash-sale email built in Salesforce Marketing Cloud. Fictional brand and data.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE work: a QA proof viewer, precise and calm, with the email itself as the showpiece
+   IDEA an email testing proof (inbox header, device toggle, subscriber data) for one personalised flash-sale send
+   PICTURE the rendered email in its device frame, re-rendering per passenger
+   COLOUR viewer canvas grey; email in deep night-sea #0b2236 with cyan CTA #2ec4f1 and coral offer text #ff6f7d
+   TYPE Helvetica Neue stack, matching the portfolio (no external fonts)
+   LAYOUT laptop: controls left, email centre, logic right; 720px: email then panels in two columns; phone: title, email, controls */
+:root{color-scheme:light dark;--bg:light-dark(#e7eaee,#14171b);--panel:light-dark(#ffffff,#1d2126);--ink:light-dark(#141a21,#e8ecf0);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#d5dae0,#2c3238);--ok:light-dark(#0f7a4a,#46c98b);--off:light-dark(#9a3b2f,#ef8c7c);--acc:light-dark(#0b6e99,#5cc8f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px max(3vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+.back{color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}.back:hover{color:var(--ink)}
+.top h1{font-size:clamp(20px,2.4vw,26px);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.top .sub{color:var(--mute);font-size:13px;flex-basis:100%}
+.dev{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dev button{border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:40px;cursor:pointer}
+.dev button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+</style>
+<header class="top">
+  <a class="back" href="../../#royal">&larr; Portfolio</a>
+  <h1>D29 · Cyber Week flash sale</h1>
+  <span class="pill">Ready for review</span>
+  <div class="dev" role="group" aria-label="Device">
+    <button id="dDesk" aria-pressed="true">Desktop</button>
+    <button id="dMob" aria-pressed="false">Mobile</button>
+  </div>
+  <p class="sub">Portfolio recreation of a personalised pre-cruise flash-sale email. Brand, passengers and offers are fictional.</p>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr) minmax(240px,320px);gap:20px;padding:20px max(3vw,16px) 40px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:17px;font-weight:600;margin-bottom:10px}
+.ppl{display:grid;gap:8px}
+.ppl button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ppl button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ppl .av{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;font-size:13px}
+.ppl small{color:var(--mute)}
+.ctl{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sw input{appearance:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--acc)}
+.sw input:checked::after{transform:translateX(20px)}
+.rng label{display:flex;justify-content:space-between}
+.rng b{white-space:nowrap}
+.rng input{width:100%;accent-color:var(--acc);height:30px}
+.attr{width:100%;border-collapse:collapse;font-size:13px}
+.attr td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.attr td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
+.attr td:last-child{text-align:right;overflow-wrap:anywhere}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage{grid-column:1/-1;order:-1}}
+@media(max-width:640px){.wrap{grid-template-columns:minmax(0,1fr);padding-inline:12px}}
+</style>
+<main class="wrap">
+  <aside class="card">
+    <h2>Subscriber preview</h2>
+    <div class="ppl" id="ppl"></div>
+    <div class="ctl">
+      <div class="sw"><span>Rewards cardholder</span><input type="checkbox" id="cCard" aria-label="Rewards cardholder"></div>
+      <div class="rng"><label for="cObc"><span>Onboard credit balance</span><b id="vObc"></b></label><input type="range" id="cObc" min="0" max="250" step="5"></div>
+      <button id="reset" class="resetb">Reset to passenger data</button>
+    </div>
+    <table class="attr" id="attr" style="margin-top:14px"></table>
+  </aside>
+
+<style>
+.stage{display:grid;justify-items:center;gap:12px}
+.inbox{width:min(100%,640px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.inbox .lg{grid-row:span 3;width:40px;height:40px;border-radius:10px;background:#0b2236;display:grid;place-items:center}
+.inbox b{font-weight:600}
+.inbox .s{font-weight:600;font-size:15px}
+.inbox .p{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame{width:min(100%,640px);transition:width .35s ease;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.12);container-type:inline-size;background:#0a1622}
+.frame.mob{width:min(100%,390px);border:10px solid #111;border-radius:34px}
+.resetb{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:40px;cursor:pointer}
+</style>
+  <section class="stage" aria-label="Rendered email">
+    <div class="inbox">
+      <div class="lg"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 15c3 3 15 3 18 0l-2 4H5z" fill="#2ec4f1"/><path d="M12 3v10M12 4l6 8h-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div><b>Lumara Cruises</b> <span style="color:var(--mute)">&lt;offers@lumara-cruises.example&gt;</span></div>
+      <div class="s" id="subj"></div>
+      <div class="p" id="pre"></div>
+    </div>
+    <div class="frame" id="frame"><div id="email"></div></div>
+  </section>
+
+<style>
+.rules{display:grid;gap:10px}
+.rule{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rule h3{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.rule h3 span{font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+.rule .on{color:var(--ok)}.rule .no{color:var(--off)}
+.rule p{margin:4px 0 6px;color:var(--mute);font-size:13px}
+.rule pre{margin:0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);font:12px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+</style>
+  <aside class="card">
+    <h2>Rendering logic</h2>
+    <div class="rules" id="rules"></div>
+  </aside>
+</main>
+
+<style>
+/* email styles, scoped */
+.em{font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;color:#eef4fa;background:#0a1622;max-width:600px;margin:0 auto}
+.em a{color:inherit}
+.em .bar{display:flex;justify-content:space-between;padding:10px 20px;font-size:12px;color:#9fb6c9;background:#071019}
+.em .hero{position:relative;background:#0b2236}
+.em .hero svg{display:block;width:100%;height:auto}
+.em .htxt{position:absolute;inset:0;display:grid;align-content:start;justify-items:center;text-align:center;padding:26px 24px 0}
+.em .brand{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.18em;color:#cfeaf8}
+.em .ht{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(26px,7cqi,40px);line-height:1.05;margin-top:12px;text-wrap:balance}
+.em .hs{margin-top:8px;font-size:15px;color:#d7e7f3}
+.em .obc{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 20px;background:linear-gradient(90deg,#ffd166,#ffb347);color:#1c1405;font-weight:700;text-align:center}
+.em .obc small{display:block;font-weight:400;font-size:12px}
+.em .intro{padding:26px 32px 8px;text-align:center}
+.em .intro h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:24px;line-height:1.15;color:#fff}
+.em .intro p{color:#c3d3e0;margin:10px 0 0}
+.em .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 20px}
+.em .tile{background:#111d29;border:1px solid #1d2e3e;border-radius:12px;padding:18px 16px;text-align:center;display:grid;gap:6px;justify-items:center}
+.em .tile svg{width:54px;height:54px}
+.em .tile h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;color:#8fd3f4}
+.em .off{color:#ff6f7d;font-weight:700;font-size:15px}
+.em .tile p{margin:0;font-size:13px;color:#b9c9d6}
+.em .btn{display:inline-block;margin-top:8px;padding:10px 22px;border-radius:6px;background:#2ec4f1;color:#06202e;font-weight:700;text-decoration:none;font-size:14px}
+.em .cc{margin:6px 20px 18px;border-radius:14px;padding:22px;background:linear-gradient(135deg,#0d6fd6,#22c1e8);text-align:center;display:grid;gap:8px;justify-items:center}
+.em .ccard{width:170px;aspect-ratio:1.586;border-radius:10px;background:linear-gradient(135deg,#071a33,#1b4f8f 60%,#3fb5e6);position:relative;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.em .ccard i{position:absolute;left:14px;top:30%;width:26px;height:19px;border-radius:4px;background:linear-gradient(135deg,#e9d18a,#b08d3a)}
+.em .ccard span{position:absolute;left:14px;bottom:10px;font-size:10px;letter-spacing:.12em;color:#dfefff}
+.em .cc .k{font-size:12px;letter-spacing:.14em;color:#e5f6ff}
+.em .cc .big{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(22px,6cqi,30px);line-height:1.1}
+.em .cc .btn{background:#fff;color:#0a3d7a}
+.em .cd{margin:0 20px 18px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0f5e5a,#0b3d4f);text-align:center;padding:24px 16px}
+.em .cd .n{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(30px,8cqi,44px);font-weight:700;line-height:1}
+.em .cd .sh{font-style:italic;font-size:18px;margin-top:6px}
+.em .loy{margin:0 20px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:#111d29;border:1px solid #1d2e3e;font-size:14px}
+.em .tier{padding:4px 12px;border-radius:6px;font-weight:700;color:#1b1503;white-space:nowrap}
+.em .foot{background:#0b2236;padding:24px 28px;text-align:center;font-size:11.5px;line-height:1.55;color:#a9bfd1}
+.em .foot b{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#fff;margin:14px 0 4px}
+@container (max-width:480px){.em .grid{grid-template-columns:1fr}.em .intro{padding-inline:20px}.em .htxt{padding-top:18px}.em .hs{font-size:13px}.em .loy{flex-direction:column;text-align:center}}
+</style>
+
+<script>
+{
+const SEND = Date.UTC(2026,11,3);
+const P = [
+  {id:"900142381",first:"Daniel",last:"Reyes",tier:"Gold",ship:"Lumara Solstice",port:"Miami",sail:[2027,1,27],card:false,obc:75,col:"#0b6e99",segment:"Caribbean"},
+  {id:"900287115",first:"Helena",last:"Duarte",tier:"Platinum",ship:"Lumara Aurora",port:"Rome",sail:[2027,5,21],card:true,obc:0,col:"#7a4bc2",segment:"Europe"},
+  {id:"900311902",first:"Marcus",last:"Lee",tier:"",ship:"Lumara Meridian",port:"Seattle",sail:[2027,4,14],card:false,obc:140,col:"#c2562f",segment:"Alaska"}
+];
+const SUBJ = {
+  Caribbean:f=>[`${f}, Cyber deals are still on deck \u{1F334}`,"Wi-Fi, dining and shore trips up to 50% off before you sail."],
+  Europe:f=>[`${f}, your Mediterranean extras just dropped in price`,"Save on the moments you'll talk about long after Rome."],
+  Alaska:f=>[`${f}, glaciers look better with these deals \u{2744}\u{FE0F}`,"Excursions, Wi-Fi and more, up to 50% off for a few days only."]
+};
+const TIER = {Gold:"#f3c54d",Platinum:"#cfd8e3",Diamond:"#9fe3ff"};
+const ICON = {
+  wifi:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><g fill="none" stroke="#8fd3f4" stroke-width="3" stroke-linecap="round"><path d="M13 23a20 20 0 0 1 28 0"/><path d="M18 28.5a13 13 0 0 1 18 0"/><path d="M23 34a6 6 0 0 1 8 0"/></g><circle cx="27" cy="39" r="2.4" fill="#8fd3f4"/></svg>',
+  shore:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><path d="M10 38l11-14 7 8 5-6 11 12z" fill="#2c8a6e"/><path d="M21 24l4 5h-8z" fill="#e8f4ff"/><circle cx="37" cy="17" r="4" fill="#ffd166"/></svg>',
+  dine:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><circle cx="27" cy="28" r="11" fill="none" stroke="#8fd3f4" stroke-width="3"/><path d="M12 16v9m0 0v13M9 16v6a3 3 0 0 0 6 0v-6M42 16c-3 2-3 9 0 11v11" fill="none" stroke="#8fd3f4" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  photo:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><rect x="13" y="19" width="28" height="19" rx="4" fill="none" stroke="#8fd3f4" stroke-width="3"/><path d="M21 19l2-4h8l2 4" fill="none" stroke="#8fd3f4" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="28.5" r="5" fill="#ff6f7d"/></svg>',
+  spa:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><ellipse cx="27" cy="38" rx="12" ry="4" fill="#5d7488"/><ellipse cx="27" cy="32" rx="9" ry="3.6" fill="#7f97ab"/><path d="M27 28c-7-3-8-10-6-14 5 2 7 8 6 14zm0 0c6-3 8-9 6-13-5 2-7 7-6 13z" fill="#5fd3a5"/></svg>',
+  gift:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#173247"/><rect x="14" y="24" width="26" height="16" rx="2" fill="#ff6f7d"/><rect x="12" y="19" width="30" height="6" rx="2" fill="#ff8f99"/><rect x="25" y="19" width="4" height="21" fill="#ffd166"/><path d="M27 19c-3-6-10-5-8-1s8 1 8 1zm0 0c3-6 10-5 8-1s-8 1-8 1z" fill="none" stroke="#ffd166" stroke-width="2.4"/></svg>'
+};
+const TILES = [
+  ["wifi","Ship-wide Wi-Fi","UP TO 35% OFF","Stream, post and video-call from the open sea."],
+  ["shore","Shore excursions","UP TO 50% OFF","Snorkel, hike or taste your way through every port."],
+  ["dine","Dining packages","UP TO 40% OFF","Specialty restaurants for the whole sailing, one price."],
+  ["photo","Photo packages","SAVE OVER 40%","Our photographers capture it, you stay in the moment."],
+  ["spa","Spa and fitness","UP TO 35% OFF","Treatments, classes and evaluations for every pace."],
+  ["gift","Cabin surprises","UP TO 30% OFF","Décor, treats and gifts waiting in the stateroom."]
+];
+const hero = '<svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d3a"/><stop offset=".6" stop-color="#1d4f86"/><stop offset="1" stop-color="#f08a5d"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4f7a"/><stop offset="1" stop-color="#06233b"/></linearGradient></defs><rect width="600" height="330" fill="url(#sk)"/><circle cx="455" cy="232" r="38" fill="#ffc37a" opacity=".9"/><g fill="#fff" opacity=".7"><circle cx="70" cy="40" r="1.4"/><circle cx="140" cy="80" r="1"/><circle cx="520" cy="50" r="1.3"/><circle cx="380" cy="30" r="1"/><circle cx="240" cy="60" r="1.2"/></g><path d="M0 250 Q150 240 300 248 T600 246 V330 H0z" fill="url(#se)"/><g transform="translate(170 196)"><path d="M0 42 L250 42 L232 66 L16 66z" fill="#eef4fa"/><path d="M16 66 L232 66 L228 72 L20 72z" fill="#0b2236"/><rect x="30" y="24" width="190" height="18" rx="3" fill="#dfe8f1"/><rect x="58" y="8" width="128" height="16" rx="3" fill="#cfdbe7"/><rect x="150" y="-8" width="20" height="16" rx="3" fill="#2ec4f1"/><g fill="#ffd98a"><rect x="38" y="30" width="170" height="3"/><rect x="66" y="14" width="112" height="3"/><rect x="10" y="50" width="226" height="2.5"/></g></g><path d="M0 286 Q120 276 260 284 T600 280 V330 H0z" fill="#082a45" opacity=".85"/><g stroke="#ffd7a8" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M425 262h60"/><path d="M438 272h34"/><path d="M445 281h20"/></g></svg>';
+const daysTo = s => Math.round((Date.UTC(...s) - SEND)/864e5);
+const money = n => "$" + n.toFixed(2);
+const fmtDate = s => new Date(Date.UTC(...s)).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+let cur = 0, st = {};
+const pick = i => { cur = i; st = {card:P[i].card, obc:P[i].obc}; render(); };
+
+function email(p){
+  const d = daysTo(p.sail), showObc = st.obc >= 50, showCC = !st.card;
+  return `<div class="em">
+  <div class="bar"><span>Prices drop for a limited time</span><a href="#email">View in browser</a></div>
+  <div class="hero">${hero}<div class="htxt"><div class="brand">LUMARA</div><div class="ht">${p.first}, your cruise extras are up to 50% off</div><div class="hs">${p.ship} · ${fmtDate(p.sail)} · from ${p.port}</div></div></div>
+  ${showObc ? `<div class="obc"><span>You have <span style="white-space:nowrap">${money(st.obc)}</span> in onboard credit<small>Use it on any of the deals below before you sail.</small></span></div>` : ""}
+  <div class="intro"><h2>Cyber Week is still sailing</h2><p>Lock in today's lowest prices on the plans you'll be glad you made, from Wi-Fi to the spa. Offers end December 10.</p></div>
+  <div class="grid">${TILES.map(t=>`<div class="tile">${ICON[t[0]]}<h3>${t[1]}</h3><div class="off">${t[2]}</div><p>${t[3]}</p><a class="btn" href="#email">Buy now</a></div>`).join("")}</div>
+  ${showCC ? `<div class="cc"><div class="ccard"><i></i><span>LUMARA REWARDS</span></div><div class="k">Email offer</div><div class="big">30,000 bonus points = $300 onboard credit</div><div style="font-size:14px">Apply for the Lumara Rewards Card and earn on every voyage.</div><a class="btn" href="#email">Apply now</a></div>` : ""}
+  <div class="cd"><div>Your updated countdown to adventure</div><div class="n">${d} days to board</div><div class="sh">${p.ship}</div><div>from ${p.port}</div></div>
+  <div class="loy"><span>Compass Club member #${p.id.slice(-6)}</span>${p.tier ? `<span class="tier" style="background:${TIER[p.tier]}">${p.tier}</span>` : `<span class="tier" style="background:#9fb6c9">New member</span>`}</div>
+  <div class="foot">Discounts apply to pre-cruise purchases made December 1–10, 2026, for sailings through December 2027. Offers are subject to availability and may change without notice.<b>Lumara Cruises</b>A fictional cruise line created for this portfolio piece.<br>Update preferences · Privacy · Unsubscribe</div>
+</div>`;
+}
+
+function render(){
+  const p = P[cur], [s, pre] = SUBJ[p.segment](p.first), d = daysTo(p.sail);
+  document.getElementById("subj").textContent = s;
+  document.getElementById("pre").textContent = pre;
+  document.getElementById("email").innerHTML = email(p);
+  document.querySelectorAll("#ppl button").forEach((b,i)=>b.setAttribute("aria-pressed", i===cur));
+  document.getElementById("cCard").checked = st.card;
+  document.getElementById("cObc").value = st.obc;
+  document.getElementById("vObc").textContent = money(st.obc);
+  const A = [["CNSMR_ID",p.id],["FIRST_NAME",p.first],["LOYALTY_TIER",p.tier||"(empty)"],["SHIP_NAME",p.ship],["SAIL_DATE",fmtDate(p.sail)],["DEPART_PORT",p.port],["SEGMENT",p.segment],["TOTAL_REMAINING_OBC",st.obc.toFixed(2)],["IN_CARDHOLDER_DE",st.card?"Yes":"No"]];
+  document.getElementById("attr").innerHTML = A.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join("");
+  const R = [
+    ["Subject and preheader", true, `Copy row for the ${p.segment} segment, personalised with the first name.`, `SET @row = LookupRows(@copyDE, "DROP", "D29", "SEGMENT", @segment)\nSET @subject = Concat(@first, Field(Row(@row,1), "SUBJECT"))`],
+    ["Onboard credit banner", st.obc >= 50, st.obc >= 50 ? `Balance ${money(st.obc)} meets the $50.00 minimum.` : `Balance ${money(st.obc)} is under the $50.00 minimum, so the row is skipped.`, `SET @obc = AttributeValue("TOTAL_REMAINING_OBC")\nIF @obc >= 50.00 THEN\n  ContentBlockByKey("obc_amount_banner")\nENDIF`],
+    ["Rewards card offer", !st.card, st.card ? "Guest is already a cardholder, so the offer is hidden." : "Guest is not in the cardholder list, so the 30,000-point offer shows.", `SET @holder = Lookup("Rewards_Cardholders", "CNSMR_ID",\n  "CNSMR_ID", @cid)\nIF EMPTY(@holder) THEN\n  ContentBlockByKey("card_offer_30k")\nENDIF`],
+    ["Countdown", true, `${d} days between the send date (Dec 3, 2026) and sailing.`, `SET @days = DateDiff(@sendDate, @sailDate, "D")`],
+    ["Loyalty status", true, p.tier ? `${p.tier} badge from the loyalty tier.` : "No tier on file, so the new-member badge shows.", `IF EMPTY(@tier) THEN SET @tier = "New member" ENDIF`]
+  ];
+  document.getElementById("rules").innerHTML = R.map(r=>`<div class="rule"><h3>${r[0]}<span class="${r[1]?"on":"no"}">${r[1]?"Shown":"Hidden"}</span></h3><p>${r[2]}</p><pre>${r[3]}</pre></div>`).join("");
+}
+
+document.getElementById("ppl").innerHTML = P.map((p,i)=>`<button data-i="${i}" aria-pressed="false"><span class="av" style="background:${p.col}">${p.first[0]}${p.last[0]}</span><span>${p.first} ${p.last}</span><small>${p.segment} · ${p.card?"cardholder":"no card"} · ${money(p.obc)} OBC</small></button>`).join("");
+document.getElementById("ppl").addEventListener("click", e=>{const b=e.target.closest("button"); if(b) pick(+b.dataset.i);});
+document.getElementById("cCard").addEventListener("change", e=>{st.card = e.target.checked; render();});
+document.getElementById("cObc").addEventListener("input", e=>{st.obc = +e.target.value; render();});
+document.getElementById("reset").addEventListener("click", ()=>pick(cur));
+const fr = document.getElementById("frame"), dk = document.getElementById("dDesk"), mb = document.getElementById("dMob");
+const setDev = m => {fr.classList.toggle("mob", m); dk.setAttribute("aria-pressed", !m); mb.setAttribute("aria-pressed", m);};
+dk.addEventListener("click", ()=>setDev(false));
+mb.addEventListener("click", ()=>setDev(true));
+pick(0);
+}
+</script>
+</body>
+</html>

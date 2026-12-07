@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a0f1f">
-<title>The Pitch — Gabrielly Balão</title>
-<meta name="description" content="Step into a 1960s Madison Avenue corner office, rebuilt in 3D, and explore Gabrielly Balão's CRM and marketing operations portfolio: binder, projector, flip chart and more.">
+<title>Day One — Gabrielly Balão</title>
+<meta name="description" content="Walk into Gabrielly Balão's office on her first day on your team, rebuilt in 3D, and explore her CRM and marketing operations portfolio: binder, projector, flip chart and more.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE occasion: a playable pitch, cinematic and warm, still a hiring portfolio underneath
-   IDEA a 1962 Madison Avenue corner office at sunset, rebuilt like a modern open-world game: every prop is a chapter of the portfolio
+/* VOICE occasion: a playable first day, cinematic and warm, still a hiring portfolio underneath
+   IDEA her corner office on day one with your team, at sunset, rebuilt like a modern open-world game: every prop is a chapter of the portfolio
    PICTURE the 3D office itself; binder, projector, flip chart, awards, bar cart, typewriter and phone are clickable objectives
    COLOUR sunset magenta #ff3d7f and amber #ffb347 against walnut, teal dusk #12324a; paper #f4ecd8 for documents
    TYPE Anton for game titles and HUD, Special Elite for typed pages, Permanent Marker for the flip chart, Helvetica for UI
@@ -57,9 +57,9 @@ a{color:inherit}
     <g fill="#ffb347" opacity=".7"><rect x="270" y="150" width="6" height="8"/><rect x="290" y="190" width="6" height="8"/><rect x="440" y="130" width="6" height="8"/><rect x="470" y="170" width="6" height="8"/><rect x="800" y="100" width="6" height="8"/><rect x="820" y="160" width="6" height="8"/><rect x="970" y="170" width="6" height="8"/><rect x="610" y="190" width="6" height="8"/></g>
   </svg>
   <div class="poster">
-    <span class="kick">Madison Avenue, 1962 · rebuilt in 2026</span>
-    <h1 id="intro-title">Gabrielly Balão<span>The Pitch</span></h1>
-    <p>You've been invited into the corner office. On the table: one CRM specialist who writes her own code, her binder, her reel and her plan. Explore the room and complete the objectives.</p>
+    <span class="kick">Corner office · first day on your team</span>
+    <h1 id="intro-title">Gabrielly Balão<span>Day One</span></h1>
+    <p>Picture her first day on your team. One CRM specialist who writes her own code, and her binder, her demos and her plan already in the room. Look around and work through the objectives.</p>
     <div class="acts">
       <button class="big" id="enter">Enter the office</button>
       <a class="ghost" href="../">View the classic site</a>
@@ -71,11 +71,14 @@ a{color:inherit}
 <style>
 .hud{position:fixed;z-index:10;pointer-events:none}
 .hud>*{pointer-events:auto}
-.tl{top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:grid;gap:10px;width:min(300px,calc(100vw - 28px))}
+.tl{top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:grid;gap:10px;width:min(260px,calc(100vw - 28px))}
 .tag{font:400 20px var(--disp);text-transform:uppercase;letter-spacing:.02em;background:#000;color:var(--ink);padding:6px 12px;justify-self:start;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--pink)}
-.obj{background:rgba(10,6,12,.72);backdrop-filter:blur(6px);border-left:4px solid var(--amber);padding:12px 14px}
+.obj{background:rgba(10,6,12,.6);backdrop-filter:blur(6px);border-left:4px solid var(--amber);padding:10px 14px;justify-self:start;width:100%}
+.obj.min{width:auto}
 .obj h2{font:400 16px var(--disp);text-transform:uppercase;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
 .obj h2 span{font:13px var(--sans);color:var(--amber)}
+.obj h2 span::after{content:" ▾";color:var(--ink)}
+.obj.min h2 span::after{content:" ▸"}
 .obj ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .obj button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:6px 2px;font-size:14px;min-height:34px}
 .obj button::before{content:"";width:14px;height:14px;border:2px solid var(--ink);flex:none}
@@ -83,11 +86,22 @@ a{color:inherit}
 .obj button.done::before{background:var(--amber);border-color:var(--amber)}
 .obj button:hover{color:var(--amber)}
 .obj.min ol{display:none}
+.obj.min h2{margin:0}
 .tr{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .chip{min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;background:rgba(10,6,12,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);text-decoration:none;font-size:14px}
 .chip:hover{border-color:var(--amber)}
 .chip.solid{background:var(--ink);color:var(--dark);border-color:var(--ink);font-weight:600}
 .hint{bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;background:rgba(10,6,12,.6);padding:6px 12px;white-space:nowrap}
+#labels{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .3s}
+#labels.on{opacity:1}
+.lbl{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;margin-top:-4px;background:rgba(10,6,12,.78);border:1px solid rgba(255,179,71,.6);color:var(--ink);font:400 14px var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;pointer-events:auto;will-change:transform}
+#labels:not(.on) .lbl{pointer-events:none}
+.lbl i{width:7px;height:7px;background:var(--pink);transform:rotate(45deg);flex:none}
+.lbl:hover{border-color:var(--amber);background:#000}
+.lbl.seen{display:none}
+.lbl[data-edge="l"] span::before{content:"◀ ";color:var(--amber)}
+.lbl[data-edge="r"] span::after{content:" ▶";color:var(--amber)}
+@media(max-width:640px){.lbl{font-size:12px;padding:3px 8px 3px 6px}}
 #tip{position:fixed;z-index:12;pointer-events:none;font:400 16px var(--disp);text-transform:uppercase;background:#000;color:var(--ink);padding:4px 10px;border-left:4px solid var(--pink);transform:translate(14px,-120%);display:none;white-space:nowrap}
 #tip small{display:block;font:12px var(--sans);text-transform:none;color:var(--amber)}
 #toast{position:fixed;z-index:30;left:50%;top:22%;transform:translate(-50%,-20px) skewX(-6deg);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center}
@@ -97,9 +111,9 @@ a{color:inherit}
 @media(max-width:640px){.tag{font-size:16px}.obj h2{margin:0}.hint{display:none}.tl{width:min(260px,calc(100vw - 150px))}}
 </style>
 <div class="hud tl" id="hudL" hidden>
-  <span class="tag">G. Balão · The Pitch</span>
+  <span class="tag">G. Balão · Day One</span>
   <nav class="obj" id="obj" aria-label="Objectives">
-    <h2 id="objH">Objectives <span id="objN">0/7</span></h2>
+    <h2 id="objH" role="button" tabindex="0" aria-controls="objList" aria-expanded="true">Objectives <span id="objN">0/7</span></h2>
     <ol id="objList"></ol>
   </nav>
 </div>
@@ -108,6 +122,7 @@ a{color:inherit}
   <a class="chip solid" href="../">Classic site</a>
 </div>
 <div class="hud hint" id="hint" hidden>Drag to look around · click the glowing markers · Esc to step back</div>
+<div id="labels" aria-hidden="true"></div>
 <div id="tip"></div>
 <div id="toast" aria-live="polite"><b id="toastB"></b><span id="toastS"></span></div>
 
@@ -226,7 +241,8 @@ a{color:inherit}
       <div><b>4 · First tests</b><p>A CRM strategy built on those segments, designed to learn fast.</p></div>
       <div><b>5 · Adjust monthly</b><p>Clicks and conversion lead the read. Refine every month.</p></div>
     </div>
-    <div class="qs" aria-label="How a build goes to launch"><span>scope</span><span>plan the logic</span><span>build + debug mode</span><span>proofs per segment in Litmus</span><span>defaults + rendering</span><span>final sign-off</span></div>
+    <p class="sub" style="margin:22px 0 8px">and how every build goes to launch</p>
+    <div class="qs" aria-label="How a build goes to launch" style="margin-top:0"><span>scope</span><span>plan the logic</span><span>build + debug mode</span><span>proofs per segment in Litmus</span><span>defaults + rendering</span><span>final sign-off</span></div>
   </article>
 
 <style>
@@ -342,6 +358,6 @@ a{color:inherit}
 <div id="nogl"><div><h2>The office needs 3D graphics</h2><p>Your browser couldn't start WebGL. You can still open every part of the portfolio from the objectives list, or read the classic site.</p><a class="ghost" href="../" style="transform:none">View the classic site</a></div></div>
 
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
-<script type="module" src="office.js"></script>
+<script type="module" src="office.js?v=day-one-1"></script>
 </body>
 </html>

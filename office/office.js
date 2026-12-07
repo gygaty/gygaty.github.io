@@ -19,9 +19,9 @@ const ORDER = ["binder", "projector", "easel", "credenza", "bar", "typewriter", 
 const OBJ_TEXT = { binder: "Read the binder", projector: "Run the projector", easel: "Study the flip chart", credenza: "Check the awards shelf", bar: "Inspect the bar cart", typewriter: "Pull the résumé", phone: "Make the call" };
 
 const SPREADS = [
-  { tab: "Profile",
-    l: `<span class="stamp">Pitch · approved</span><h3>Gabrielly Balão</h3><p><b>CRM &amp; Marketing Operations</b><br>AI &amp; automation · Data &amp; systems · Curitiba, Brazil</p><h4>The pitch</h4><p>I build the emails, journeys and automation behind customer lifecycles. Then I test them until they're right.</p><p>8+ years in CRM, from planning sends to writing the AMPscript, SQL and scripts myself. Today I develop flash-sale, promotional and pre-cruise programs in Salesforce Marketing Cloud at Royal Caribbean Group, and I bring AI into my everyday work to automate the repetitive parts.</p><span class="num">1</span>`,
-    r: `<h3>The brief in four numbers</h3><div class="figs"><div><b>8+</b><small>years in CRM and lifecycle</small></div><div><b>900K+</b><small>email + SMS sends a month, Rebag</small></div><div><b>+39%</b><small>BFCM orders YoY, Rebag (+10% revenue)</small></div><div><b>~10 min</b><small>weekly data prep, down from 3–4 h</small></div></div><h4>Where to look in this room</h4><ul><li>Projector: work you can try</li><li>Flip chart: how I start a CRM program</li><li>Awards shelf: results</li><li>Bar cart: toolbox and AI</li><li>Typewriter: résumé · Telephone: contact</li></ul><span class="num">2</span>` },
+  { tab: "Day one",
+    l: `<span class="stamp">Day one · ready</span><h3>Gabrielly Balão</h3><p><b>CRM &amp; Marketing Operations</b><br>AI &amp; automation · Data &amp; systems · Curitiba, Brazil</p><h4>What I own, end to end</h4><ul><li><b>The logic.</b> Segmentation, eligibility rules and personalisation, planned before a line of code.</li><li><b>The build.</b> AMPscript, SQL, HTML/CSS and data extensions in Salesforce Marketing Cloud.</li><li><b>The QA.</b> Debug mode on dev data, proofs per segment in Litmus, defaults and rendering checked.</li><li><b>The automation.</b> Journey Builder, Automation Studio, and AI-assisted scripts for the repetitive parts.</li></ul><span class="num">1</span>`,
+    r: `<h3>Where to look in this room</h3><ul><li>Projector: work you can try</li><li>Flip chart: how I start a CRM program, and how a build ships</li><li>Awards shelf: results, with their context</li><li>Bar cart: toolbox and AI</li><li>Typewriter: résumé</li><li>Telephone: contact</li></ul><h4>Working together</h4><p>Based in Curitiba, Brazil, working remotely with teams in the US and Brazil.</p><p>Turn the page for the full experience.</p><span class="num">2</span>` },
   { tab: "Experience",
     l: `<h3>Royal Caribbean Group</h3><p>Email Marketing and CRM Developer · Apr 2025 – present · Miami, remote</p><ul><li>Develop CRM solutions in Salesforce Marketing Cloud for booked-guest engagement, flash sales, promotional journeys and pre-cruise communications.</li><li>Turn business requirements into segmentation, eligibility logic, data extensions and personalised emails with AMPscript, SQL, HTML/CSS and Content Builder.</li><li>Configure Journey Builder and Automation Studio; own end-to-end QA, Litmus testing, troubleshooting and deployment support.</li><li>Built an AI-assisted Office Scripts workflow, used weekly by a teammate: 3–4 hours down to ~10 minutes.</li></ul><span class="num">3</span>`,
     r: `<h3>Rebag</h3><p>Email Marketing and CRM Coordinator · Sep 2023 – Apr 2025 · New York</p><ul><li>Owned retention-channel operations across 900K+ monthly email and SMS sends in Klaviyo and Attentive.</li><li>Managed Bronze, Gold and Diamond loyalty logic with predictive and rules-based segments (purchase cadence, AOV, engagement).</li><li>Built CRM reporting on repeat purchase, LTV and revenue contribution (Looker, Rockerbox, Simon Data, Google Analytics).</li><li>BFCM: +39% orders and +10% revenue year over year, ~97% deliverability.</li></ul><span class="num">4</span>` },
@@ -31,10 +31,8 @@ const SPREADS = [
 ];
 
 const SLIDES = [
-  `<h3>Work you can try. <span>Not screenshots.</span></h3><p>Recreations of real projects with fictional brands and data, keeping the logic I actually built.</p><p style="font-size:13px;opacity:.7">Slide 1 of 4 · use the arrows</p>`,
   `<div class="two"><div class="mm" aria-hidden="true"><div class="hd">Daniel, your cruise extras are up to 50% off</div><div class="obc">You have $75.00 in onboard credit</div><div class="tl"><i></i><i></i><i></i><i></i></div></div><div><h3>Dynamic flash-sale email</h3><dl><dt>Built</dt><dd>Copy by segment, cardholder eligibility via lookups, a credit banner only at $50+.</dd><dt>Tested</dt><dd>Test sends per subscriber profile to Litmus, render checks before launch.</dd></dl><a class="go" href="../projects/dynamic-email-proof/">Open the demo ↗</a></div></div>`,
-  `<div class="two"><div class="ms" aria-hidden="true"><div><span>#</span><span>Segment</span><span>Offer</span><span>Disc.</span></div><div><span>2</span><span>Caribbean</span><span>WIFI-CAR</span><span>50%</span></div><div><span>3</span><span class="b">Carribean !</span><span></span><span>45%</span></div><div><span>4</span><span>Bahamas</span><span>DINE-BAH</span><span class="b">70% !</span></div><div><span>5</span><span>Mexico</span><span>DINE-MEX</span><span>25%</span></div></div><div><h3>Matrix Updater</h3><dl><dt>Built</dt><dd>Four Office Scripts with Claude: aggregate, merge, completeness, validate. Plus an on-demand script for new categories.</dd><dt>Tested</dt><dd>Cell by cell against hand-built data; 29,325 of 29,325 rows matched in one test.</dd></dl><a class="go" href="../projects/matrix-updater/">Open the demo ↗</a></div></div>`,
-  `<h3>How every build ships</h3><div class="steps"><div><b>1 · Scope</b>Requirements and success metric agreed</div><div><b>2 · Logic</b>Plan segmentation and personalisation</div><div><b>3 · Build</b>Reusable blocks, debug mode on dev data</div><div><b>4 · Proof</b>Test sends per segment to Litmus</div><div><b>5 · Check</b>Default values, links, rendering across clients</div><div><b>6 · Ship</b>Final sign-off before it goes out</div></div>`
+  `<div class="two"><div class="ms" aria-hidden="true"><div><span>#</span><span>Segment</span><span>Offer</span><span>Disc.</span></div><div><span>2</span><span>Caribbean</span><span>WIFI-CAR</span><span>50%</span></div><div><span>3</span><span class="b">Carribean !</span><span></span><span>45%</span></div><div><span>4</span><span>Bahamas</span><span>DINE-BAH</span><span class="b">70% !</span></div><div><span>5</span><span>Mexico</span><span>DINE-MEX</span><span>25%</span></div></div><div><h3>Matrix Updater</h3><dl><dt>Built</dt><dd>Four Office Scripts with Claude: aggregate, merge, completeness, validate. Plus an on-demand script for new categories.</dd><dt>Tested</dt><dd>Cell by cell against hand-built data; 29,325 of 29,325 rows matched in one test.</dd></dl><a class="go" href="../projects/matrix-updater/">Open the demo ↗</a></div></div>`
 ];
 
 const TYPED = `GABRIELLY DE OLIVEIRA BALÃO
@@ -56,20 +54,25 @@ NOW   Royal Caribbean Group · Email Marketing & CRM Developer
 STACK AMPscript · SQL · HTML/CSS · TypeScript · Litmus · Claude`;
 
 /* ---------------- UI wiring (works even without WebGL) ---------------- */
-const done = new Set(); let pending = null;
+const done = new Set(); let pending = null, finale = false, finaleDone = false;
 let current = null, slideI = 0, spreadI = 0, typeTimer = null;
 const listEl = $("objList");
 listEl.innerHTML = ORDER.map(id => `<li><button data-go="${id}">${OBJ_TEXT[id]}</button></li>`).join("");
 listEl.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
-$("objH").addEventListener("click", () => $("obj").classList.toggle("min"));
-if (innerWidth < 640) $("obj").classList.add("min");
+const objH = $("objH");
+function setObjMin(min){ $("obj").classList.toggle("min", min); objH.setAttribute("aria-expanded", String(!min)); }
+objH.addEventListener("click", () => setObjMin(!$("obj").classList.contains("min")));
+objH.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); objH.click(); } });
+setObjMin(innerWidth < 640);
 
 function toast(big, small){ $("toastB").textContent = big; $("toastS").textContent = small; const t = $("toast"); t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
 function complete(id){
   if (done.has(id)) return; done.add(id);
   listEl.querySelector(`[data-go="${id}"]`).classList.add("done");
   $("objN").textContent = `${done.size}/${ORDER.length}`;
-  pending = done.size === ORDER.length ? ["Pitch complete", "You've seen it all. Pick up the phone and let's talk."] : ["Objective complete", OBJ_TEXT[id]];
+  if (done.size === ORDER.length) pending = ["Onboarding complete", "You've seen it all. Let's talk."];
+  else if (done.size === ORDER.length - 1 && !done.has("phone")) { pending = ["Line 1 is ringing", "That's everything in the room. Pick up."]; finale = true; }
+  else pending = ["Objective complete", OBJ_TEXT[id]];
   markVisited(id);
 }
 
@@ -102,7 +105,9 @@ $("skipType").addEventListener("click", () => { clearInterval(typeTimer); $("typ
 $("copyMail").addEventListener("click", async () => { try { await navigator.clipboard.writeText("gabr.oliveira@icloud.com"); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Copy the address on the left."; } });
 
 function openPanel(id){
+  const replacing = !!current;
   current = id; const h = HOT[id];
+  if (location.hash !== "#" + id) history[replacing || history.state?.panel ? "replaceState" : "pushState"]({ panel: id }, "", "#" + id);
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === h.panel));
   $("ov").classList.add("on"); $("ovTitle").textContent = h.label;
   if (id === "binder") renderSpread();
@@ -111,16 +116,23 @@ function openPanel(id){
   complete(id);
   const x = document.querySelector(`#${h.panel} .x`); if (x) x.focus({ preventScroll: true });
 }
+function requestClose(){ if (!current) return; if (history.state?.panel) history.back(); else closePanel(); }
 function closePanel(){
   if (!current) return; const was = current; current = null; clearInterval(typeTimer);
   $("ov").classList.remove("on"); document.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
-  flyHome().then(() => { if (pending) { toast(...pending); pending = null; } });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (done.size === 1) setObjMin(true);
+  flyHome().then(() => {
+    if (pending) { toast(...pending); pending = null; }
+    if (finale && !finaleDone) { finaleDone = true; ringPhone().then(() => go("phone")); }
+  });
   const b = listEl.querySelector(`[data-go="${was}"]`); if (b) b.focus({ preventScroll: true });
 }
-$("ov").addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("ov")) closePanel(); });
-$("overview").addEventListener("click", () => { if (current) closePanel(); else flyHome(); });
+addEventListener("popstate", e => { const id = e.state?.panel || location.hash.slice(1); if (HOT[id]) { if (current !== id) go(id); } else closePanel(); });
+$("ov").addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("ov")) requestClose(); });
+$("overview").addEventListener("click", () => { if (current) requestClose(); else flyHome(); });
 addEventListener("keydown", e => {
-  if (e.key === "Escape") closePanel();
+  if (e.key === "Escape") requestClose();
   if (current === "binder") { if (e.key === "ArrowRight") $("bnext").click(); if (e.key === "ArrowLeft") $("bprev").click(); }
   if (current === "projector") { if (e.key === "ArrowRight") $("snext").click(); if (e.key === "ArrowLeft") $("sprev").click(); }
 });
@@ -250,7 +262,7 @@ async function build(){
 
   /* hotspot: binder */
   const bg = hotGroup("binder");
-  const cover = M({ map: canvasTex(256, 320, (g, w, h) => { g.fillStyle = "#6b1f1c"; g.fillRect(0, 0, w, h); g.fillStyle = "#e9dcbc"; g.fillRect(36, 70, w - 72, 110); g.fillStyle = "#2a2118"; g.font = "30px Anton"; g.fillText("G. BALÃO", 56, 118); g.font = "18px 'Special Elite'"; g.fillText("Portfolio · the pitch", 56, 152); g.fillStyle = "#c9a46a"; g.fillRect(0, 0, 18, h); }), roughness: .55 });
+  const cover = M({ map: canvasTex(256, 320, (g, w, h) => { g.fillStyle = "#6b1f1c"; g.fillRect(0, 0, w, h); g.fillStyle = "#e9dcbc"; g.fillRect(36, 70, w - 72, 110); g.fillStyle = "#2a2118"; g.font = "30px Anton"; g.fillText("G. BALÃO", 56, 118); g.font = "18px 'Special Elite'"; g.fillText("Onboarding · day one", 56, 152); g.fillStyle = "#c9a46a"; g.fillRect(0, 0, 18, h); }), roughness: .55 });
   add(B(.34, .05, .43), cover, .1, .815, -1.6, bg, { ry: -.12 });
   add(B(.32, .035, .41), M({ color: "#f4ecd8", roughness: .9 }), .11, .81, -1.6, bg, { ry: -.12 });
 
@@ -296,7 +308,7 @@ async function build(){
   add(C(.03, .03, 2.4, 12), M({ color: "#1d1d1d" }), 4.92, 2.55, -.5, null, { rx: Math.PI / 2 });
   screenOff = canvasTex(512, 320, (g, w, h) => { g.fillStyle = "#e9e6de"; g.fillRect(0, 0, w, h); });
   const mkScreen = (title, sub) => canvasTex(1024, 640, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 50, w / 2, h / 2, w * .7); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(1, "#d8cba8"); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = "#221a12"; g.font = "92px Anton"; g.textAlign = "center"; g.fillText(title, w / 2, h / 2); g.fillStyle = "#c2185b"; g.font = "38px Helvetica, Arial"; g.fillText(sub, w / 2, h / 2 + 70); });
-  screenTexOn = [mkScreen("WORK YOU CAN TRY", "Not screenshots"), mkScreen("DYNAMIC EMAIL", "AMPscript · Data Extensions · Litmus"), mkScreen("MATRIX UPDATER", "TypeScript · Office Scripts · Claude"), mkScreen("HOW EVERY BUILD SHIPS", "Scope · Logic · Build · Proof · Check · Ship")];
+  screenTexOn = [mkScreen("DYNAMIC EMAIL", "AMPscript · Data Extensions · Litmus"), mkScreen("MATRIX UPDATER", "TypeScript · Office Scripts · Claude")];
   screenMat = new THREE.MeshStandardMaterial({ map: screenOff, roughness: .9, emissive: "#ffffff", emissiveMap: screenOff, emissiveIntensity: .05 });
   add(new THREE.PlaneGeometry(2.2, 1.4), screenMat, 4.94, 1.75, -.5, prg, { ry: -Math.PI / 2, cast: false });
   const beamGeo = new THREE.CylinderGeometry(.04, .95, 2.15, 32, 1, true); beamGeo.rotateZ(Math.PI / 2); beamGeo.translate(1.075, 0, 0);
@@ -331,7 +343,7 @@ async function build(){
   add(C(.09, .09, .035, 32), M({ color: "#f4ecd8" }), 0, 0, .01, clock, { rx: Math.PI / 2 });
   const plant = new THREE.Group(); plant.position.set(4.35, 0, -3.9); scene.add(plant); add(C(.2, .15, .4, 24), M({ color: "#e9e2d0", roughness: .4 }), 0, .2, 0, plant);
   const leaf = M({ color: "#2f6b3a", roughness: .7, side: THREE.DoubleSide }); for (let i = 0; i < 18; i++) { const l = add(new THREE.SphereGeometry(.12, 10, 8), leaf, Math.sin(i * 2.1) * .2, .55 + i * .06, Math.cos(i * 2.1) * .2, plant); l.scale.set(1, .25, .6); l.rotation.set(rnd(), i * 2.1, rnd() * .6); }
-  const neon = canvasTex(1024, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = "italic 150px 'Permanent Marker'"; g.textAlign = "center"; g.textBaseline = "middle"; g.shadowColor = "#ff3d7f"; g.shadowBlur = 40; g.fillStyle = "#ff9cc0"; for (let i = 0; i < 3; i++) g.fillText("the pitch", w / 2, h / 2); g.shadowBlur = 0; g.fillStyle = "#fff0f6"; g.fillText("the pitch", w / 2, h / 2); });
+  const neon = canvasTex(1024, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = "italic 150px 'Permanent Marker'"; g.textAlign = "center"; g.textBaseline = "middle"; g.shadowColor = "#ff3d7f"; g.shadowBlur = 40; g.fillStyle = "#ff9cc0"; for (let i = 0; i < 3; i++) g.fillText("day one", w / 2, h / 2); g.shadowBlur = 0; g.fillStyle = "#fff0f6"; g.fillText("day one", w / 2, h / 2); });
   const neonMesh = add(new THREE.PlaneGeometry(1.8, .45), new THREE.MeshBasicMaterial({ map: neon, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 4.95, 2.82, -.5, null, { ry: -Math.PI / 2, cast: false });
   const neonLight = new THREE.PointLight("#ff3d7f", 2.2, 3.5, 2); neonLight.position.set(4.6, 2.8, -.5); scene.add(neonLight);
   const fl = new THREE.Group(); fl.position.set(-4.35, 0, 2.3); scene.add(fl); add(C(.12, .14, .03), brass, 0, .015, 0, fl); add(C(.012, .012, 1.5), brass, 0, .76, 0, fl); add(C(.12, .2, .28, 24), M({ color: "#efe3c8", roughness: .9, side: THREE.DoubleSide, emissive: "#ffd59a", emissiveIntensity: .4 }), 0, 1.55, 0, fl, { cast: false });
@@ -339,7 +351,9 @@ async function build(){
   setLoad(0.8);
 
   /* lights */
-  scene.add(new THREE.HemisphereLight("#ff9d7a", "#3a2430", .75));
+  scene.add(new THREE.HemisphereLight("#ff9d7a", "#3a2430", .9));
+  // soft pools of light so every clickable prop reads against the walls
+  [[-4.0, 1.6, -2.9, 1.6], [-2.2, 1.5, -1.6, 1.3], [3.2, 2.3, 1.6, 1.4], [0, 1.4, -3.5, 1.1]].forEach(([x, y, z, i]) => { const l = new THREE.PointLight("#ffd9a8", i, 2.6, 1.8); l.position.set(x, y, z); scene.add(l); });
   const sun = new THREE.DirectionalLight("#ffae6b", 3.0); sun.position.set(2.5, 3.4, -10); sun.target.position.set(-.8, 0, 1.5); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(innerWidth < 700 ? 1024 : 2048, innerWidth < 700 ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 5, bottom: -3, near: 1, far: 22 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02;
   const pink = new THREE.PointLight("#ff4f8f", 5, 8, 1.6); pink.position.set(0, 2.2, -3.9); scene.add(pink);
@@ -356,8 +370,10 @@ async function build(){
   for (const id of ORDER) {
     const g = hotMeshes[id]; g.traverse(o => { if (o.isMesh) { o.userData.hot = id; pickables.push(o); } });
     const m = new THREE.Group(); m.position.fromArray(HOT[id].marker);
-    const dia = new THREE.Mesh(new THREE.OctahedronGeometry(.06), new THREE.MeshBasicMaterial({ color: "#ff3d7f", toneMapped: false })); dia.scale.y = 1.5;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.09, .008, 8, 32), new THREE.MeshBasicMaterial({ color: "#ffb347", toneMapped: false })); ring.rotation.x = Math.PI / 2;
+    const onTop = { toneMapped: false, depthTest: false, transparent: true };
+    const dia = new THREE.Mesh(new THREE.OctahedronGeometry(.075), new THREE.MeshBasicMaterial({ color: "#ff3d7f", ...onTop })); dia.scale.y = 1.5;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.11, .01, 8, 32), new THREE.MeshBasicMaterial({ color: "#ffb347", ...onTop })); ring.rotation.x = Math.PI / 2;
+    dia.renderOrder = ring.renderOrder = 10;
     m.add(dia, ring); m.userData = { dia, ring, base: m.position.y, phase: rnd() * 6 }; scene.add(m); markers[id] = m;
     dia.userData.hot = id; pickables.push(dia);
   }
@@ -393,6 +409,12 @@ async function go(id){
 }
 function projectorOn(on){ if (!gl || !beam) return; beam.material.opacity = on ? .12 : 0; setScreen(slideI); }
 function setScreen(i){ if (!gl || !screenMat) return; const t = beam && beam.material.opacity > 0 ? screenTexOn[i] : screenOff; screenMat.map = t; screenMat.emissiveMap = t; screenMat.emissiveIntensity = t === screenOff ? .05 : .9; screenMat.needsUpdate = true; }
+function ringPhone(){
+  return new Promise(res => {
+    const g = hotMeshes.phone; if (!gl || !g || reduce) return setTimeout(res, 900);
+    const t0 = performance.now(); animate.ring = () => { const k = (performance.now() - t0) / 1400; g.rotation.z = k < 1 ? Math.sin(k * 60) * .02 : 0; g.position.y = k < 1 ? Math.abs(Math.sin(k * 30)) * .01 : 0; if (k >= 1) { animate.ring = null; res(); } };
+  });
+}
 function markVisited(id){ const m = markers[id]; if (!m) return; m.userData.dia.material.color.set("#9a9a9a"); m.userData.ring.material.color.set("#5a5a5a"); m.scale.setScalar(.7); }
 
 function animate(t){
@@ -402,10 +424,40 @@ function animate(t){
     if (k >= 1) { const r = fly.res; fly = null; r(); }
   } else controls.update();
   const s = t / 1000;
+  if (animate.ring) animate.ring();
+  placeLabels();
   for (const id in markers) { const m = markers[id]; m.position.y = m.userData.base + Math.sin(s * 2 + m.userData.phase) * .03; m.userData.dia.rotation.y = s * 1.6; const sc = 1 + Math.sin(s * 3 + m.userData.phase) * .12; m.userData.ring.scale.set(sc, sc, sc); }
   if (animate.dust && !reduce) { animate.dust.rotation.y = Math.sin(s * .05) * .05; animate.dust.position.y = Math.sin(s * .3) * .03; }
   if (animate.neonLight && !reduce) { const f = .9 + Math.sin(s * 17) * .03 + (Math.random() < .004 ? -.5 : 0); animate.neonLight.intensity = 2.2 * f; animate.neon.material.opacity = Math.min(1, f); }
   renderer.render(scene, camera);
+}
+
+/* ---------------- marker labels ---------------- */
+const labelsEl = $("labels"); const labelEls = {};
+for (const id of ORDER) { const b = document.createElement("button"); b.className = "lbl"; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.innerHTML = `<i></i><span>${HOT[id].label}</span>`; b.addEventListener("click", () => go(id)); labelsEl.appendChild(b); labelEls[id] = b; }
+const _v = new THREE.Vector3(), _c = new THREE.Vector3();
+function placeLabels(){
+  const show = !current && !fly && labelsEl.dataset.on === "1";
+  labelsEl.classList.toggle("on", show); if (!show) return;
+  const W = innerWidth, H = innerHeight, objR = $("obj").getBoundingClientRect();
+  const top = 104, right = W - 14, bottom = H - (W < 640 ? 24 : 56);
+  const placed = [];
+  for (const id of ORDER) {
+    const el = labelEls[id]; _v.fromArray(HOT[id].marker); _v.y += .14;
+    _c.copy(_v).applyMatrix4(camera.matrixWorldInverse); const behind = _c.z > 0;
+    _v.project(camera); let x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H;
+    if (behind) { x = W - x; y = H - y; }
+    let edge = behind ? (x < W / 2 ? "l" : "r") : "";
+    if (y < top) y = top; if (y > bottom) y = bottom;
+    const left = y - 34 < objR.bottom + 8 ? Math.min(W * .45, objR.right + 14) : 14;
+    if (x < left) { x = left; edge = "l"; } if (x > right) { x = right; edge = "r"; }
+    if (behind) x = edge === "l" ? left : right;
+    if (y < top) y = top; if (y > bottom) y = bottom;
+    if (edge) for (const p of placed) if (p.edge === edge && Math.abs(p.y - y) < 34) y = p.y + 34;
+    placed.push({ edge, y });
+    el.dataset.edge = edge; el.classList.toggle("seen", done.has(id));
+    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(${edge === "r" ? "-100%" : edge === "l" ? "0" : "-50%"}, -100%)`;
+  }
 }
 
 /* ---------------- picking ---------------- */
@@ -423,20 +475,23 @@ function onMove(e){
 
 /* ---------------- start ---------------- */
 let ready = false, wantEnter = false;
+const startId = HOT[location.hash.slice(1)] ? location.hash.slice(1) : null;
+if (startId) { history.replaceState(null, "", location.pathname + location.search); history.pushState({ panel: startId }, "", "#" + startId); }
 async function enter(){
   $("intro").classList.add("gone"); ["hudL", "hudR", "hint"].forEach(id => $(id).hidden = false);
-  if (!gl) return;
+  if (!gl) { if (startId) openPanel(startId); return; }
   camera.position.set(0, 1.45, -11); controls.target.set(0, 1.25, -1); camera.lookAt(controls.target);
-  await flyTo(HOME.pos.toArray(), HOME.target.toArray(), reduce ? .01 : 3.2);
-  controls.enabled = true;
-  toast("New objective", "Explore the office. Start with the binder on the desk.");
+  await flyTo(HOME.pos.toArray(), HOME.target.toArray(), reduce || startId ? .01 : 3.2);
+  controls.enabled = true; labelsEl.dataset.on = "1";
+  if (startId) go(startId);
+  else toast("New objective", "Explore the office. Start with the binder on the desk.");
 }
 $("enter").addEventListener("click", () => { if (ready || !gl) enter(); else { wantEnter = true; $("enter").textContent = "Loading…"; } });
 
 if (gl) {
   build().then(() => {
     ready = true; $("load").textContent = "Office ready";
-    if (wantEnter) enter();
+    if (wantEnter || startId) enter();
     renderer.render(scene, camera);
   }).catch(err => { console.error(err); gl = false; $("nogl").classList.add("on"); });
   const cv = renderer.domElement;
@@ -444,4 +499,4 @@ if (gl) {
   cv.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
   cv.addEventListener("pointerup", e => { if (!downAt || current || fly) return; const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null; if (moved > 6) return; const id = pick(e); if (id) go(id); });
   addEventListener("resize", () => { if (!camera) return; camera.aspect = innerWidth / innerHeight; camera.fov = fovFor(); camera.updateProjectionMatrix(); setHome(); renderer.setSize(innerWidth, innerHeight, false); });
-} else { $("load").textContent = ""; }
+} else { $("load").textContent = ""; if (startId) enter(); }

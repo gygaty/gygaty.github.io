@@ -52,26 +52,31 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* hero */
 .hero { padding-top: clamp(40px, 7vw, 88px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+/* the headline spans the full width; intro + actions sit left of the build card below it */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: clamp(28px, 3.5vw, 40px); }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
-.build { border: 1px solid var(--line); background: var(--panel); font: 12.5px/1.6 var(--mono); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.build { border: 1px solid var(--line); background: var(--panel); font: 12px/1.6 var(--mono); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
 .build-top { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-.build pre { margin: 0; padding: 16px; color: #d6d6d6; overflow-x: auto; white-space: pre; }
+.build pre { margin: 0; padding: 14px; color: #d6d6d6; overflow-x: auto; white-space: pre; }
 .build pre i { font-style: normal; color: var(--dim); }
 .build pre b { color: #fff; font-weight: 600; }
-.checks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.checks li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #1f1f1f; color: var(--muted); font-size: 12px; }
-.checks li span:last-child { color: var(--ink); white-space: nowrap; }
-.checks li.ready { background: var(--ink); color: var(--paper); border-bottom: 0; font-weight: 600; }
-.checks li.ready span:last-child { color: var(--paper); }
+.checks { list-style: none; margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.checks li { display: flex; gap: 6px; color: var(--muted); font-size: 11.5px; line-height: 1.5; white-space: nowrap; }
+.checks li span:first-child { color: var(--ink); }
+.build .ready { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; }
 .build-note { font: 12px var(--sans); color: var(--dim); margin-top: 10px; }
 .hero .role { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
 .hero .role b { color: var(--ink); font-weight: 600; }
-.hero h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.03; letter-spacing: -.045em; font-weight: 500; text-wrap: balance; }
+.hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.03; letter-spacing: -.045em; font-weight: 500; text-wrap: balance; }
 .hero h1 span { color: var(--muted); }
-.hero .lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 640px; margin-top: 26px; }
+.hero .lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 640px; }
 .hero .lead b { color: var(--ink); font-weight: 500; }
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 7vw, 80px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-size: 15px; }
+.hero-links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.hero-links a:hover { color: var(--ink); border-color: var(--muted); }
+/* on phones, keep the code and the ready bar; the checklist is the first thing to go */
+@media (max-width: 900px) { .checks { display: none; } }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(64px, 9vw, 104px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .figures div { padding: 22px 20px 22px 0; border-right: 1px solid var(--line); }
 .figures div + div { padding-left: 20px; }
 .figures div:last-child { border-right: 0; }
@@ -220,6 +225,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .footer a { color: var(--muted); }
 
 @media print {
-  .header, .actions, .skip-link { display: none !important; }
+  .header, .actions, .hero-links, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
 }

@@ -34,7 +34,7 @@ const CITY = { x: -5.97, y: 1.75, z: -1.0, w: 6.6, h: 2.1 };
 const HOT = {
   build:    { label: "The build",      sub: "Switch the subscriber",       panel: "p-build",    marker: screenMarker("build", -.95) },
   proofs:   { label: "The proof",      sub: "Find 3 bugs",                 panel: "p-proofs",   marker: screenMarker("proofs") },
-  send:     { label: "Send",           sub: "Unlocks when both are green", panel: "p-send",     focus: [[0, 1.5, .75], [0, .82, -.7]], marker: [BUTTON.x, BUTTON.y + .2, BUTTON.z] },
+  send:     { label: "Schedule",       sub: "Unlocks when both are green", panel: "p-send",     focus: [[0, 1.5, .75], [0, .82, -.7]], marker: [BUTTON.x, BUTTON.y + .2, BUTTON.z] },
   owner:    { label: "Send owner",     sub: "Profile & experience",        panel: "p-owner",    focus: screenFocus("owner"),    marker: screenMarker("owner") },
   segments: { label: "Segment logic",  sub: "How I start a CRM program",   panel: "p-segments", noObj: true },
   results:  { label: "Last campaigns", sub: "Results, as reported",        panel: "p-results",  noObj: true },
@@ -45,7 +45,7 @@ const CHECKS = ["build", "proofs"];
 const OPTIONAL = ["owner", "segments", "results", "stack", "resume"];
 const ALL = [...CHECKS, "send", ...OPTIONAL];
 const IN3D = ALL.filter(id => !HOT[id].noObj);
-const OBJ = { build: ["Review the build", "switch the subscriber"], proofs: ["Proof it", "find 3 bugs"], send: ["Press send", "unlocks when both are green"] };
+const OBJ = { build: ["Review the build", "switch the subscriber"], proofs: ["Proof it", "find 3 bugs"], send: ["Schedule it", "unlocks when both are green"] };
 
 const SUBS = [
   { tab: "Ana",           name: "Ana",  holder: false, obc: 75,  desc: "credit $75 · no card" },
@@ -61,7 +61,7 @@ const BUGS = [
 const SPREADS = [
   { tab: "What I own",
     l: `<h5>End to end</h5><ul><li><b>The logic.</b> Segmentation, eligibility rules and personalisation, planned before a line of code.</li><li><b>The build.</b> AMPscript, SQL, HTML/CSS and data extensions in Salesforce Marketing Cloud.</li><li><b>The QA.</b> Debug mode on dev data, proofs per segment in Litmus, defaults and rendering checked.</li><li><b>The automation.</b> Journey Builder, Automation Studio, and AI-assisted scripts for the repetitive parts.</li></ul>`,
-    r: `<h5>Tonight</h5><ul><li>The build: one email, different logic per subscriber</li><li>The proof: catch the bugs before midnight</li><li>Send: when both are green</li></ul><h5>Also in the room</h5><ul><li>Segment logic, last campaigns, the stack, and the printer for my résumé</li></ul><h5>Working together</h5><p>Based in Curitiba, Brazil, working remotely with teams in the US and Brazil.</p>` },
+    r: `<h5>This week</h5><ul><li>The build: one email, different logic per subscriber</li><li>The proof: catch the bugs before it's scheduled</li><li>Schedule: days before launch, when both are green</li></ul><h5>Also in the room</h5><ul><li>Segment logic, last campaigns, the stack, and the printer for my résumé</li></ul><h5>Working together</h5><p>Based in Curitiba, Brazil, working remotely with teams in the US and Brazil.</p>` },
   { tab: "Experience",
     l: `<h4>Royal Caribbean Group</h4><p>Email Marketing and CRM Developer · Apr 2025 – present · Miami, remote</p><ul><li>Develop CRM solutions in Salesforce Marketing Cloud for booked-guest engagement, flash sales, promotional journeys and pre-cruise communications.</li><li>Turn business requirements into segmentation, eligibility logic, data extensions and personalised emails with AMPscript, SQL, HTML/CSS and Content Builder.</li><li>Configure Journey Builder and Automation Studio; own end-to-end QA, Litmus testing, troubleshooting and deployment support.</li><li>Built an AI-assisted Office Scripts workflow, used weekly by a teammate: 3–4 hours down to ~10 minutes.</li></ul>`,
     r: `<h4>Rebag</h4><p>Email Marketing and CRM Coordinator · Sep 2023 – Apr 2025 · New York</p><ul><li>Owned retention-channel operations across 900K+ monthly email and SMS sends in Klaviyo and Attentive.</li><li>Managed Bronze, Gold and Diamond loyalty logic with predictive and rules-based segments (purchase cadence, AOV, engagement).</li><li>Built CRM reporting on repeat purchase, LTV and revenue contribution (Looker, Rockerbox, Simon Data, Google Analytics).</li><li>BFCM: +39% orders and +10% revenue year over year, ~97% deliverability.</li></ul>` },
@@ -165,7 +165,7 @@ function completeCheck(id){
   $("objN").textContent = `${done.size}/${CHECKS.length}`; $("ck-" + id).textContent = "✓ checked";
   setLamps(); markVisited(id); sfx.big();
   if (gl) { G[id].flash = now(); animScreen(id, 1100); burst(id); }
-  if (allChecked()) { $("sendItem").classList.add("ready"); toast("Both checks green", "The send button is unlocked.", true); }
+  if (allChecked()) { $("sendItem").classList.add("ready"); toast("Both checks green", "The schedule button is unlocked.", true); }
   else toast(id === "build" ? "Build checked" : "Proof approved", "1 of 2 checks done", true);
 }
 
@@ -186,8 +186,8 @@ function startTyping(){ clearInterval(typeTimer); const el = $("typed"); let i =
 $("skipType").addEventListener("click", () => { clearInterval(typeTimer); $("typed").textContent = TYPED; });
 $("copyMail").addEventListener("click", async () => { try { await navigator.clipboard.writeText("gabr.oliveira@icloud.com"); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Copy the address on the left."; } });
 function setSendCopy(){
-  if (sent) { $("sendEyebrow").innerHTML = "00:00:00 · <b>delivered</b>"; $("sendBig").innerHTML = "Sent. <span>Zero errors.</span>"; $("sendStats").hidden = false; }
-  else { $("sendEyebrow").innerHTML = `${countdownText()} · <b>line open</b>`; $("sendBig").innerHTML = "Let's talk. <span>Before midnight.</span>"; $("sendStats").hidden = true; }
+  if (sent) { $("sendEyebrow").innerHTML = "Fri 00:00 · <b>delivered on time</b>"; $("sendBig").innerHTML = "On time. <span>Scheduled days early.</span>"; $("sendStats").hidden = false; }
+  else { $("sendEyebrow").innerHTML = `${countdownText()} · <b>line open</b>`; $("sendBig").innerHTML = "Let's talk. <span>Before Friday.</span>"; $("sendStats").hidden = true; }
 }
 
 function pushHash(id){ if (location.hash !== "#" + id) history[current || history.state?.panel ? "replaceState" : "pushState"]({ panel: id }, "", "#" + id); }
@@ -220,10 +220,13 @@ addEventListener("keydown", e => {
   if (current === "build" && mode === "game" && ["1", "2", "3"].includes(e.key)) pickSub(+e.key - 1);
 });
 
-/* countdown: three minutes to midnight, for real */
-const WINDOW = 180; let T0 = now(), midnightToast = false;
-function secondsLeft(){ return sent ? 0 : Math.max(0, WINDOW - Math.floor((now() - T0) / 1000)); }
-function countdownText(){ const s = secondsLeft(); const p = n => String(n).padStart(2, "0"); return `T-${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; }
+/* the clock: it's Tuesday 14:08 and the send goes out Friday 00:00; it ticks for real until it's scheduled, then fast-forwards */
+const WINDOW = 2 * 86400 + 9 * 3600 + 52 * 60; let T0 = now(), scheduled = false, ffLeft = null;
+const DAYS = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+function secondsLeft(){ if (sent) return 0; if (ffLeft != null) return Math.max(0, Math.round(ffLeft)); return Math.max(0, WINDOW - Math.floor((now() - T0) / 1000)); }
+// what the wall clock reads with s seconds to go (launch is Friday 00:00)
+function clockAt(s){ const t = 5 * 86400 - s; const d = Math.floor(t / 86400), r = ((t % 86400) + 86400) % 86400; return { day: DAYS[d], h: Math.floor(r / 3600), m: Math.floor(r / 60) % 60 }; }
+function countdownText(){ const s = secondsLeft(); const p = n => String(n).padStart(2, "0"), d = Math.floor(s / 86400); return `T-${d ? d + "D " : ""}${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; }
 
 /* ================= games: the build and the proof, played on the screens ================= */
 function gameBar(){
@@ -235,12 +238,12 @@ function gameBar(){
     txt.innerHTML = ok ? "<b>✓ Every variant checked.</b> Same email, three different results." : `<b>Switch the subscriber.</b> One email, different logic · ${st.seen.size}/3 checked`;
     btns.innerHTML = SUBS.map((s, i) => `<button class="gb ${i === st.sub ? "on" : ""} ${st.seen.has(i) ? "seen" : ""}" data-sub="${i}">${s.tab}</button>`).join("")
       + `<a class="gb" href="../projects/dynamic-email-proof/">Full demo ↗</a><button class="gb" data-act="more">Read more</button>`
-      + (ok ? `<button class="gb go" data-act="next">${done.has("proofs") ? "Next: press send →" : "Next: proof it →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
+      + (ok ? `<button class="gb go" data-act="next">${done.has("proofs") ? "Next: schedule it →" : "Next: proof it →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
   } else {
     const st = G.proofs, ok = done.has("proofs"), n = st.found.size;
     txt.innerHTML = ok ? "<b>✓ 3 of 3 bugs caught.</b> Ready for review." : `<b>Find 3 bugs</b> in this proof. Click them on the screen · ${n}/3 found`;
     btns.innerHTML = (ok ? "" : `<button class="gb" data-act="hint">Show me one</button>`) + `<button class="gb" data-act="more">Read more</button>`
-      + (ok ? `<button class="gb go" data-act="next">${done.has("build") ? "Next: press send →" : "Next: review the build →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
+      + (ok ? `<button class="gb go" data-act="next">${done.has("build") ? "Next: schedule it →" : "Next: review the build →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
   }
 }
 $("gbBtns").addEventListener("click", e => {
@@ -378,7 +381,7 @@ const DRAW = {
     st.misses.forEach(m => { const a = 1 - (now() - m.t) / 700; g.strokeStyle = `rgba(255,92,92,${a})`; g.lineWidth = 5; const s = 22; g.beginPath(); g.moveTo(m.x - s, m.y - s); g.lineTo(m.x + s, m.y + s); g.moveTo(m.x + s, m.y - s); g.lineTo(m.x - s, m.y + s); g.stroke(); g.fillStyle = `rgba(255,255,255,${a})`; g.font = `20px ${MONO}`; g.fillText("looks fine", m.x + 28, m.y + 6); });
     g.restore();
     const rx = 850, rw = w - rx - 48;
-    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText(ok ? "ALL BUGS CAUGHT" : "FIND THE BUGS BEFORE MIDNIGHT", rx, 124);
+    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText(ok ? "ALL BUGS CAUGHT" : "CATCH THEM BEFORE IT'S SCHEDULED", rx, 124);
     g.fillStyle = ok ? GO : "#ededed"; g.font = `500 150px ${SANS}`; g.fillText(`${f.size}/3`, rx - 6, 300);
     BUGS.forEach((b, i) => { const y0 = 360 + i * 120; g.fillStyle = "#151515"; g.fillRect(rx, y0, rw, 100); g.strokeStyle = f.has(i) ? GO : "#2d2d2d"; g.lineWidth = 2; g.strokeRect(rx, y0, rw, 100);
       if (f.has(i)) { g.fillStyle = GO; g.font = `600 28px ${SANS}`; g.fillText(`✓ ${b.title}`, rx + 20, y0 + 42); g.fillStyle = "#a1a1a1"; g.font = `20px ${MONO}`; g.fillText(b.detail, rx + 20, y0 + 76); }
@@ -387,6 +390,16 @@ const DRAW = {
     flashOverlay(g, w, h, st.flash);
   }
 };
+function drawFastForward(g, w, h, c){
+  const k = w / 1024, p = n => String(n).padStart(2, "0");
+  g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, w, h); g.strokeStyle = GO; g.lineWidth = 4 * k; g.strokeRect(8 * k, 8 * k, w - 16 * k, h - 16 * k);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = GO; g.font = `${28 * k}px ${MONO}`; g.fillText("✓ SCHEDULED · GOES OUT FRI 00:00", w / 2, 100 * k);
+  g.fillStyle = "#a1a1a1"; g.font = `${44 * k}px ${MONO}`; g.fillText(c.day, w / 2, h / 2 - 90 * k);
+  g.fillStyle = "#ededed"; g.font = `500 ${170 * k}px ${SANS}`; g.fillText(`${p(c.h)}:${p(c.m)}`, w / 2, h / 2 + 40 * k);
+  g.fillStyle = "#6f6f6f"; g.font = `${24 * k}px ${MONO}`; g.fillText("FAST-FORWARD ▶▶", w / 2, h - 80 * k);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+}
 function drawSendScreen(g, w, h, phase, p){
   const k = w / 1024;
   g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, w, h); g.strokeStyle = GO; g.lineWidth = 4 * k; g.strokeRect(8 * k, 8 * k, w - 16 * k, h - 16 * k);
@@ -403,7 +416,9 @@ function drawSendScreen(g, w, h, phase, p){
 let renderer, scene, camera, controls, gl = true;
 const pickables = [], markers = {}, hotMeshes = {}, screenTex = {}, screenMesh = {}, animUntil = {}, roomLights = [];
 let lamps = [], buttonCap, buttonCover, tickerTex, rackLeds, cityTex, fx = [], composer, bloom;
-const captionTex = {};
+const captionTex = {}; let dayMat;
+// daylight between about 7:00 and 18:00, with soft dawn and dusk
+const daylight = hr => Math.max(0, Math.min(1, Math.min((hr - 6) / 1.5, (19 - hr) / 1.5)));
 const glow = (hex, k) => new THREE.Color(hex).multiplyScalar(k);   // values above 1 feed the bloom
 const portrait = () => innerWidth / innerHeight < 0.8;
 const fovFor = () => portrait() ? 78 : innerWidth < 700 ? 64 : 52;
@@ -523,6 +538,15 @@ async function build(){
     layer("#0a0c10", 200, 470, false); layer("#0d1015", 120, 420, true);
   });
   add(new THREE.PlaneGeometry(CITY.w, CITY.h), new THREE.MeshBasicMaterial({ map: cityTex, toneMapped: false, fog: false }), CITY.x, CITY.y, CITY.z, null, { ry: Math.PI / 2, cast: false });
+  const dayTex = canvasTex(2048, 652, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#7f9fb8"); gr.addColorStop(1, "#c9d6df"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const layer = (col, minH, maxH, win) => { let x = 0; while (x < w) { const bw = 40 + rnd() * 110, bh = minH + rnd() * (maxH - minH); g.fillStyle = col; g.fillRect(x, h - bh, bw, bh);
+      if (win) { g.fillStyle = "rgba(220,232,240,.35)"; for (let yy = h - bh + 12; yy < h - 8; yy += 16) for (let xx = x + 7; xx < x + bw - 7; xx += 12) if (rnd() > .4) g.fillRect(xx, yy, 5, 8); }
+      x += bw + 3; } };
+    layer("#8a9cab", 200, 470, false); layer("#5d6f80", 120, 420, true);
+  });
+  dayMat = new THREE.MeshBasicMaterial({ map: dayTex, toneMapped: false, fog: false, transparent: true, opacity: 1, depthWrite: false });
+  add(new THREE.PlaneGeometry(CITY.w, CITY.h), dayMat, CITY.x + .01, CITY.y, CITY.z, null, { ry: Math.PI / 2, cast: false });
   for (let i = 0; i <= 5; i++) add(B(.06, CITY.h + .06, .05), bezel, CITY.x + .02, CITY.y, wz1 - i * CITY.w / 5);
   add(B(.06, .05, CITY.w), bezel, CITY.x + .02, wy1, CITY.z); add(B(.1, .05, CITY.w), bezel, CITY.x + .03, wy0, CITY.z);
   setLoad(.8);
@@ -564,9 +588,9 @@ function drawTicker(g, w, h){
   const left = secondsLeft();
   g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, w, h); g.strokeStyle = "#2d2d2d"; g.lineWidth = 3; g.strokeRect(3, 3, w - 6, h - 6);
   g.textBaseline = "middle"; g.font = `30px ${MONO}`; g.fillStyle = "#6f6f6f";
-  g.fillText(sent ? "SEND WINDOW · CLOSED" : left ? "SEND WINDOW · MIDNIGHT" : "IT'S MIDNIGHT", 28, h / 2);
-  g.textAlign = "right"; g.fillStyle = sent || allChecked() || !left ? GO : left < 30 ? BUG : "#ededed";
-  g.fillText(sent ? "DELIVERED" : left ? countdownText() : "WINDOW OPEN", w - 28, h / 2); g.textAlign = "left";
+  g.fillText(sent ? "BLACK FRIDAY · DELIVERED" : scheduled ? "✓ SCHEDULED · FRI 00:00" : "BLACK FRIDAY SEND · FRI 00:00", 28, h / 2);
+  g.textAlign = "right"; g.fillStyle = sent || scheduled || allChecked() ? GO : "#ededed";
+  g.fillText(sent ? "ON TIME" : countdownText(), w - 28, h / 2); g.textAlign = "left";
 }
 function setLamps(){
   if (!gl) return;
@@ -634,17 +658,30 @@ async function launch(){
     buttonCover.userData.open = now(); sfx.beep();
     await wait(650);
     buttonCap.emissiveIntensity = 5; sfx.press(); await wait(180); buttonCap.emissiveIntensity = 1.6;
+    scheduled = true; redraw(tickerTex, drawTicker); sfx.ok();
+    toast("Scheduled", "Goes out Friday at 00:00. Nothing left to do but wait.", true);
     await flyTo([0, 1.75, 2.2], [0, 1.75, -4.2], 1.2);
     const t = screenTex.build;
-    for (const n of [3, 2, 1]) { redraw(t, (g, w, h) => drawSendScreen(g, w, h, "count", n)); sfx.beep(); await wait(700); }
+    // fast-forward: days spin by on the big screen and the window goes through day and night
+    $("toast").classList.remove("on"); sfx.whoosh();
+    const startLeft = secondsLeft(), f0 = now(), FF = reduce ? 120 : 4600; let lastHour = -1;
+    await new Promise(res => { const step = () => { const k = Math.min(1, (now() - f0) / FF), e = k * k * (3 - 2 * k);
+        ffLeft = 3 + (startLeft - 3) * (1 - e); const c = clockAt(ffLeft);
+        redraw(t, (g, w, h) => drawFastForward(g, w, h, c)); redraw(tickerTex, drawTicker);
+        const dl = daylight(c.h + c.m / 60); if (dayMat) dayMat.opacity = dl;
+        roomLights.forEach(r => { if (r.l.isHemisphereLight) r.l.intensity = r.base * (.55 + .45 * dl); });
+        if (c.h !== lastHour) { lastHour = c.h; if (c.h % 3 === 0) sfx.click(); }
+        if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
+    for (const n of [3, 2, 1]) { ffLeft = n; redraw(tickerTex, drawTicker); redraw(t, (g, w, h) => drawSendScreen(g, w, h, "count", n)); sfx.beep(); await wait(700); }
+    ffLeft = 0; redraw(tickerTex, drawTicker);
     startSendFx(); sfx.whoosh();
     const t0 = now(), dur = reduce ? 100 : 3200; let shown = 0;
     await new Promise(res => { const step = () => { const k = Math.min(1, (now() - t0) / dur); redraw(t, (g, w, h) => drawSendScreen(g, w, h, k < 1 ? "send" : "done", ease(k)));
       const want = Math.floor(k * (FEED.length + .4)); while (shown < Math.min(want, FEED.length)) showFeed(shown++);
       if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
     sfx.big();
-  } else { for (let i = 0; i < FEED.length; i++) showFeed(i); }
-  sent = true; if (gl) redraw(tickerTex, drawTicker);
+  } else { scheduled = true; for (let i = 0; i < FEED.length; i++) showFeed(i); }
+  sent = true; ffLeft = null; roomLights.forEach(r => { if (r.l.isHemisphereLight) r.l.intensity = r.base * .7; }); if (gl) redraw(tickerTex, drawTicker);
   await wait(1600); clearFeed();
   if (gl) for (const id in SCREENS) drawScreen(id);
   sending = false; $("sendItem").classList.add("done");
@@ -662,9 +699,7 @@ function animate(t){
   if (!sending) for (const id in animUntil) { if (animUntil[id] > now()) drawScreen(id); else if (animUntil[id]) { animUntil[id] = 0; drawScreen(id); } }
   if (allChecked() && !sent && buttonCap && !reduce && !sending) buttonCap.emissiveIntensity = 1.4 + Math.sin(s * 5) * .9;
   if (buttonCover && buttonCover.userData.open) { const k = Math.min(1, (now() - buttonCover.userData.open) / 600); buttonCover.rotation.x = -1.9 * ease(k); }
-  if (t - lastTick > 1000) { lastTick = t; redraw(tickerTex, drawTicker); const left = secondsLeft();
-    if (!sent && !sending && entered && left > 0 && left <= 10) sfx.beep();
-    if (!sent && !sending && entered && left === 0 && !midnightToast) { midnightToast = true; toast("It's midnight", allChecked() ? "The window is open. Press send." : "The window is open. Finish the checks, then send."); } }
+  if (t - lastTick > 1000) { lastTick = t; redraw(tickerTex, drawTicker); }
   if (rackLeds && !reduce && t - lastLed > 140) { lastLed = t; const c = new THREE.Color(); for (let k = 0; k < 4; k++) rackLeds.setColorAt(Math.floor(rnd() * 54), rnd() > .35 ? c.copy(glow(GO, 2)) : c.set("#444")); rackLeds.instanceColor.needsUpdate = true; }
   fx = fx.filter(f => { const el = (now() - f.start) / 1000, a = f.pts.geometry.attributes.position;
     if (f.kind === "burst") { for (let i = 0; i < f.vel.length; i++) { a.array[i * 3] += f.vel[i].x * .016; a.array[i * 3 + 1] += f.vel[i].y * .016; a.array[i * 3 + 2] += f.vel[i].z * .016; f.vel[i].y -= .02; } f.pts.material.opacity = Math.max(0, 1 - el / f.life); }
@@ -712,7 +747,7 @@ function onMove(e){
   if (current) return;
   const id = pick(e), tip = $("tip");
   if (id !== hover) { if (hover) setGlow(hover, false); hover = id; if (id) setGlow(id, true); }
-  if (id) { const sub = id === "send" ? (sent ? "Delivered" : allChecked() ? "Both checks green. Press it." : `${done.size} of 2 checks done`) : HOT[id].sub;
+  if (id) { const sub = id === "send" ? (sent ? "Delivered" : allChecked() ? "Both checks green. Schedule it." : `${done.size} of 2 checks done`) : HOT[id].sub;
     tip.innerHTML = `${HOT[id].label}<small>${sub}</small>`; tip.style.display = "block"; tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; document.body.style.cursor = "pointer"; }
   else { tip.style.display = "none"; document.body.style.cursor = ""; }
 }
@@ -734,7 +769,7 @@ async function enter(){
   sfx.whoosh();
   await flyTo(HOME.pos.toArray(), HOME.target.toArray(), reduce || startId ? .01 : 2.6);
   controls.enabled = true; labelsEl.dataset.on = "1";
-  if (startId) openDirect(startId); else toast("Three minutes to midnight", "Review the build, proof it, then press send.");
+  if (startId) openDirect(startId); else toast("Tuesday. Launch is Friday, 00:00", "Review the build, proof it, then schedule it.");
 }
 $("enter").addEventListener("click", () => { if (ready || !gl) enter(); else { wantEnter = true; $("enter").textContent = "Powering up…"; } });
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>Launch night — Gabrielly Balão</title>
-<meta name="description" content="The days before a big send, rebuilt in 3D. Review Gabrielly Balão's build, catch the bugs in the proof, schedule it, then fast-forward and watch it go out on time.">
+<meta name="description" content="Gabrielly Balão's CRM portfolio as a 3D room: about her, work you can try, how she works, skills and tools, career and résumé. Then schedule a send and watch it go out on time.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 /* VOICE a hiring portfolio played as the days before a big send: calm, exact, nothing left to chance
@@ -125,7 +125,7 @@ a{color:inherit}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
 .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;z-index:3}
 .x:hover{border-color:var(--ink)}
-.eyebrow{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);display:flex;gap:10px;align-items:center}
+.eyebrow{padding-right:52px;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);display:flex;gap:10px;align-items:center}
 .eyebrow b{color:var(--go);font-weight:400}
 .panel h3{font:500 clamp(26px,3.4vw,40px)/1.05 var(--sans);letter-spacing:-.035em;margin:10px 0 18px;padding-right:48px;text-wrap:balance}
 .panel h3 span{color:var(--muted)}
@@ -235,6 +235,38 @@ a{color:inherit}
 .sendp .stats{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--dim);margin-bottom:22px}
 .sendp .stats b{color:var(--go);font-weight:400}
 #copied{font-size:14px;color:var(--muted)}
+/* tour panels */
+.about2{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center;margin:12px 0 22px;padding-right:44px}
+.about2 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border:1px solid var(--line)}
+.about2 h3{margin:0 0 12px;padding-right:0}
+.about2 p{color:var(--muted);margin:0 0 10px}
+.about2 .strong{color:var(--ink);font-size:17px;font-weight:500}
+.figs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs.four div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+.figs.four div+div{padding-left:18px!important;border-left:1px solid var(--line)!important}
+#p-work .slide+.slide{margin-top:22px}
+.mid{font-size:20px;font-weight:500;letter-spacing:-.015em;margin:26px 0 12px}
+.duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.uses{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px;color:var(--muted)}
+.uses b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.uses li{display:block}
+.tools2{display:grid;gap:10px;font-size:14px}
+.tools2 div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.tools2 span:first-child{color:var(--ink);font-weight:500}
+.tools2 span:last-child{color:var(--muted)}
+.xp2{border-top:1px solid var(--line)}
+.xp2 article{padding:18px 0;border-bottom:1px solid var(--line)}
+.xp2 .when{font-size:13.5px;color:var(--muted)}
+.xp2 .when b{color:var(--ink);font-size:16px;font-weight:600;margin-right:10px}
+.xp2 h4{font-size:18px;font-weight:500;margin:6px 0 4px;letter-spacing:-.01em}
+.xp2 ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:5px}
+.proof2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.proof2 b{color:var(--go);font-weight:600;margin-right:4px}
+.earlier2{padding:16px 0;color:var(--muted);font-size:13.5px}
+.earlier2 b{color:var(--ink);margin-right:8px}
+.nextrow{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.nextrow:empty{display:none}
+@media(max-width:760px){.about2{grid-template-columns:minmax(0,1fr)}.about2 img{max-width:180px}.figs.four{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.four div:nth-child(3){padding-left:0!important;border-left:0!important}.duo2{grid-template-columns:minmax(0,1fr)}}
 #nogl{position:fixed;inset:0;z-index:35;display:none;place-items:center;padding:24px;background:var(--paper);text-align:center}
 #nogl.on{display:grid}
 #nogl div{max-width:520px;display:grid;gap:14px;justify-items:center}
@@ -249,9 +281,9 @@ a{color:inherit}
   <div class="poster">
     <span class="kick"><i aria-hidden="true"></i>Tuesday 14:08 · the Black Friday send goes out Friday, 00:00</span>
     <h1 id="intro-title">Gabrielly Balão<span>Launch night.</span></h1>
-    <p>The biggest send of the year goes out Friday at midnight. It's Tuesday. Review the build, catch the bugs, schedule it, then watch it go out on time.</p>
+    <p>This is my portfolio as a 3D room. It's Tuesday, and a big email campaign goes out Friday at midnight. Walk through five stops to see who I am, try my work and see how I work. Then schedule the send and watch it go out on time.</p>
     <div class="acts">
-      <button class="btn solid" id="enter">Start the final checks <span aria-hidden="true">→</span></button>
+      <button class="btn solid" id="enter">Start the tour <span aria-hidden="true">→</span></button>
       <a class="btn" href="../">View the classic site</a>
     </div>
     <span class="load" id="load">Powering up the room <b><i id="loadbar"></i></b></span>
@@ -261,8 +293,8 @@ a{color:inherit}
 <div class="hud tl" id="hudL" hidden>
   <span class="tag">G. Balão · Launch night</span>
   <nav class="obj" id="obj" aria-label="Launch checklist">
-    <h2 id="objH" role="button" tabindex="0" aria-controls="objBody" aria-expanded="true">Launch <span id="objN">0/2</span></h2>
-    <div id="objBody"><ol id="objList"></ol><p class="also-h">Also in the room</p><ul class="also" id="alsoList"></ul></div>
+    <h2 id="objH" role="button" tabindex="0" aria-controls="objBody" aria-expanded="true">Your tour <span id="objN">0/5</span></h2>
+    <div id="objBody"><ol id="objList"></ol></div>
   </nav>
 </div>
 <div class="hud tr" id="hudR" hidden>
@@ -281,45 +313,63 @@ a{color:inherit}
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
   <h2 id="ovTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Portfolio panel</h2>
 
-  <article class="panel" id="p-owner" aria-label="Send owner">
+  <article class="panel" id="p-about" aria-label="About me">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">01 · send owner <b id="ck-owner"></b></span>
-    <div class="who">
-      <img src="../assets/img/gabrielly-balao.jpg" alt="Gabrielly Balão" width="84" height="84">
-      <div><h3>Gabrielly Balão</h3><p><b>CRM &amp; Marketing Operations</b> · AI &amp; automation · Data &amp; systems · Curitiba, Brazil</p></div>
+    <span class="eyebrow">Stop 1 · About me <b id="ck-owner"></b></span>
+    <div class="about2">
+      <img src="../assets/img/gabrielly-balao.jpg" alt="Portrait of Gabrielly Balão" width="400" height="500">
+      <div>
+        <h3>Hi, I'm Gabrielly. <span>I've worked CRM from every angle.</span></h3>
+        <p>Strategy and segmentation, lifecycle journeys, the AMPscript and SQL behind them, QA, reporting and the automation that keeps it all running. Eight years of it, across B2B and B2C, in tech, e-commerce, luxury resale and travel, for teams in Brazil and the US.</p>
+        <p class="strong">So I know what a CRM program needs to do for the business, and exactly how to build it.</p>
+        <p>Based in Curitiba, Brazil. Today I develop flash-sale, promotional and pre-cruise programs in Salesforce Marketing Cloud at Royal Caribbean Group, and I bring AI into my everyday work to automate the repetitive parts.</p>
+      </div>
     </div>
-    <div class="tabs" id="otabs"></div>
-    <div class="spread" id="spread"></div>
-    <div class="pnav"><button class="pbtn" id="oprev">← Prev</button><span class="dots" id="odots"></span><button class="pbtn" id="onext">Next →</button></div>
+    <div class="figs four">
+      <div><b>8+</b><span>years in CRM and lifecycle</span><small>tech, e-commerce, luxury, travel</small></div>
+      <div><b>900K+</b><span>email and SMS sends run monthly</span><small>Rebag, New York</small></div>
+      <div><b>+39%</b><span>BFCM orders year over year</span><small>Rebag, with +10% revenue</small></div>
+      <div><b>~10 min</b><span>weekly data prep, down from 3–4 h</span><small>Royal Caribbean Group</small></div>
+    </div>
+    <div class="nextrow" data-next></div>
   </article>
 
-  <article class="panel" id="p-segments" aria-label="Segment logic">
+  <article class="panel" id="p-work" aria-label="Try my work">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">02 · segment logic <b id="ck-segments"></b></span>
+    <span class="eyebrow">Stop 2 · Try my work <b id="ck-build"></b></span>
+    <h3>Work you can try. <span>Not screenshots.</span></h3>
+    <p class="sub">Recreations of real projects with fictional brands and data, keeping the logic I actually built. Open them and play.</p>
+    <div class="slide">
+      <div class="shot" aria-hidden="true"><div class="mm"><div class="hd">Daniel, your cruise extras are up to 50% off</div><div class="obc">You have $75.00 in onboard credit</div><div class="tl"><i></i><i></i><i></i><i></i></div></div></div>
+      <div><h4>Dynamic flash-sale email</h4><p>One SFMC email that renders differently for every guest. Switch subscribers and watch the subject, the onboard-credit banner, the card offer and the countdown change.</p>
+        <dl><dt>Built</dt><dd>Copy pulled by segment, eligibility rules with lookups against a cardholder data extension, and a credit banner shown only at $50 or more.</dd><dt>Tested</dt><dd>Test sends per subscriber profile to Litmus, cardholder and non-cardholder, plus render checks before anything went live.</dd></dl>
+        <div class="tags"><span>AMPscript</span><span>Data Extensions</span><span>HTML/CSS</span><span>Litmus</span></div>
+        <a class="btn solid" href="../projects/dynamic-email-proof/">Try the dynamic email ↗</a></div>
+    </div>
+    <div class="slide">
+      <div class="shot" aria-hidden="true"><div class="ms"><div><span>#</span><span>Segment</span><span>Offer</span><span>Disc.</span></div><div><span>2</span><span>Caribbean</span><span>WIFI-CAR</span><span>50%</span></div><div><span>3</span><span class="b">Carribean !</span><span></span><span>45%</span></div><div><span>4</span><span>Bahamas</span><span>DINE-BAH</span><span class="b">70% !</span></div><div><span>5</span><span>Mexico</span><span>DINE-MEX</span><span>25%</span></div></div></div>
+      <div><h4>Matrix Updater</h4><p>Four Office Scripts, used weekly by a teammate, that turn granular category worksheets into a checked, upload-ready data set. Run them, add a new category, or break the data and watch validation catch it.</p>
+        <dl><dt>Built</dt><dd>Aggregation, rule-based merging, completeness reporting and validation in TypeScript with Claude, plus an on-demand script for new categories and a README.</dd><dt>Tested</dt><dd>Compared cell by cell with hand-built matrices. In one reported test, 29,325 of 29,325 rows matched.</dd></dl>
+        <div class="tags"><span>TypeScript</span><span>Office Scripts</span><span>Excel</span><span>AI-assisted</span></div>
+        <a class="btn solid" href="../projects/matrix-updater/">Try the Matrix Updater ↗</a></div>
+    </div>
+    <p class="note">More on the way: a QA flow that takes one email through per-segment proofs, from Marketing Cloud to Litmus.</p>
+    <div class="nextrow" data-next></div>
+  </article>
+
+  <article class="panel" id="p-how" aria-label="How I work">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <span class="eyebrow">Stop 3 · How I work <b id="ck-proofs"></b></span>
     <h3>How I start a CRM program. <span>Data before tactics.</span></h3>
     <p class="sub">Whether it's an audit for a new brand or a new journey for my own team, I start from who the customers are and what they do, then build segments, test, and adjust every month.</p>
     <div class="flow">
       <div><small>01</small><b>Audit the customer data</b><p>Demographics: age, what they've already bought, what they haven't bought yet and what they want. Behaviour: pages visited, site activity and email engagement.</p></div>
       <div><small>02</small><b>Map the offer and the journey</b><p>Which products we can put in front of each customer, and which stage of the journey needs work first.</p></div>
-      <div><small>03</small><b>Build granular segments</b><p>Combine demographic and behavioural data into segments, and define what "engaged" and "VIP" mean for this brand.</p></div>
-      <div><small>04</small><b>Launch the first tests</b><p>Messages, timing and journeys designed to learn quickly.</p></div>
-      <div><small>05</small><b>Measure, then adjust monthly</b><p>Clicks and conversion lead the read. Opens are a secondary signal, not the goal.</p></div>
+      <div><small>03</small><b>Build granular segments</b><p>Combine demographic and behavioural data into segments, and define what "engaged" and "VIP" mean for this brand. Every brand has its own threshold.</p></div>
+      <div><small>04</small><b>Launch the first tests</b><p>A CRM strategy built on those segments: messages, timing and journeys designed to learn quickly.</p></div>
+      <div><small>05</small><b>Measure what moves the business, then adjust monthly</b><p>Clicks and conversion lead the read. Opens are a secondary signal, not the goal. Segments and journeys get refined month by month.</p></div>
     </div>
-  </article>
-
-  <article class="panel" id="p-build" aria-label="The builds">
-    <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">03 · the builds <b id="ck-build"></b></span>
-    <h3>Work you can try. <span>Not screenshots.</span></h3>
-    <p class="sub">Recreations of real projects with fictional brands and data, keeping the logic I actually built. Open them and play.</p>
-    <div id="slide"></div>
-    <div class="pnav"><button class="pbtn" id="sprev">← Prev build</button><span class="dots" id="sdots"></span><button class="pbtn" id="snext">Next build →</button></div>
-  </article>
-
-  <article class="panel" id="p-proofs" aria-label="Proofs">
-    <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">04 · proofs <b id="ck-proofs"></b></span>
-    <h3>How I take a build to launch.</h3>
+    <h4 class="mid">How I take a build to launch</h4>
     <div class="strip">
       <div><b>1 · scope</b><span>Requirements and success metric agreed</span></div>
       <div><b>2 · logic</b><span>Plan segmentation and personalisation logic</span></div>
@@ -328,62 +378,67 @@ a{color:inherit}
       <div><b>5 · check</b><span>Default values, links and rendering across clients</span></div>
       <div><b>6 · ship</b><span>Final sign-off before it goes out</span></div>
     </div>
-    <div class="checks">
-      <div><span>Copy row found for segment</span><span>✓</span></div>
-      <div><span>Cardholder: offer hidden</span><span>✓</span></div>
-      <div><span>Non-cardholder: offer shown</span><span>✓</span></div>
-      <div><span>Proofs sent to Litmus</span><span>✓</span></div>
-      <div class="ready"><span>Ready for review</span><span>→ ship</span></div>
-    </div>
-    <p class="note">Illustrative: the kind of logic and checks behind every build.</p>
+    <div class="nextrow" data-next></div>
   </article>
 
-  <article class="panel" id="p-results" aria-label="Results">
+  <article class="panel" id="p-skills" aria-label="Skills and tools">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">05 · last campaigns <b id="ck-results"></b></span>
-    <h3>Results, as reported. <span>Every number comes with its context.</span></h3>
-    <div class="figs">
-      <div><b>8+ yrs</b><span>CRM and lifecycle</span><small>Tech, e-commerce, luxury resale, travel</small></div>
-      <div><b>900K+</b><span>email + SMS sends a month</span><small>Rebag, New York</small></div>
-      <div><b>+39%</b><span>BFCM orders year over year</span><small>Rebag, with +10% revenue</small></div>
-      <div><b>~97%</b><span>deliverability</span><small>Rebag, list health and sender reputation</small></div>
-      <div><b>~10 min</b><span>weekly data prep, from 3–4 h</span><small>Royal Caribbean Group, Office Scripts</small></div>
-      <div><b>29,325</b><span>of 29,325 rows matched</span><small>One reported test of that workflow</small></div>
+    <span class="eyebrow">Stop 4 · Skills &amp; tools <b id="ck-stack"></b></span>
+    <h3>AI in my everyday work. <span>Practical, not hype.</span></h3>
+    <p class="sub">I use AI to build, automate and double-check my work, and I review everything before it goes live.</p>
+    <div class="duo2">
+      <div class="col"><h4>How I use it</h4><ul class="uses">
+        <li><b>A tool my teammate uses every week</b>The Matrix Updater: Office Scripts I built with Claude, kept inside Excel to avoid adoption friction. When a new product category broke it, my teammate flagged it on Teams and I shipped an on-demand script and an updated README.</li>
+        <li><b>QA in Marketing Cloud</b>I work with Claude to render-check emails, compare data extensions and send per-segment proofs to Litmus.</li>
+        <li><b>Building and coding</b>Codex and ChatGPT for scripting, debugging and prototyping; Microsoft Copilot across the Microsoft 365 workflow, with an agent in progress so teammates can QA flash-sale emails the way I do.</li>
+        <li><b>Learning now</b>Muse.</li></ul></div>
+      <div class="col"><h4>Toolbox</h4><div class="tools2">
+        <div><span>Lifecycle</span><span>Salesforce Marketing Cloud (Journey Builder, Automation Studio, Content Builder, Data Extensions), Klaviyo, HubSpot, Attentive, Simon Data</span></div>
+        <div><span>Code</span><span>AMPscript, SQL, HTML/CSS for email, TypeScript (Office Scripts), Git</span></div>
+        <div><span>QA &amp; data</span><span>Litmus, Looker, Rockerbox, Google Analytics, Excel</span></div>
+        <div><span>AI</span><span>Claude, ChatGPT, Codex, Microsoft Copilot; Muse (learning). AI-assisted development and workflow automation</span></div>
+        <div><span>Languages</span><span>Portuguese (native), English (fluent), French (beginner)</span></div></div></div>
     </div>
-    <p class="note">Figures from my CV and project reports; timings approximate.</p>
+    <div class="nextrow" data-next></div>
   </article>
 
-  <article class="panel" id="p-stack" aria-label="The stack">
+  <article class="panel" id="p-career" aria-label="My career and résumé">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">06 · the stack <b id="ck-stack"></b></span>
-    <h3>The stack. <span>The AI rack gets used every day.</span></h3>
-    <div class="cols">
-      <div class="col"><h4>Lifecycle</h4><ul><li>Salesforce Marketing Cloud</li><li>Journey Builder</li><li>Automation Studio</li><li>Klaviyo</li><li>HubSpot</li><li>Attentive</li><li>Simon Data</li></ul></div>
-      <div class="col"><h4>Code</h4><ul><li>AMPscript</li><li>SQL</li><li>HTML/CSS for email</li><li>TypeScript · Office Scripts</li><li>Git</li></ul></div>
-      <div class="col"><h4>QA &amp; data</h4><ul><li>Litmus</li><li>Looker</li><li>Rockerbox</li><li>Google Analytics</li><li>Excel</li></ul></div>
-      <div class="col"><h4>AI</h4><ul><li>Claude</li><li>ChatGPT</li><li>Codex</li><li>Microsoft Copilot</li><li>Muse <em>learning</em></li></ul></div>
+    <span class="eyebrow">Stop 5 · My career &amp; résumé <b id="ck-resume"></b></span>
+    <h3>Where I've done it. <span>With the numbers.</span></h3>
+    <p class="sub">From inbound marketing to writing the code, across tech, e-commerce, luxury resale and travel, in Brazil and the US.</p>
+    <div class="acts" style="margin-bottom:18px"><a class="btn solid" href="../assets/Gabrielly_Balao_CV.pdf">Download my CV (PDF)</a></div>
+    <div class="xp2">
+      <article><div class="when"><b>Royal Caribbean Group</b>Apr 2025 – present · Miami, FL · remote</div><h4>Email Marketing and CRM Developer</h4><ul>
+        <li>Develop CRM solutions in Salesforce Marketing Cloud for booked-guest engagement, flash sales, promotional journeys and pre-cruise communications.</li>
+        <li>Turn business requirements into segmentation, eligibility logic, data extensions and personalised emails with AMPscript, SQL, HTML/CSS and Content Builder.</li>
+        <li>Configure Journey Builder and Automation Studio; own end-to-end QA, Litmus testing, troubleshooting and deployment support.</li>
+        <li>Built an AI-assisted Excel and Office Scripts workflow, used weekly by a teammate, that prepares and validates the data extension behind our promotional campaigns.</li></ul>
+        <div class="proof2"><span><b>~10 min</b> weekly campaign data prep, down from 3–4 hours</span></div></article>
+      <article><div class="when"><b>Rebag</b>Sep 2023 – Apr 2025 · New York, NY</div><h4>Email Marketing and CRM Coordinator</h4><ul>
+        <li>Owned retention-channel operations across email and SMS in Klaviyo and Attentive: calendars, briefs, stakeholders, QA and execution.</li>
+        <li>Managed tier-based loyalty logic for Bronze, Gold and Diamond members, with predictive and rules-based segments built on purchase cadence, AOV and engagement.</li>
+        <li>Built CRM reporting on repeat purchase, LTV, revenue contribution and campaign performance (Looker, Rockerbox, Simon Data, Google Analytics).</li></ul>
+        <div class="proof2"><span><b>900K+</b> sends a month</span><span><b>+39%</b> BFCM orders, +10% revenue YoY</span><span><b>~97%</b> deliverability</span></div></article>
+      <article><div class="when"><b>iFood</b>Aug 2022 – Jul 2023 · São Paulo</div><h4>Senior CRM Analyst</h4><ul>
+        <li>Led CRM planning across email, cold email and SMS, aligning acquisition and retention with commercial priorities.</li>
+        <li>Built SQL-based automations, segmentation logic and audience workflows to scale CRM operations.</li>
+        <li>Built performance dashboards, turned campaign data into recommendations and supported sales training.</li></ul></article>
+      <article><div class="when"><b>TROC</b>Jan 2022 – Aug 2022 · Curitiba</div><h4>CRM Analyst</h4><ul>
+        <li>Defined lifecycle workflows, campaigns, segmentation and tests across the customer journey to improve retention.</li></ul></article>
+      <article><div class="when"><b>EuNerd</b>Dec 2020 – Jan 2022 · São Paulo</div><h4>Marketing Operations</h4><ul>
+        <li>Built CRM request SLAs, lead scoring, KPI dashboards, user-journey tracking, automation flows and account-based campaigns.</li>
+        <li>Connected B2B onboarding journeys with custom time-to-progress measurement in HubSpot.</li></ul></article>
+      <div class="earlier2"><b>Earlier</b> Communitive (Peepi) · Inbound Marketing Analyst · 2020 — Mapi · Inbound Marketing Analyst · 2019 — iProspect · Inbound Marketing Analyst · 2019 — VHSYS · Inbound Marketing Analyst · 2018–2019 — Beauty Date · Copywriter Assistant · 2017 — PUCPR · BA in Public Relations · 2014–2018</div>
     </div>
-    <div class="use">
-      <div><b>A tool my teammate uses weekly</b>The Matrix Updater, built with Claude inside Excel. A new category broke it; I shipped an on-demand script and an updated README.</div>
-      <div><b>Building and coding</b>Codex and ChatGPT for scripting, debugging and prototyping.</div>
-      <div><b>For my team, in progress</b>A Microsoft Copilot agent so teammates can QA flash-sale emails the way I do.</div>
-    </div>
-    <p class="note">Languages: Portuguese (native) · English (fluent) · French (beginner)</p>
-  </article>
-
-  <article class="panel" id="p-resume" aria-label="Résumé">
-    <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">07 · run sheet <b id="ck-resume"></b></span>
-    <h3>Résumé, printed fresh.</h3>
-    <div class="paper"><pre id="typed"></pre></div>
-    <div class="acts" style="margin-top:18px"><a class="btn solid" href="../assets/Gabrielly_Balao_CV.pdf">Download the CV (PDF)</a><button class="btn" id="skipType">Skip printing</button></div>
+    <div class="nextrow" data-next></div>
   </article>
 
   <article class="panel sendp" id="p-send" aria-label="Contact">
     <button class="x" data-close aria-label="Close">✕</button>
     <span class="eyebrow" id="sendEyebrow">Fri 00:00 · <b>delivered on time</b></span>
     <p class="big" id="sendBig">On time. <span>Scheduled days early.</span></p>
-    <div class="stats" id="sendStats"><span><b>✓</b> every variant checked</span><span><b>✓</b> 3 of 3 bugs caught</span><span><b>✓</b> scheduled Tuesday</span><span><b>✓</b> zero errors</span></div>
+    <div class="stats" id="sendStats"><span><b>✓</b> every customer's version checked</span><span><b>✓</b> every segment proofed in Litmus</span><span><b>✓</b> scheduled Tuesday</span><span><b>✓</b> zero errors</span></div>
     <p>That's how I work on every launch. Based in Curitiba, Brazil, working remotely with teams in the US and Brazil. Email me or find me on LinkedIn.</p>
     <div class="acts">
       <a class="btn solid" href="mailto:gabr.oliveira@icloud.com">gabr.oliveira@icloud.com</a>
@@ -398,6 +453,6 @@ a{color:inherit}
 <div id="nogl"><div><h2>This room needs 3D graphics</h2><p>Your browser couldn't start WebGL. You can still open every part of the portfolio from the checklist, or read the classic site.</p><a class="btn" href="../">View the classic site</a></div></div>
 
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
-<script type="module" src="launch.js?v=4"></script>
+<script type="module" src="launch.js?v=7"></script>
 </body>
 </html>

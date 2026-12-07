@@ -32,25 +32,24 @@ const CITY = { x: -5.97, y: 1.75, z: -1.0, w: 6.6, h: 2.1 };
 
 /* ================= content ================= */
 const HOT = {
-  build:    { label: "The build",      sub: "Switch the subscriber",       panel: "p-build",    marker: screenMarker("build", -.95) },
-  proofs:   { label: "The proof",      sub: "Find 3 bugs",                 panel: "p-proofs",   marker: screenMarker("proofs") },
-  send:     { label: "Schedule",       sub: "Unlocks when both are green", panel: "p-send",     focus: [[0, 1.5, .75], [0, .82, -.7]], marker: [BUTTON.x, BUTTON.y + .2, BUTTON.z] },
-  owner:    { label: "Send owner",     sub: "Profile & experience",        panel: "p-owner",    focus: screenFocus("owner"),    marker: screenMarker("owner") },
-  segments: { label: "Segment logic",  sub: "How I start a CRM program",   panel: "p-segments", noObj: true },
-  results:  { label: "Last campaigns", sub: "Results, as reported",        panel: "p-results",  noObj: true },
-  stack:    { label: "The stack",      sub: "Toolbox & AI",                panel: "p-stack",    focus: [[3.2, 1.55, 1.1], [RACK.x, 1.15, RACK.z]], marker: [RACK.x - .1, 2.35, RACK.z] },
-  resume:   { label: "Printer",        sub: "Résumé",                      panel: "p-resume",   focus: [[-3.3, 1.45, 1.3], [PRINTER.x, .9, PRINTER.z]], marker: [PRINTER.x + .05, 1.35, PRINTER.z] }
+  owner:    { label: "About me",           sub: "Who I am and my results",                  panel: "p-about",  focus: screenFocus("owner"),  marker: screenMarker("owner") },
+  build:    { label: "Try my work",        sub: "Pick a customer and see the email change", panel: "p-work",   marker: screenMarker("build", -.95) },
+  proofs:   { label: "How I work",         sub: "How I plan, build and check a campaign",   panel: "p-how",    focus: screenFocus("proofs"), marker: screenMarker("proofs") },
+  stack:    { label: "Skills & tools",     sub: "The tools I use and how I use AI",         panel: "p-skills", focus: [[3.2, 1.55, 1.1], [RACK.x, 1.15, RACK.z]], marker: [RACK.x - .1, 2.35, RACK.z] },
+  resume:   { label: "My career & résumé", sub: "Every job, with numbers, and my CV",       panel: "p-career", focus: [[-3.3, 1.45, 1.3], [PRINTER.x, .9, PRINTER.z]], marker: [PRINTER.x + .05, 1.35, PRINTER.z] },
+  send:     { label: "Schedule the send",  sub: "Final step: unlocks after the tour",       panel: "p-send",   focus: [[0, 1.5, .75], [0, .82, -.7]], marker: [BUTTON.x, BUTTON.y + .2, BUTTON.z] }
 };
-const CHECKS = ["build", "proofs"];
-const OPTIONAL = ["owner", "segments", "results", "stack", "resume"];
-const ALL = [...CHECKS, "send", ...OPTIONAL];
-const IN3D = ALL.filter(id => !HOT[id].noObj);
-const OBJ = { build: ["Review the build", "switch the subscriber"], proofs: ["Proof it", "find 3 bugs"], send: ["Schedule it", "unlocks when both are green"] };
+const CHECKS = ["owner", "build", "proofs", "stack", "resume"];
+const OPTIONAL = [];
+const ALL = [...CHECKS, "send"];
+const IN3D = ALL;
+const OBJ = { owner: ["About me", "who I am and my results"], build: ["Try my work", "pick a customer, see the email change"], proofs: ["How I work", "plan, build and check"], stack: ["Skills & tools", "tools and how I use AI"], resume: ["My career & résumé", "every job, with numbers"], send: ["Schedule the send", "final step · unlocks after the tour"] };
+const nextStop = (skip) => CHECKS.find(c => !done.has(c) && c !== skip) || null;
 
 const SUBS = [
-  { tab: "Ana",           name: "Ana",  holder: false, obc: 75,  desc: "credit $75 · no card" },
-  { tab: "Luis",          name: "Luis", holder: true,  obc: 20,  desc: "credit $20 · cardholder" },
-  { tab: "No first name", name: "",     holder: false, obc: 120, desc: "credit $120 · no card" }
+  { tab: "Ana",           name: "Ana",  holder: false, obc: 75,  desc: "$75 credit · no card" },
+  { tab: "Luis",          name: "Luis", holder: true,  obc: 20,  desc: "$20 credit · has card" },
+  { tab: "No first name", name: "",     holder: false, obc: 120, desc: "$120 credit · no card" }
 ];
 const BUGS = [
   { title: "Empty first name",      detail: "Fallback added: \"Hi there,\"" },
@@ -58,38 +57,6 @@ const BUGS = [
   { title: "Broken link (404)",     detail: "Tracked URL restored" }
 ];
 
-const SPREADS = [
-  { tab: "What I own",
-    l: `<h5>End to end</h5><ul><li><b>The logic.</b> Segmentation, eligibility rules and personalisation, planned before a line of code.</li><li><b>The build.</b> AMPscript, SQL, HTML/CSS and data extensions in Salesforce Marketing Cloud.</li><li><b>The QA.</b> Debug mode on dev data, proofs per segment in Litmus, defaults and rendering checked.</li><li><b>The automation.</b> Journey Builder, Automation Studio, and AI-assisted scripts for the repetitive parts.</li></ul>`,
-    r: `<h5>This week</h5><ul><li>The build: one email, different logic per subscriber</li><li>The proof: catch the bugs before it's scheduled</li><li>Schedule: days before launch, when both are green</li></ul><h5>Also in the room</h5><ul><li>Segment logic, last campaigns, the stack, and the printer for my résumé</li></ul><h5>Working together</h5><p>Based in Curitiba, Brazil, working remotely with teams in the US and Brazil.</p>` },
-  { tab: "Experience",
-    l: `<h4>Royal Caribbean Group</h4><p>Email Marketing and CRM Developer · Apr 2025 – present · Miami, remote</p><ul><li>Develop CRM solutions in Salesforce Marketing Cloud for booked-guest engagement, flash sales, promotional journeys and pre-cruise communications.</li><li>Turn business requirements into segmentation, eligibility logic, data extensions and personalised emails with AMPscript, SQL, HTML/CSS and Content Builder.</li><li>Configure Journey Builder and Automation Studio; own end-to-end QA, Litmus testing, troubleshooting and deployment support.</li><li>Built an AI-assisted Office Scripts workflow, used weekly by a teammate: 3–4 hours down to ~10 minutes.</li></ul>`,
-    r: `<h4>Rebag</h4><p>Email Marketing and CRM Coordinator · Sep 2023 – Apr 2025 · New York</p><ul><li>Owned retention-channel operations across 900K+ monthly email and SMS sends in Klaviyo and Attentive.</li><li>Managed Bronze, Gold and Diamond loyalty logic with predictive and rules-based segments (purchase cadence, AOV, engagement).</li><li>Built CRM reporting on repeat purchase, LTV and revenue contribution (Looker, Rockerbox, Simon Data, Google Analytics).</li><li>BFCM: +39% orders and +10% revenue year over year, ~97% deliverability.</li></ul>` },
-  { tab: "Earlier",
-    l: `<h4>iFood · TROC</h4><p><b>Senior CRM Analyst, iFood</b> · Aug 2022 – Jul 2023 · São Paulo</p><ul><li>Led CRM planning across email, cold email and SMS.</li><li>Built SQL-based automations, segmentation logic and audience workflows.</li><li>Built performance dashboards and supported sales training.</li></ul><p style="margin-top:12px"><b>CRM Analyst, TROC</b> · Jan – Aug 2022 · Curitiba</p><ul><li>Defined lifecycle workflows, campaigns, segmentation and tests to improve retention.</li></ul>`,
-    r: `<h4>EuNerd · before</h4><p><b>Marketing Operations, EuNerd</b> · Dec 2020 – Jan 2022</p><ul><li>CRM request SLAs, lead scoring, KPI dashboards, journey tracking and ABM in HubSpot.</li></ul><h5>Earlier</h5><p>Communitive (Peepi), Mapi, iProspect, VHSYS: Inbound Marketing Analyst, 2018–2020 · Beauty Date: Copywriter Assistant, 2017</p><h5>Education</h5><p>BA in Public Relations, PUCPR, 2014–2018</p>` }
-];
-const SLIDES = [
-  `<div class="slide"><div class="shot" aria-hidden="true"><div class="mm"><div class="hd">Daniel, your cruise extras are up to 50% off</div><div class="obc">You have $75.00 in onboard credit</div><div class="tl"><i></i><i></i><i></i><i></i></div></div><span class="mini-tag" style="top:18px;right:18px">IF @obc &gt;= 50</span><span class="mini-tag" style="bottom:18px;left:18px">IF EMPTY(@holder)</span></div><div><h4>Dynamic flash-sale email</h4><p>One SFMC email that renders differently for every guest. Switch subscribers and watch the subject, the onboard-credit banner, the card offer and the countdown change.</p><dl><dt>Built</dt><dd>Copy by segment, cardholder eligibility via lookups, a credit banner only at $50+.</dd><dt>Tested</dt><dd>Test sends per subscriber profile to Litmus, render checks before launch.</dd></dl><div class="tags"><span>AMPscript</span><span>Data Extensions</span><span>HTML/CSS</span><span>Litmus</span></div><a class="btn solid" href="../projects/dynamic-email-proof/">Open the demo ↗</a></div></div>`,
-  `<div class="slide"><div class="shot" aria-hidden="true"><div class="ms"><div><span>#</span><span>Segment</span><span>Offer</span><span>Disc.</span></div><div><span>2</span><span>Caribbean</span><span>WIFI-CAR</span><span>50%</span></div><div><span>3</span><span class="b">Carribean !</span><span></span><span>45%</span></div><div><span>4</span><span>Bahamas</span><span>DINE-BAH</span><span class="b">70% !</span></div><div><span>5</span><span>Mexico</span><span>DINE-MEX</span><span>25%</span></div></div></div><div><h4>Matrix Updater</h4><p>Four Office Scripts, used weekly by a teammate, that turn granular category worksheets into a checked, upload-ready data set.</p><dl><dt>Built</dt><dd>Four Office Scripts with Claude: aggregate, merge, completeness, validate. Plus an on-demand script for new categories.</dd><dt>Tested</dt><dd>Cell by cell against hand-built data; 29,325 of 29,325 rows matched in one test.</dd></dl><div class="tags"><span>TypeScript</span><span>Office Scripts</span><span>Excel</span><span>Claude</span></div><a class="btn solid" href="../projects/matrix-updater/">Open the demo ↗</a></div></div>`
-];
-const TYPED = `GABRIELLY DE OLIVEIRA BALÃO
-CRM & Marketing Operations · AI & Automation · Curitiba, Brazil
-
-SUMMARY
-8+ years in CRM and marketing operations across technology,
-e-commerce, luxury resale and travel. Hands-on with Salesforce
-Marketing Cloud, Klaviyo, HubSpot and Attentive. I build
-data-driven workflows, personalised journeys and AI-assisted
-tools that make teams faster and more accurate.
-
-NOW   Royal Caribbean Group · Email Marketing & CRM Developer
-2023  Rebag (New York) · Email Marketing & CRM Coordinator
-2022  iFood · Senior CRM Analyst
-2022  TROC · CRM Analyst
-2020  EuNerd · Marketing Operations
-
-STACK AMPscript · SQL · HTML/CSS · TypeScript · Litmus · Claude`;
 // fictional subscribers shown while the send goes out
 const FEED = [
   ["ana@ · non-cardholder · credit $75", "<b>Ana</b>, your cruise extras are up to 50% off. You have $75.00 in onboard credit."],
@@ -148,8 +115,7 @@ const regions = { build: [], proofs: [] };
 const allChecked = () => CHECKS.every(id => done.has(id));
 
 const listEl = $("objList");
-listEl.innerHTML = ["build", "proofs", "send"].map(id => `<li class="${id === "send" ? "send" : ""}"><button data-go="${id}" ${id === "send" ? 'id="sendItem"' : ""}>${OBJ[id][0]}<small>${OBJ[id][1]}</small></button></li>`).join("");
-$("alsoList").innerHTML = OPTIONAL.map(id => `<li><button data-go="${id}">${HOT[id].label}</button></li>`).join("");
+listEl.innerHTML = [...CHECKS, "send"].map(id => `<li class="${id === "send" ? "send" : ""}"><button data-go="${id}" ${id === "send" ? 'id="sendItem"' : ""}><span>${OBJ[id][0]}<small>${OBJ[id][1]}</small></span></button></li>`).join("");
 $("obj").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 const objH = $("objH");
 function setObjMin(min){ $("obj").classList.toggle("min", min); objH.setAttribute("aria-expanded", String(!min)); }
@@ -163,27 +129,14 @@ function completeCheck(id){
   if (!CHECKS.includes(id) || done.has(id)) return; done.add(id);
   listEl.querySelector(`[data-go="${id}"]`).classList.add("done");
   $("objN").textContent = `${done.size}/${CHECKS.length}`; $("ck-" + id).textContent = "✓ checked";
-  setLamps(); markVisited(id); sfx.big();
-  if (gl) { G[id].flash = now(); animScreen(id, 1100); burst(id); }
-  if (allChecked()) { $("sendItem").classList.add("ready"); toast("Both checks green", "The schedule button is unlocked.", true); }
-  else toast(id === "build" ? "Build checked" : "Proof approved", "1 of 2 checks done", true);
+  setLamps(); markVisited(id); sfx.ok();
+  if (gl && G[id]) { G[id].flash = now(); animScreen(id, 1100); } if (gl && SCREENS[id]) burst(id);
+  const n = nextStop(), msg = allChecked() ? ["Tour complete", "The schedule button is unlocked."] : [`${HOT[id].label} ✓`, `${done.size} of ${CHECKS.length} stops · next: ${HOT[n].label}`];
+  if (allChecked()) { $("sendItem").classList.add("ready"); sfx.big(); }
+  if (mode === "panel") pending = [...msg, true]; else toast(msg[0], msg[1], true);
 }
 
 /* ================= text panels (and the no-WebGL path) ================= */
-function renderSpread(){
-  const s = SPREADS[spreadI];
-  $("spread").innerHTML = `<div>${s.l}</div><div>${s.r}</div>`;
-  $("otabs").innerHTML = SPREADS.map((x, i) => `<button data-t="${i}" class="${i === spreadI ? "on" : ""}">${x.tab}</button>`).join("");
-  $("odots").textContent = `${spreadI + 1} / ${SPREADS.length}`; $("oprev").disabled = spreadI === 0; $("onext").disabled = spreadI === SPREADS.length - 1;
-}
-$("otabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { spreadI = +b.dataset.t; renderSpread(); } });
-$("oprev").addEventListener("click", () => { if (spreadI > 0) { spreadI--; renderSpread(); } });
-$("onext").addEventListener("click", () => { if (spreadI < SPREADS.length - 1) { spreadI++; renderSpread(); } });
-function renderSlide(){ $("slide").innerHTML = SLIDES[slideI]; $("sdots").textContent = `${slideI + 1} / ${SLIDES.length}`; $("sprev").disabled = slideI === 0; $("snext").disabled = slideI === SLIDES.length - 1; }
-$("sprev").addEventListener("click", () => { if (slideI > 0) { slideI--; renderSlide(); } });
-$("snext").addEventListener("click", () => { if (slideI < SLIDES.length - 1) { slideI++; renderSlide(); } });
-function startTyping(){ clearInterval(typeTimer); const el = $("typed"); let i = 0; el.textContent = ""; if (reduce) { el.textContent = TYPED; return; } typeTimer = setInterval(() => { i += 3; el.textContent = TYPED.slice(0, i); if (i % 30 === 0) sfx.click(); if (i >= TYPED.length) clearInterval(typeTimer); }, 16); }
-$("skipType").addEventListener("click", () => { clearInterval(typeTimer); $("typed").textContent = TYPED; });
 $("copyMail").addEventListener("click", async () => { try { await navigator.clipboard.writeText("gabr.oliveira@icloud.com"); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Copy the address on the left."; } });
 function setSendCopy(){
   if (sent) { $("sendEyebrow").innerHTML = "Fri 00:00 · <b>delivered on time</b>"; $("sendBig").innerHTML = "On time. <span>Scheduled days early.</span>"; $("sendStats").hidden = false; }
@@ -196,27 +149,26 @@ function openPanel(id){
   $("toast").classList.remove("on"); pushHash(id); hideAll(); current = id; mode = "panel";
   const h = HOT[id]; document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === h.panel));
   $("ov").classList.add("on"); $("ovTitle").textContent = h.label;
-  if (id === "owner") renderSpread(); if (id === "build") renderSlide(); if (id === "resume") startTyping(); if (id === "send") setSendCopy();
-  if (OPTIONAL.includes(id) && !seenOpt.has(id)) { seenOpt.add(id); markVisited(id); }
-  if (!gl && CHECKS.includes(id)) completeCheck(id);
+  if (id === "send") setSendCopy();
+  if (CHECKS.includes(id)) completeCheck(id);
+  // a clear way on to the next stop
+  const nx = document.querySelector(`#${h.panel} [data-next]`);
+  if (nx) { const n = nextStop(id); nx.innerHTML = n ? `<button class="btn solid" data-nextgo="${n}">Next stop: ${HOT[n].label} →</button>` : sent ? "" : `<button class="btn solid" data-nextgo="send" style="background:var(--go);border-color:var(--go);color:#04140a">Final step: schedule the send →</button>`; }
   const x = document.querySelector(`#${h.panel} .x`); if (x) x.focus({ preventScroll: true });
 }
 function requestClose(){ if (!current) return; if (history.state?.panel) history.back(); else closeAll(); }
 function closeAll(){
   if (!current) return; const was = current; current = null; mode = null; clearInterval(typeTimer); hideAll();
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  if (done.size >= 1 && !closeAll.collapsed) { closeAll.collapsed = true; setObjMin(true); }
   if (!sending) flyHome().then(() => { if (pending) { toast(...pending); pending = null; } });
   const b = $("obj").querySelector(`[data-go="${was}"]`); if (b) b.focus({ preventScroll: true });
 }
 addEventListener("popstate", e => { const id = e.state?.panel || location.hash.slice(1); if (HOT[id]) { if (current !== id) openDirect(id); } else closeAll(); });
-$("ov").addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("ov")) requestClose(); });
+$("ov").addEventListener("click", e => { const n = e.target.closest("[data-nextgo]"); if (n) return go(n.dataset.nextgo); if (e.target.closest("[data-close]") || e.target === $("ov")) requestClose(); });
 $("overview").addEventListener("click", () => { if (current) requestClose(); else flyHome(); });
 $("contactChip").addEventListener("click", () => openDirect("send"));
 addEventListener("keydown", e => {
   if (e.key === "Escape") requestClose();
-  if (current === "owner" && mode === "panel") { if (e.key === "ArrowRight") $("onext").click(); if (e.key === "ArrowLeft") $("oprev").click(); }
-  if (current === "build" && mode === "panel") { if (e.key === "ArrowRight") $("snext").click(); if (e.key === "ArrowLeft") $("sprev").click(); }
   if (current === "build" && mode === "game" && ["1", "2", "3"].includes(e.key)) pickSub(+e.key - 1);
 });
 
@@ -235,15 +187,15 @@ function gameBar(){
   bar.hidden = false; $("hudL").style.visibility = "hidden"; $("hint").style.visibility = "hidden";
   if (current === "build") {
     const st = G.build, ok = done.has("build");
-    txt.innerHTML = ok ? "<b>✓ Every variant checked.</b> Same email, three different results." : `<b>Switch the subscriber.</b> One email, different logic · ${st.seen.size}/3 checked`;
+    txt.innerHTML = ok ? "<b>✓ You've seen all three.</b> One email, built once, personal for every customer." : `<b>Pick a customer.</b> The same email changes for each person · ${st.seen.size}/3 seen`;
     btns.innerHTML = SUBS.map((s, i) => `<button class="gb ${i === st.sub ? "on" : ""} ${st.seen.has(i) ? "seen" : ""}" data-sub="${i}">${s.tab}</button>`).join("")
-      + `<a class="gb" href="../projects/dynamic-email-proof/">Full demo ↗</a><button class="gb" data-act="more">Read more</button>`
-      + (ok ? `<button class="gb go" data-act="next">${done.has("proofs") ? "Next: schedule it →" : "Next: proof it →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
+      + `<button class="gb" data-act="more">See both projects</button><a class="gb" href="../projects/dynamic-email-proof/">Try the full demo ↗</a>`
+      + (ok ? `<button class="gb go" data-act="next">${nextStop() ? "Next stop: " + HOT[nextStop()].label + " →" : "Final step: schedule the send →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
   } else {
     const st = G.proofs, ok = done.has("proofs"), n = st.found.size;
     txt.innerHTML = ok ? "<b>✓ 3 of 3 bugs caught.</b> Ready for review." : `<b>Find 3 bugs</b> in this proof. Click them on the screen · ${n}/3 found`;
     btns.innerHTML = (ok ? "" : `<button class="gb" data-act="hint">Show me one</button>`) + `<button class="gb" data-act="more">Read more</button>`
-      + (ok ? `<button class="gb go" data-act="next">${done.has("build") ? "Next: schedule it →" : "Next: review the build →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
+      + (ok ? `<button class="gb go" data-act="next">${done.has("build") ? "Next: schedule it →" : "Next: email templates simulation →"}</button>` : "") + `<button class="gb" data-act="close" aria-label="Back to the room">✕</button>`;
   }
 }
 $("gbBtns").addEventListener("click", e => {
@@ -253,7 +205,7 @@ $("gbBtns").addEventListener("click", e => {
   if (a === "close") requestClose();
   if (a === "more") openPanel(current);
   if (a === "hint") showHint();
-  if (a === "next") go(allChecked() ? "send" : current === "build" ? "proofs" : "build");
+  if (a === "next") go(nextStop() || "send");
 });
 function enterGame(id){
   $("toast").classList.remove("on"); pushHash(id); hideAll(); current = id; mode = "game"; hideTip();
@@ -278,8 +230,8 @@ function showHint(){ const st = G.proofs; const left = [0, 1, 2].filter(i => !st
 /* ---------- canvas drawing ---------- */
 const MONO = "ui-monospace, Menlo, Consolas, monospace", SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const photo = new Image(); photo.src = "../assets/img/gabrielly-balao.jpg";
-const TITLES = { owner: "SEND OWNER", segments: "SEGMENT LOGIC", build: "THE BUILD", proofs: "THE PROOF · LITMUS", results: "LAST CAMPAIGNS" };
-const CAPTION = { owner: ["01 · SEND OWNER", "PROFILE"], proofs: ["03 · THE PROOF", "FIND 3 BUGS"] };
+const TITLES = { owner: "ABOUT ME", build: "TRY MY WORK · ONE EMAIL, THREE CUSTOMERS", proofs: "HOW I WORK" };
+const CAPTION = { owner: ["STOP 1 · ABOUT ME", "WHO I AM"], proofs: ["STOP 3 · HOW I WORK", "PLAN · BUILD · CHECK"] };
 function frame(g, w, h, title, status, statusCol){
   const k = w / 1024;
   g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, w, h);
@@ -298,28 +250,21 @@ function flashOverlay(g, w, h, t0){
 }
 
 const DRAW = {
-  owner(g, w, h){ const ck = seenOpt.has("owner"); frame(g, w, h, TITLES.owner, ck ? "✓ SEEN" : "PROFILE", ck ? GO : null);
+  owner(g, w, h){ const ck = done.has("owner"); frame(g, w, h, TITLES.owner, ck ? "✓ SEEN" : "WHO I AM", ck ? GO : null);
     if (photo.complete && photo.naturalWidth) { const s = Math.min(photo.naturalWidth, photo.naturalHeight * .9); g.drawImage(photo, (photo.naturalWidth - s) / 2, photo.naturalHeight * .08, s, s, 40, 104, 250, 250); } else { g.fillStyle = "#1a1a1a"; g.fillRect(40, 104, 250, 250); }
     g.strokeStyle = "#2d2d2d"; g.strokeRect(40, 104, 250, 250);
-    g.fillStyle = "#6f6f6f"; g.font = `24px ${MONO}`; g.fillText("OWNER", 330, 130);
+    g.fillStyle = "#6f6f6f"; g.font = `24px ${MONO}`; g.fillText("HI, I'M", 330, 130);
     g.fillStyle = "#ededed"; g.font = `500 60px ${SANS}`; g.fillText("Gabrielly", 326, 196); g.fillText("Balão", 326, 258);
     g.fillStyle = "#a1a1a1"; g.font = `28px ${SANS}`; g.fillText("CRM & Marketing Operations", 330, 314);
-    g.font = `24px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("8+ YRS · SFMC · AMPSCRIPT · SQL", 40, 420); g.fillText("CURITIBA, BRAZIL · REMOTE", 40, 460); },
-  segments(g, w, h){ frame(g, w, h, TITLES.segments, seenOpt.has("segments") ? "✓ SEEN" : "DATA BEFORE TACTICS", seenOpt.has("segments") ? GO : null);
-    [["ENGAGED · 90D", .72], ["VIP", .28], ["CARDHOLDERS", .41], ["CREDIT ≥ $50", .53], ["NO FIRST NAME", .09]].forEach(([t, v], i) => { const y = 130 + i * 86; g.fillStyle = "#a1a1a1"; g.font = `26px ${MONO}`; g.fillText(t, 40, y); g.fillStyle = "#1f1f1f"; g.fillRect(40, y + 22, w - 80, 22); g.fillStyle = i === 4 ? "#6f6f6f" : "#ededed"; g.fillRect(40, y + 22, (w - 80) * v, 22); });
-    g.fillStyle = "#6f6f6f"; g.font = `22px ${MONO}`; g.fillText("ILLUSTRATIVE", 40, h - 40); },
-  results(g, w, h){ frame(g, w, h, TITLES.results, seenOpt.has("results") ? "✓ SEEN" : "AS REPORTED", seenOpt.has("results") ? GO : null);
-    [["+39%", "BFCM ORDERS YOY"], ["900K+", "SENDS A MONTH"], ["~97%", "DELIVERABILITY"], ["~10 MIN", "DATA PREP, FROM 3–4 H"]].forEach(([b, s], i) => { const x = 40 + (i % 2) * (w / 2 - 20), y = 120 + Math.floor(i / 2) * 210;
-      g.fillStyle = "#ededed"; g.font = `500 92px ${SANS}`; g.fillText(b, x, y + 70); g.fillStyle = "#a1a1a1"; g.font = `24px ${MONO}`; g.fillText(s, x + 4, y + 130); });
-    g.fillStyle = "#6f6f6f"; g.font = `22px ${MONO}`; g.fillText("REBAG · ROYAL CARIBBEAN GROUP", 40, h - 40); },
+    g.font = `24px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("8+ YEARS IN CRM · SALESFORCE MARKETING CLOUD", 40, 420); g.fillText("CURITIBA, BRAZIL · REMOTE", 40, 460); },
 
   /* the build: same email, three subscribers */
   build(g, w, h){
     const st = G.build, sub = SUBS[st.sub], ok = done.has("build"), R = regions.build = [];
-    frame(g, w, h, TITLES.build, ok ? "✓ CHECKED" : `${st.seen.size}/3 VARIANTS`, ok ? GO : null);
+    frame(g, w, h, TITLES.build, ok ? "✓ ALL THREE SEEN" : `${st.seen.size}/3 SEEN`, ok ? GO : null);
     const ex = 48, ey = 150, ew = 640; let y = ey;
-    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("SUBJECT", ex, 124);
-    g.fillStyle = "#ededed"; g.font = `24px ${SANS}`; g.fillText(sub.name ? `${sub.name}, your extras are up to 50% off` : "Your extras are up to 50% off", ex + 120, 124);
+    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("SUBJECT LINE", ex, 124);
+    g.fillStyle = "#ededed"; g.font = `24px ${SANS}`; g.fillText(sub.name ? `${sub.name}, your extras are up to 50% off` : "Your extras are up to 50% off", ex + 190, 124);
     g.save(); rr(g, ex, y, ew, h - ey - 40, 6); g.clip();
     g.fillStyle = "#0f1923"; g.fillRect(ex, y, ew, h - ey - 40);
     const gr = g.createLinearGradient(0, y, 0, y + 230); gr.addColorStop(0, "#0b1d3a"); gr.addColorStop(.7, "#1d4f86"); gr.addColorStop(1, "#c9805e"); g.fillStyle = gr; g.fillRect(ex, y, ew, 230);
@@ -333,61 +278,40 @@ const DRAW = {
     const fk = (now() - st.flip) / 320; if (st.flip && fk < 1) { g.fillStyle = `rgba(255,255,255,${.5 * (1 - fk)})`; g.fillRect(ex, ey + (h - ey) * fk - 60, ew, 60); }
     g.restore();
     const rx = 740, rw = w - rx - 48, tw = (rw - 24) / 3;
-    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("SUBSCRIBER", rx, 124);
+    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("PICK A CUSTOMER", rx, 124);
     SUBS.forEach((s, i) => { const x = rx + i * (tw + 12), y0 = 146, on = i === st.sub;
       g.fillStyle = on ? "#ededed" : "#151515"; g.fillRect(x, y0, tw, 100); g.strokeStyle = on ? "#ededed" : "#2d2d2d"; g.lineWidth = 2; g.strokeRect(x, y0, tw, 100);
       g.fillStyle = on ? "#0b0b0b" : "#ededed"; g.font = `600 ${s.name ? 32 : 26}px ${SANS}`; g.fillText(s.tab, x + 18, y0 + 44);
-      g.font = `19px ${MONO}`; g.fillStyle = on ? "#3a3a3a" : "#8a8a8a"; g.fillText(s.desc, x + 18, y0 + 78);
+      g.font = `17px ${MONO}`; g.fillStyle = on ? "#3a3a3a" : "#8a8a8a"; g.fillText(s.desc, x + 16, y0 + 78);
       if (st.seen.has(i)) { g.fillStyle = on ? "#0a7a3a" : GO; g.font = `600 24px ${SANS}`; g.textAlign = "right"; g.fillText("✓", x + tw - 14, y0 + 34); g.textAlign = "left"; }
       R.push({ x, y: y0, w: tw, h: 100, sub: i }); });
-    const nameEmpty = !sub.name, holderEmpty = !sub.holder, credit = sub.obc >= 50;
-    const L = [["SET @name = AttributeValue(\"FirstName\")"], ["IF EMPTY(@name) THEN SET @name = \"there\"", nameEmpty], ["SET @holder = Lookup(\"Cardholders\", …, @id)"], ["IF EMPTY(@holder) THEN", holderEmpty], ["  ContentBlockByKey(\"card_offer\")", null, holderEmpty], ["ENDIF"], ["SET @obc = AttributeValue(\"OBC\")"], ["IF @obc >= 50 THEN", credit], ["  /* onboard credit banner */", null, credit], ["ENDIF"]];
-    let cy = 300; g.fillStyle = "#101010"; g.fillRect(rx, 272, rw, L.length * 44 + 30);
-    L.forEach(([t, cond, body]) => { const isIf = cond === true || cond === false;
-      if (cond === true) { g.fillStyle = "rgba(61,255,143,.12)"; g.fillRect(rx, cy - 26, rw, 40); g.fillStyle = GO; g.fillRect(rx, cy - 26, 5, 40); }
-      g.font = `${isIf ? "700 " : ""}23px ${MONO}`; g.fillStyle = body === false ? "#4a4a4a" : isIf ? "#ffffff" : "#c8c8c8"; g.fillText(t, rx + 20, cy);
-      if (body === false) { const tw2 = g.measureText(t).width; g.fillStyle = "#4a4a4a"; g.fillRect(rx + 20, cy - 8, tw2, 2); }
-      if (isIf) { g.textAlign = "right"; g.font = `600 20px ${MONO}`; g.fillStyle = cond ? GO : "#6f6f6f"; g.fillText(cond ? "TRUE" : "FALSE", rx + rw - 16, cy); g.textAlign = "left"; }
-      cy += 44; });
-    g.font = `22px ${MONO}`; g.fillStyle = ok ? GO : "#a1a1a1"; g.fillText(ok ? "✓ EVERY VARIANT CHECKED" : `VARIANTS CHECKED ${st.seen.size}/3`, rx, h - 52);
-    for (let i = 0; i < 3; i++) { g.fillStyle = st.seen.has(i) ? GO : "#2d2d2d"; g.fillRect(rx + rw - 3 * 70 + i * 70, h - 66, 58, 14); }
+    const rules = [
+      ["Do we know the first name?", !!sub.name, sub.name ? `Says "Hi ${sub.name},"` : `Says "Hi there," (no blank name)`],
+      ["Does this customer already have the card?", sub.holder, sub.holder ? "Card offer hidden" : "Card offer shown"],
+      ["Onboard credit of $50 or more?", sub.obc >= 50, sub.obc >= 50 ? `Credit banner shown ($${sub.obc})` : "Credit banner hidden"]];
+    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("THE RULES THIS EMAIL FOLLOWS", rx, 296);
+    rules.forEach(([q, yes, res], i) => { const y0 = 316 + i * 132;
+      g.fillStyle = "#121212"; g.fillRect(rx, y0, rw, 116); g.fillStyle = yes ? GO : "#3a3a3a"; g.fillRect(rx, y0, 5, 116);
+      g.fillStyle = "#ededed"; g.font = `500 28px ${SANS}`; g.fillText(q, rx + 24, y0 + 44);
+      g.textAlign = "right"; g.font = `600 24px ${MONO}`; g.fillStyle = yes ? GO : "#8a8a8a"; g.fillText(yes ? "YES" : "NO", rx + rw - 20, y0 + 44); g.textAlign = "left";
+      g.fillStyle = "#a1a1a1"; g.font = `26px ${SANS}`; g.fillText(`→ ${res}`, rx + 24, y0 + 90); });
+    g.font = `20px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("BUILT WITH AMPSCRIPT · SALESFORCE MARKETING CLOUD", rx, h - 52);
+    for (let i = 0; i < 3; i++) { g.fillStyle = st.seen.has(i) ? GO : "#2d2d2d"; g.fillRect(rx + rw - 3 * 34 + i * 34, h - 66, 26, 14); }
     flashOverlay(g, w, h, st.flash);
   },
 
-  /* the proof: three bugs hiding in the email */
+  /* How I work: the five steps, and the checks before anything goes out */
   proofs(g, w, h){
-    const st = G.proofs, ok = done.has("proofs"), R = regions.proofs = [], f = st.found;
-    frame(g, w, h, TITLES.proofs, ok ? "✓ READY" : `${f.size}/3 BUGS FOUND`, ok ? GO : f.size ? "#ededed" : null);
-    const ex = 48, ey = 150, ew = 760, eh = h - ey - 40; let y = ey;
-    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("TO mia@example.com · PROOF 3 OF 3", ex, 124);
-    g.save(); rr(g, ex, y, ew, eh, 6); g.clip(); g.fillStyle = "#0f1923"; g.fillRect(ex, y, ew, eh);
-    const gr = g.createLinearGradient(0, y, 0, y + 250); gr.addColorStop(0, "#0b1d3a"); gr.addColorStop(.7, "#1d4f86"); gr.addColorStop(1, "#c9805e"); g.fillStyle = gr; g.fillRect(ex, y, ew, 250);
-    g.textAlign = "center"; g.fillStyle = "#fff";
-    g.font = `600 58px ${SANS}`; const greet = f.has(0) ? "Hi there," : "Hi ,"; g.fillText(greet, ex + ew / 2, y + 108);
-    const gw = Math.max(g.measureText(greet).width, 160); R.push({ x: ex + ew / 2 - gw / 2 - 30, y: y + 52, w: gw + 60, h: 76, bug: 0 });
-    g.font = `32px ${SANS}`; const line = `Your cruise extras are up to ${f.has(1) ? "50%" : "70%"} off`; g.fillText(line, ex + ew / 2, y + 170);
-    const lw = g.measureText(line).width; R.push({ x: ex + ew / 2 - lw / 2 - 16, y: y + 136, w: lw + 32, h: 50, bug: 1 });
-    y += 250; g.fillStyle = "#ffd166"; g.fillRect(ex, y, ew, 60); g.fillStyle = "#1c1405"; g.font = `700 27px ${SANS}`; g.fillText("You have $120.00 in onboard credit", ex + ew / 2, y + 40); y += 78;
-    for (let i = 0; i < 4; i++) { g.fillStyle = "#18273a"; g.fillRect(ex + 24 + (i % 2) * 362, y + Math.floor(i / 2) * 100, 350, 86); } y += 214;
-    g.fillStyle = "#ededed"; g.fillRect(ex + ew / 2 - 170, y, 340, 70); g.fillStyle = "#111"; g.font = `600 28px ${SANS}`; g.fillText("Book your extras", ex + ew / 2, y + 45);
-    g.font = `21px ${MONO}`; g.fillStyle = f.has(2) ? GO : BUG; g.fillText(f.has(2) ? "link: tracked · 200 OK" : "link: …/extras?id=%%=v(@id)=%% · 404", ex + ew / 2, y + 104);
-    R.push({ x: ex + ew / 2 - 260, y: y - 8, w: 520, h: 130, bug: 2 });
-    g.textAlign = "left";
-    R.forEach(r => {
-      if (f.has(r.bug)) { g.strokeStyle = GO; g.lineWidth = 4; rr(g, r.x, r.y, r.w, r.h, 10); g.stroke(); g.fillStyle = GO; g.fillRect(r.x + r.w - 118, r.y - 18, 118, 30); g.fillStyle = "#04140a"; g.font = `600 18px ${MONO}`; g.fillText("✓ FIXED", r.x + r.w - 104, r.y + 3); }
-      else if (st.hint === r.bug) { const p = .5 + .5 * Math.sin((now() - st.pulse) / 140); g.strokeStyle = `rgba(255,255,255,${.35 + .6 * p})`; g.lineWidth = 3; g.setLineDash([12, 8]); rr(g, r.x, r.y, r.w, r.h, 10); g.stroke(); g.setLineDash([]); }
-    });
-    st.misses = st.misses.filter(m => now() - m.t < 700);
-    st.misses.forEach(m => { const a = 1 - (now() - m.t) / 700; g.strokeStyle = `rgba(255,92,92,${a})`; g.lineWidth = 5; const s = 22; g.beginPath(); g.moveTo(m.x - s, m.y - s); g.lineTo(m.x + s, m.y + s); g.moveTo(m.x + s, m.y - s); g.lineTo(m.x - s, m.y + s); g.stroke(); g.fillStyle = `rgba(255,255,255,${a})`; g.font = `20px ${MONO}`; g.fillText("looks fine", m.x + 28, m.y + 6); });
-    g.restore();
-    const rx = 850, rw = w - rx - 48;
-    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText(ok ? "ALL BUGS CAUGHT" : "CATCH THEM BEFORE IT'S SCHEDULED", rx, 124);
-    g.fillStyle = ok ? GO : "#ededed"; g.font = `500 150px ${SANS}`; g.fillText(`${f.size}/3`, rx - 6, 300);
-    BUGS.forEach((b, i) => { const y0 = 360 + i * 120; g.fillStyle = "#151515"; g.fillRect(rx, y0, rw, 100); g.strokeStyle = f.has(i) ? GO : "#2d2d2d"; g.lineWidth = 2; g.strokeRect(rx, y0, rw, 100);
-      if (f.has(i)) { g.fillStyle = GO; g.font = `600 28px ${SANS}`; g.fillText(`✓ ${b.title}`, rx + 20, y0 + 42); g.fillStyle = "#a1a1a1"; g.font = `20px ${MONO}`; g.fillText(b.detail, rx + 20, y0 + 76); }
-      else { g.fillStyle = "#2a2a2a"; g.fillRect(rx + 20, y0 + 26, rw * .55, 20); g.fillRect(rx + 20, y0 + 60, rw * .35, 14); } });
-    if (ok) { g.fillStyle = "#ededed"; g.fillRect(rx, h - 96, rw, 56); g.fillStyle = "#0b0b0b"; g.font = `600 24px ${MONO}`; g.fillText("READY FOR REVIEW", rx + 20, h - 60); g.textAlign = "right"; g.fillText("→ SHIP", rx + rw - 20, h - 60); g.textAlign = "left"; }
-    flashOverlay(g, w, h, st.flash);
+    regions.proofs = []; const ck = done.has("proofs");
+    frame(g, w, h, TITLES.proofs, ck ? "✓ SEEN" : "PLAN · BUILD · CHECK", ck ? GO : null);
+    const lx = 48, lw = 700, rx = 800, rw = w - rx - 48;
+    g.font = `22px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("HOW I START A CRM PROGRAM", lx, 124); g.fillText("BEFORE ANYTHING GOES OUT", rx, 124);
+    ["Audit the customer data", "Map the offer and the journey", "Build granular segments", "Launch the first tests", "Measure, then adjust monthly"].forEach((t, i) => { const y0 = 150 + i * 132;
+      g.fillStyle = "#121212"; g.fillRect(lx, y0, lw, 116); g.fillStyle = "#6f6f6f"; g.font = `24px ${MONO}`; g.fillText(`0${i + 1}`, lx + 24, y0 + 66);
+      g.fillStyle = "#ededed"; g.font = `500 34px ${SANS}`; g.fillText(t, lx + 96, y0 + 70); });
+    ["Test emails for every customer group", "No blank names: defaults set", "Links and layout checked", "Proofs reviewed in Litmus", "Final sign-off"].forEach((t, i) => { const y0 = 150 + i * 132;
+      g.fillStyle = "#121212"; g.fillRect(rx, y0, rw, 116); g.fillStyle = GO; g.fillRect(rx, y0, 5, 116);
+      g.fillStyle = "#ededed"; g.font = `30px ${SANS}`; g.fillText(t, rx + 24, y0 + 68); g.textAlign = "right"; g.fillStyle = GO; g.font = `600 30px ${SANS}`; g.fillText("✓", rx + rw - 22, y0 + 70); g.textAlign = "left"; });
   }
 };
 function drawFastForward(g, w, h, c){
@@ -501,7 +425,7 @@ async function build(){
   add(C(.045, .04, .1, 20), M({ color: "#ededed", roughness: .4 }), -.75, .86, -.7);
   const note = (txt, x, z, r) => add(B(.14, .003, .14), M({ map: canvasTex(128, 128, (g, w, h) => { g.fillStyle = "#e8e8e3"; g.fillRect(0, 0, w, h); g.fillStyle = "#222"; g.font = `16px ${MONO}`; txt.split("|").forEach((t, i) => g.fillText(t, 10, 34 + i * 24)); }), roughness: .9 }), x, .813, z, null, { ry: r, cast: false });
   note("defaults|set?", -1.35, -.62, .2); note("proof|every|segment", 1.42, -.6, -.15);
-  lamps = CHECKS.map((id, i) => { const m = M({ color: "#2a2a2a", emissive: "#000000", roughness: .3 }); add(C(.03, .03, .02, 16), m, -.24 + i * .48, .82, -.5, null, { cast: false }); return m; });
+  lamps = CHECKS.map((id, i) => { const m = M({ color: "#2a2a2a", emissive: "#000000", roughness: .3 }); add(C(.026, .026, .02, 16), m, (i - (CHECKS.length - 1) / 2) * .2, .82, -.5, null, { cast: false }); return m; });
   const sg = hotGroup("send");
   add(B(.32, .05, .26), M({ color: "#2a2a2a", roughness: .4, metalness: .3 }), BUTTON.x, .835, BUTTON.z, sg);
   buttonCap = M({ color: "#3a3a3a", emissive: "#000000", roughness: .35 }); add(C(.085, .095, .05, 32), buttonCap, BUTTON.x, .885, BUTTON.z, sg);
@@ -520,7 +444,7 @@ async function build(){
   rackLeds = new THREE.InstancedMesh(B(.022, .022, .01), new THREE.MeshBasicMaterial({ toneMapped: false }), 54);
   const dm = new THREE.Object3D(); for (let i = 0; i < 54; i++) { dm.position.set(-.24 + (i % 6) * .03, .3 + Math.floor(i / 6) * .2, .425); dm.updateMatrix(); rackLeds.setMatrixAt(i, dm.matrix); rackLeds.setColorAt(i, rnd() > .3 ? glow(GO, 2) : new THREE.Color("#555")); }
   rg.add(rackLeds);
-  add(new THREE.PlaneGeometry(.4, .1), new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, (g, w, h) => { g.fillStyle = "#ededed"; g.fillRect(0, 0, w, h); g.fillStyle = "#111"; g.font = `600 26px ${MONO}`; g.fillText("THE STACK", 20, 42); }), toneMapped: false }), 0, 2.0, .415, rg, { cast: false });
+  add(new THREE.PlaneGeometry(.4, .1), new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, (g, w, h) => { g.fillStyle = "#ededed"; g.fillRect(0, 0, w, h); g.fillStyle = "#111"; g.font = `600 26px ${MONO}`; g.font = `600 22px ${MONO}`; g.fillText("SKILLS & TOOLS", 14, 42); }), toneMapped: false }), 0, 2.0, .415, rg, { cast: false });
   light(new THREE.PointLight("#bfffd8", .9, 2.4, 1.8), RACK.x - .9, 1.3, RACK.z);
   add(B(.9, .05, .6), deskMat, PRINTER.x, .7, PRINTER.z); [[-.4, -.25], [.4, -.25], [-.4, .25], [.4, .25]].forEach(([a, b]) => add(C(.015, .015, .7, 8), bezel, PRINTER.x + a, .35, PRINTER.z + b));
   const pg = hotGroup("resume");
@@ -578,10 +502,10 @@ async function build(){
 }
 
 function drawCaption(g, w, h, id){
-  const ok = id === "proofs" ? done.has("proofs") : seenOpt.has(id), [l, r] = CAPTION[id];
+  const ok = done.has(id), [l, r] = CAPTION[id];
   g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, w, h); g.strokeStyle = "#222"; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
   g.textBaseline = "middle"; g.font = `30px ${MONO}`; g.fillStyle = "#a1a1a1"; g.fillText(l, 30, h / 2);
-  g.textAlign = "right"; g.fillStyle = ok ? GO : "#6f6f6f"; g.fillText(ok ? (id === "proofs" ? "✓ APPROVED" : "✓ SEEN") : r, w - 64, h / 2); g.textAlign = "left";
+  g.textAlign = "right"; g.fillStyle = ok ? GO : "#6f6f6f"; g.fillText(ok ? "✓ SEEN" : r, w - 64, h / 2); g.textAlign = "left";
   g.fillStyle = ok ? GO : "#3a3a3a"; g.beginPath(); g.arc(w - 36, h / 2, 9, 0, 7); g.fill();
 }
 function drawTicker(g, w, h){
@@ -597,7 +521,7 @@ function setLamps(){
   CHECKS.forEach((id, i) => { const on = done.has(id); lamps[i].color.set(on ? GO : "#2a2a2a"); lamps[i].emissive.set(on ? GO : "#000000"); lamps[i].emissiveIntensity = on ? 4 : 1; });
   if (allChecked()) { buttonCap.color.set(GO); buttonCap.emissive.set(GO); buttonCap.emissiveIntensity = 1.6; const m = markers.send; m.userData.dot.material.color.copy(glow(GO, 2.2)); m.userData.ring.material.color.copy(glow(GO, 2.2)); }
 }
-function markVisited(id){ if (captionTex[id]) redraw(captionTex[id]); const m = markers[id]; if (!m) return; m.userData.dot.material.color.copy(glow(GO, 2)); m.userData.ring.material.color.copy(glow(GO, 2)); m.scale.setScalar(.6); if (SCREENS[id] && !CHECKS.includes(id)) drawScreen(id); }
+function markVisited(id){ if (captionTex[id]) redraw(captionTex[id]); if (SCREENS[id]) drawScreen(id); const m = markers[id]; if (!m) return; m.userData.dot.material.color.copy(glow(GO, 2)); m.userData.ring.material.color.copy(glow(GO, 2)); m.scale.setScalar(.6); }
 
 /* particle bursts and the stream of messages */
 function burst(id){
@@ -635,15 +559,16 @@ function gameFocus(id){
 function clearCurrent(){ hideAll(); current = null; mode = null; if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
 async function go(id){
   if (sending || !HOT[id]) return;
-  if (!gl) { if (id === "send") return allChecked() || sent ? launch() : toast("Not yet", "Review the build and proof it first."); return openPanel(id); }
+  pending = null;
+  if (!gl) { if (id === "send") return allChecked() || sent ? launch() : toast("Not yet", "Finish the tour first."); return openPanel(id); }
   if (id === "send" && !sent) {
-    if (!allChecked()) { const left = CHECKS.filter(c => !done.has(c)).map(c => OBJ[c][0].toLowerCase()); toast("Not yet", `First: ${left.join(" and ")}.`); sfx.wrong(); clearCurrent(); flyTo(...HOT.send.focus, .9).then(() => setTimeout(() => !current && !sending && flyHome(), 900)); return; }
+    if (!allChecked()) { const left = CHECKS.filter(c => !done.has(c)).map(c => HOT[c].label); toast("Not yet", `Finish the tour first: ${left.join(", ")}.`); sfx.wrong(); clearCurrent(); flyTo(...HOT.send.focus, .9).then(() => setTimeout(() => !current && !sending && flyHome(), 900)); return; }
     clearCurrent(); return launch();
   }
   if (HOT[id].noObj) { hideTip(); sfx.click(); return openPanel(id); }
   if (current) hideAll();
   hideTip(); sfx.click();
-  if (CHECKS.includes(id)) { await flyTo(...gameFocus(id), 1.1); enterGame(id); }
+  if (id === "build") { await flyTo(...gameFocus(id), 1.1); enterGame(id); }
   else { await flyTo(...HOT[id].focus, 1.1); openPanel(id); }
 }
 function openDirect(id){ if (sending) return; if (id === "send") { hideTip(); openPanel("send"); } else go(id); }
@@ -743,17 +668,17 @@ function setGlow(id, on){ const g = hotMeshes[id]; if (!g) return; g.traverse(o 
 function hideTip(){ $("tip").style.display = "none"; if (hover) { setGlow(hover, false); hover = null; } document.body.style.cursor = ""; }
 function onMove(e){
   if (!gl || fly || sending || e.pointerType === "touch") return;
-  if (mode === "game") { const r = regionAt(current, screenPoint(e, current)); document.body.style.cursor = r && !(current === "proofs" && done.has("proofs")) ? "pointer" : "crosshair"; return; }
+  if (mode === "game") { const r = regionAt(current, screenPoint(e, current)); document.body.style.cursor = r ? "pointer" : "default"; return; }
   if (current) return;
   const id = pick(e), tip = $("tip");
   if (id !== hover) { if (hover) setGlow(hover, false); hover = id; if (id) setGlow(id, true); }
-  if (id) { const sub = id === "send" ? (sent ? "Delivered" : allChecked() ? "Both checks green. Schedule it." : `${done.size} of 2 checks done`) : HOT[id].sub;
+  if (id) { const sub = id === "send" ? (sent ? "Delivered" : allChecked() ? "Tour complete. Schedule it." : `${CHECKS.length - done.size} stops left on the tour`) : HOT[id].sub;
     tip.innerHTML = `${HOT[id].label}<small>${sub}</small>`; tip.style.display = "block"; tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; document.body.style.cursor = "pointer"; }
   else { tip.style.display = "none"; document.body.style.cursor = ""; }
 }
 function onUp(e){
   if (!downAt || fly || sending) { downAt = null; return; } const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null; if (moved > 8) return;
-  if (mode === "game") { const p = screenPoint(e, current); if (!p) return; if (current === "build") { const r = regionAt("build", p); if (r) pickSub(r.sub); } else proofClick(p.x, p.y); return; }
+  if (mode === "game") { const p = screenPoint(e, current); if (!p) return; if (current === "build") { const r = regionAt("build", p); if (r) pickSub(r.sub); } return; }
   if (current) return; const id = pick(e); if (id) go(id);
 }
 
@@ -769,7 +694,7 @@ async function enter(){
   sfx.whoosh();
   await flyTo(HOME.pos.toArray(), HOME.target.toArray(), reduce || startId ? .01 : 2.6);
   controls.enabled = true; labelsEl.dataset.on = "1";
-  if (startId) openDirect(startId); else toast("Tuesday. Launch is Friday, 00:00", "Review the build, proof it, then schedule it.");
+  if (startId) openDirect(startId); else toast("Welcome to the tour", "Five stops, then schedule the send. Start with About me.");
 }
 $("enter").addEventListener("click", () => { if (ready || !gl) enter(); else { wantEnter = true; $("enter").textContent = "Powering up…"; } });
 

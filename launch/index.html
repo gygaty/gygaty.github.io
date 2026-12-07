@@ -55,7 +55,13 @@ a{color:inherit}
 .obj.min h2 span::after{content:" ▸"}
 .obj.min h2{margin:0}
 .obj ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-.obj.min ol{display:none}
+.obj.min #objBody{display:none}
+.obj button small{display:block;font:11px var(--mono);color:var(--dim);margin-top:1px}
+.also-h{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+.also{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.also button{width:auto;min-height:0;padding:3px 8px;border:1px solid var(--line);font:12px var(--sans);color:var(--muted)}
+.also button::before{display:none}
+.also button:hover{border-color:var(--muted);color:var(--ink)}
 .obj button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:5px 2px;font-size:14px;min-height:32px}
 .obj button::before{content:"";width:12px;height:12px;border:1px solid var(--muted);flex:none}
 .obj button.done{color:var(--dim)}
@@ -79,13 +85,28 @@ a{color:inherit}
 .lbl i{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
 .lbl:hover{border-color:var(--ink);background:#000}
 .lbl.seen{display:none}
+.lbl.opt{border-color:#2d2d2d;color:var(--muted);background:rgba(9,9,9,.6)}.lbl.opt i{background:#6f6f6f}
 .lbl.go{border-color:var(--go);color:var(--go)}.lbl.go i{background:var(--go);box-shadow:0 0 8px var(--go)}
 .lbl[data-edge="l"] span::before{content:"◀ ";color:var(--muted)}
 .lbl[data-edge="r"] span::after{content:" ▶";color:var(--muted)}
+#gamebar{position:fixed;z-index:15;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(980px,calc(100vw - 24px));background:rgba(9,9,9,.86);backdrop-filter:blur(8px);border:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#gamebar[hidden]{display:none}
+#gbText{margin:0;font:13px var(--mono);color:var(--muted)}
+#gbText b{color:var(--ink);font-weight:400}
+#gbBtns{display:flex;flex-wrap:wrap;gap:8px}
+.gb{min-height:38px;padding:0 14px;border:1px solid var(--line);background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.gb:hover{border-color:var(--muted)}
+.gb.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+.gb.go{background:var(--go);color:#04140a;border-color:var(--go);font-weight:600}
+.gb.seen::after{content:"✓";color:var(--go);font-size:12px}
+.gb.on.seen::after{color:#0a7a3a}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translate(3px,-2px)}40%{transform:translate(-3px,2px)}60%{transform:translate(2px,1px)}80%{transform:translate(-1px,-1px)}}
 #tip{position:fixed;z-index:12;pointer-events:none;font:13px var(--mono);background:#000;color:var(--ink);padding:5px 10px;border:1px solid var(--line);transform:translate(14px,-120%);display:none;white-space:nowrap}
 #tip small{display:block;color:var(--muted)}
 #toast{position:fixed;z-index:30;left:50%;bottom:max(64px,9vh);transform:translate(-50%,12px);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.high{bottom:auto;top:max(64px,9vh)}
 #toast b{display:block;font:500 clamp(20px,2.6vw,30px)/1.1 var(--sans);letter-spacing:-.025em;text-shadow:0 2px 16px #000;white-space:nowrap}
 #toast span{display:inline-block;margin-top:10px;background:#000;border:1px solid var(--line);padding:5px 12px;font:13px var(--mono);color:var(--muted)}
 #toast.ok b::before{content:"✓ ";color:var(--go)}
@@ -94,7 +115,7 @@ a{color:inherit}
 .msg.on{opacity:1;transform:none}
 .msg small{display:block;font:11px var(--mono);color:#666;margin-bottom:4px}
 .msg b{font-weight:600}
-@media(max-width:640px){.hint{display:none}.tag{display:none}.tl{top:max(60px,calc(env(safe-area-inset-top) + 50px));width:calc(100vw - 28px)}.chip{min-height:34px;padding:0 10px;font-size:13px}#toast{width:calc(100vw - 32px)}#toast b{white-space:normal}.lbl{font-size:11px}#feed{bottom:auto;top:30vh}}
+@media(max-width:640px){.hide-s{display:none}#gbText{width:100%}.gb{min-height:36px;padding:0 10px;font-size:13px}.hint{display:none}.tag{display:none}.tl{top:max(60px,calc(env(safe-area-inset-top) + 50px));width:calc(100vw - 28px)}.chip{min-height:34px;padding:0 10px;font-size:13px}#toast{width:calc(100vw - 32px)}#toast b{white-space:normal}.lbl{font-size:11px}#feed{bottom:auto;top:30vh}}
 
 /* panels */
 #ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
@@ -226,11 +247,11 @@ a{color:inherit}
 
 <section id="intro" aria-labelledby="intro-title">
   <div class="poster">
-    <span class="kick"><i aria-hidden="true"></i>23:04 · send window opens at midnight</span>
+    <span class="kick"><i aria-hidden="true"></i>23:57 · send window opens at midnight</span>
     <h1 id="intro-title">Gabrielly Balão<span>Launch night.</span></h1>
-    <p>The biggest send of the quarter goes out at midnight. Everything is built. Walk the pre-launch checklist with me, then you press send.</p>
+    <p>The biggest send of the quarter goes out at midnight. Three minutes left. Check the build, catch the bugs, then you press send.</p>
     <div class="acts">
-      <button class="btn solid" id="enter">Walk the checklist <span aria-hidden="true">→</span></button>
+      <button class="btn solid" id="enter">Start the launch <span aria-hidden="true">→</span></button>
       <a class="btn" href="../">View the classic site</a>
     </div>
     <span class="load" id="load">Powering up the room <b><i id="loadbar"></i></b></span>
@@ -239,17 +260,19 @@ a{color:inherit}
 
 <div class="hud tl" id="hudL" hidden>
   <span class="tag">G. Balão · Launch night</span>
-  <nav class="obj" id="obj" aria-label="Pre-launch checklist">
-    <h2 id="objH" role="button" tabindex="0" aria-controls="objList" aria-expanded="true">Pre-launch checklist <span id="objN">0/7</span></h2>
-    <ol id="objList"></ol>
+  <nav class="obj" id="obj" aria-label="Launch checklist">
+    <h2 id="objH" role="button" tabindex="0" aria-controls="objBody" aria-expanded="true">Launch <span id="objN">0/2</span></h2>
+    <div id="objBody"><ol id="objList"></ol><p class="also-h">Also in the room</p><ul class="also" id="alsoList"></ul></div>
   </nav>
 </div>
 <div class="hud tr" id="hudR" hidden>
-  <button class="chip" id="overview">Overview</button>
+  <button class="chip" id="soundChip" aria-pressed="false">♪ Sound off</button>
+  <button class="chip hide-s" id="overview">Overview</button>
   <button class="chip" id="contactChip">Contact</button>
   <a class="chip solid" href="../">Classic site</a>
 </div>
 <div class="hud hint" id="hint" hidden>drag to look around · click a screen · esc to step back</div>
+<div id="gamebar" hidden><p id="gbText"></p><div id="gbBtns"></div></div>
 <div id="labels" aria-hidden="true"></div>
 <div id="tip"></div>
 <div id="toast" aria-live="polite"><b id="toastB"></b><span id="toastS"></span></div>
@@ -360,7 +383,7 @@ a{color:inherit}
     <button class="x" data-close aria-label="Close">✕</button>
     <span class="eyebrow" id="sendEyebrow">00:00:00 · <b>delivered</b></span>
     <p class="big" id="sendBig">Sent. <span>Zero errors.</span></p>
-    <div class="stats" id="sendStats"><span><b>✓</b> 7 of 7 checks</span><span><b>✓</b> every segment proofed</span><span><b>✓</b> defaults set</span></div>
+    <div class="stats" id="sendStats"><span><b>✓</b> every variant checked</span><span><b>✓</b> 3 of 3 bugs caught</span><span><b>✓</b> defaults set</span></div>
     <p>That's how I work on every launch. Based in Curitiba, Brazil, working remotely with teams in the US and Brazil. Email me or find me on LinkedIn.</p>
     <div class="acts">
       <a class="btn solid" href="mailto:gabr.oliveira@icloud.com">gabr.oliveira@icloud.com</a>
@@ -375,6 +398,6 @@ a{color:inherit}
 <div id="nogl"><div><h2>This room needs 3D graphics</h2><p>Your browser couldn't start WebGL. You can still open every part of the portfolio from the checklist, or read the classic site.</p><a class="btn" href="../">View the classic site</a></div></div>
 
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
-<script type="module" src="launch.js?v=1"></script>
+<script type="module" src="launch.js?v=3"></script>
 </body>
 </html>

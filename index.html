@@ -36,16 +36,18 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-grid">
-      <div>
       <p class="role"><b>CRM & Marketing Operations</b> · AI & automation · Data & systems · Curitiba, Brazil</p>
       <h1 id="hero-title">I build the emails, journeys and automation behind customer lifecycles. <span>Then I test them until they're right.</span></h1>
+      <div class="hero-grid">
+      <div>
       <p class="lead">8+ years in CRM, from planning sends to writing the <b>AMPscript, SQL and scripts myself</b>. Today I develop flash-sale, promotional and pre-cruise programs in Salesforce Marketing Cloud at Royal Caribbean Group, and I bring AI into my everyday work to automate the repetitive parts.</p>
       <div class="actions">
         <a class="btn solid" href="#work">Try my work <span aria-hidden="true">↓</span></a>
-        <a class="btn" href="office/">Step into the 3D office <span aria-hidden="true">↗</span></a>
         <a class="btn" href="assets/Gabrielly_Balao_CV.pdf">Download CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/gabrielly-balao">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-links">
+        <a href="office/">Step into the 3D office <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/gabrielly-balao">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
       </div>
       <figure class="hero-build" style="margin:0" aria-label="Illustrative build and QA run">
@@ -61,12 +63,12 @@ SET @obc = AttributeValue("REMAINING_OBC")
 %%[ <b>ENDIF</b>
 <b>IF</b> @obc &gt;= 50 <b>THEN</b> ]%% <i>credit banner</i> %%[ <b>ENDIF</b> ]%%</pre>
           <ul class="checks">
-            <li><span>Copy row found for segment</span><span>✓</span></li>
-            <li><span>Cardholder: offer hidden</span><span>✓</span></li>
-            <li><span>Non-cardholder: offer shown</span><span>✓</span></li>
-            <li><span>Proofs sent to Litmus</span><span>✓</span></li>
-            <li class="ready"><span>Ready for review</span><span>→ ship</span></li>
+            <li><span aria-hidden="true">✓</span><span>Copy row found for segment</span></li>
+            <li><span aria-hidden="true">✓</span><span>Cardholder: offer hidden</span></li>
+            <li><span aria-hidden="true">✓</span><span>Non-cardholder: offer shown</span></li>
+            <li><span aria-hidden="true">✓</span><span>Proofs sent to Litmus</span></li>
           </ul>
+          <div class="ready"><span>Ready for review</span><span>→ ship</span></div>
         </div>
         <figcaption class="build-note">Illustrative: the kind of logic and checks behind every build.</figcaption>
       </figure>

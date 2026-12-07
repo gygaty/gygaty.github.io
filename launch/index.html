@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>Launch night — Gabrielly Balão</title>
-<meta name="description" content="Gabrielly Balão's CRM portfolio as a 3D room: about her, work you can try, how she works, skills and tools, career and résumé. Then schedule a send and watch it go out on time.">
+<meta name="description" content="Meet Gabrielly Balão, CRM & Marketing Operations. Explore her results and experience, or play a short campaign launch mission: choose the audience, personalize the email, and catch the mistakes.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 /* VOICE a hiring portfolio played as the days before a big send: calm, exact, nothing left to chance
@@ -273,35 +273,45 @@ a{color:inherit}
 #nogl h2{font:500 30px var(--sans);letter-spacing:-.03em;margin:0}
 #nogl p{color:var(--muted);margin:0}
 </style>
+<link rel="stylesheet" href="mission.css?v=8">
 </head>
 <body>
-<canvas id="c" aria-label="3D control room. Use the checklist to open each part of the portfolio."></canvas>
+<canvas id="c" aria-label="3D control room. Use the portfolio menu or Play mission button to explore."></canvas>
 
 <section id="intro" aria-labelledby="intro-title">
   <div class="poster">
-    <span class="kick"><i aria-hidden="true"></i>Tuesday 14:08 · the Black Friday send goes out Friday, 00:00</span>
-    <h1 id="intro-title">Gabrielly Balão<span>Launch night.</span></h1>
-    <p>This is my portfolio as a 3D room. It's Tuesday, and a big email campaign goes out Friday at midnight. Walk through five stops to see who I am, try my work and see how I work. Then schedule the send and watch it go out on time.</p>
-    <div class="acts">
-      <button class="btn solid" id="enter">Start the tour <span aria-hidden="true">→</span></button>
-      <a class="btn" href="../">View the classic site</a>
+    <span class="kick">GABRIELLY BALÃO / CRM &amp; MARKETING OPERATIONS</span>
+    <h1 id="intro-title">The right message.<br><span>Ready for launch.</span></h1>
+    <p class="intro-name">Strategy, code, and the checks that make it work.</p>
+    <p>I turn customer data into relevant campaigns, build the logic behind them, and automate the work around them. Step into my control room and try three decisions I make along the way.</p>
+    <div class="intro-proof" aria-label="Career highlights">
+      <div><b>8+ years</b><span>CRM &amp; lifecycle<br>Brazil and US teams</span></div>
+      <div><b>900K+</b><span>monthly email &amp; SMS sends<br>Rebag</span></div>
+      <div><b>~10 min</b><span>weekly data prep, from 3–4 h<br>Royal Caribbean Group</span></div>
     </div>
-    <span class="load" id="load">Powering up the room <b><i id="loadbar"></i></b></span>
+    <div class="acts">
+      <button class="btn solid" id="enter">Play launch night</button>
+      <button class="btn" id="explore">Explore my portfolio</button>
+    </div>
+    <span class="intro-note">Three decisions · about 2 minutes · no timer</span>
+    <div class="intro-links"><a href="../assets/Gabrielly_Balao_CV.pdf">Download CV</a><a href="mailto:gabr.oliveira@icloud.com">Get in touch</a><a href="../">Read the classic site</a><a href="?view=2d">Use 2D mode</a></div>
+    <span class="load" id="load">Preparing your control room <b><i id="loadbar"></i></b></span>
   </div>
 </section>
 
 <div class="hud tl" id="hudL" hidden>
   <span class="tag">G. Balão · Launch night</span>
-  <nav class="obj" id="obj" aria-label="Launch checklist">
-    <h2 id="objH" role="button" tabindex="0" aria-controls="objBody" aria-expanded="true">Your tour <span id="objN">0/5</span></h2>
+  <nav class="obj" id="obj" aria-label="Portfolio sections">
+    <h2 id="objH" role="button" tabindex="0" aria-controls="objBody" aria-expanded="true">My portfolio <span id="objN">browse</span></h2>
     <div id="objBody"><ol id="objList"></ol></div>
   </nav>
 </div>
 <div class="hud tr" id="hudR" hidden>
-  <button class="chip" id="soundChip" aria-pressed="false">♪ Sound off</button>
-  <button class="chip hide-s" id="overview">Overview</button>
+  <button class="chip sound-control" id="soundChip" aria-pressed="false">♪ Sound off</button>
+  <button class="chip hide-s" id="overview">Room</button>
   <button class="chip" id="contactChip">Contact</button>
-  <a class="chip solid" href="../">Classic site</a>
+  <a class="chip" href="../assets/Gabrielly_Balao_CV.pdf">CV</a>
+  <button class="chip solid" id="sendItem">Play mission · 0/3</button>
 </div>
 <div class="hud hint" id="hint" hidden>drag to look around · click a screen · esc to step back</div>
 <div id="gamebar" hidden><p id="gbText"></p><div id="gbBtns"></div></div>
@@ -313,9 +323,11 @@ a{color:inherit}
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
   <h2 id="ovTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Portfolio panel</h2>
 
+  <article class="panel mission-panel" id="p-mission" aria-label="Launch night mission"></article>
+
   <article class="panel" id="p-about" aria-label="About me">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">Stop 1 · About me <b id="ck-owner"></b></span>
+    <span class="eyebrow">About me <b id="ck-owner"></b></span>
     <div class="about2">
       <img src="../assets/img/gabrielly-balao.jpg" alt="Portrait of Gabrielly Balão" width="400" height="500">
       <div>
@@ -336,22 +348,22 @@ a{color:inherit}
 
   <article class="panel" id="p-work" aria-label="Try my work">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">Stop 2 · Try my work <b id="ck-build"></b></span>
-    <h3>Work you can try. <span>Not screenshots.</span></h3>
+    <span class="eyebrow">Try my work <b id="ck-build"></b></span>
+    <h3>Explore the work. <span>See the logic.</span></h3>
     <p class="sub">Recreations of real projects with fictional brands and data, keeping the logic I actually built. Open them and play.</p>
     <div class="slide">
       <div class="shot" aria-hidden="true"><div class="mm"><div class="hd">Daniel, your cruise extras are up to 50% off</div><div class="obc">You have $75.00 in onboard credit</div><div class="tl"><i></i><i></i><i></i><i></i></div></div></div>
       <div><h4>Dynamic flash-sale email</h4><p>One SFMC email that renders differently for every guest. Switch subscribers and watch the subject, the onboard-credit banner, the card offer and the countdown change.</p>
         <dl><dt>Built</dt><dd>Copy pulled by segment, eligibility rules with lookups against a cardholder data extension, and a credit banner shown only at $50 or more.</dd><dt>Tested</dt><dd>Test sends per subscriber profile to Litmus, cardholder and non-cardholder, plus render checks before anything went live.</dd></dl>
         <div class="tags"><span>AMPscript</span><span>Data Extensions</span><span>HTML/CSS</span><span>Litmus</span></div>
-        <a class="btn solid" href="../projects/dynamic-email-proof/">Try the dynamic email ↗</a></div>
+        <a class="btn solid" href="../projects/dynamic-email-proof/">Try the dynamic email </a></div>
     </div>
     <div class="slide">
       <div class="shot" aria-hidden="true"><div class="ms"><div><span>#</span><span>Segment</span><span>Offer</span><span>Disc.</span></div><div><span>2</span><span>Caribbean</span><span>WIFI-CAR</span><span>50%</span></div><div><span>3</span><span class="b">Carribean !</span><span></span><span>45%</span></div><div><span>4</span><span>Bahamas</span><span>DINE-BAH</span><span class="b">70% !</span></div><div><span>5</span><span>Mexico</span><span>DINE-MEX</span><span>25%</span></div></div></div>
       <div><h4>Matrix Updater</h4><p>Four Office Scripts, used weekly by a teammate, that turn granular category worksheets into a checked, upload-ready data set. Run them, add a new category, or break the data and watch validation catch it.</p>
         <dl><dt>Built</dt><dd>Aggregation, rule-based merging, completeness reporting and validation in TypeScript with Claude, plus an on-demand script for new categories and a README.</dd><dt>Tested</dt><dd>Compared cell by cell with hand-built matrices. In one reported test, 29,325 of 29,325 rows matched.</dd></dl>
         <div class="tags"><span>TypeScript</span><span>Office Scripts</span><span>Excel</span><span>AI-assisted</span></div>
-        <a class="btn solid" href="../projects/matrix-updater/">Try the Matrix Updater ↗</a></div>
+        <a class="btn solid" href="../projects/matrix-updater/">Try the Matrix Updater </a></div>
     </div>
     <p class="note">More on the way: a QA flow that takes one email through per-segment proofs, from Marketing Cloud to Litmus.</p>
     <div class="nextrow" data-next></div>
@@ -359,7 +371,7 @@ a{color:inherit}
 
   <article class="panel" id="p-how" aria-label="How I work">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">Stop 3 · How I work <b id="ck-proofs"></b></span>
+    <span class="eyebrow">How I work <b id="ck-proofs"></b></span>
     <h3>How I start a CRM program. <span>Data before tactics.</span></h3>
     <p class="sub">Whether it's an audit for a new brand or a new journey for my own team, I start from who the customers are and what they do, then build segments, test, and adjust every month.</p>
     <div class="flow">
@@ -383,8 +395,8 @@ a{color:inherit}
 
   <article class="panel" id="p-skills" aria-label="Skills and tools">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">Stop 4 · Skills &amp; tools <b id="ck-stack"></b></span>
-    <h3>AI in my everyday work. <span>Practical, not hype.</span></h3>
+    <span class="eyebrow">Skills &amp; tools <b id="ck-stack"></b></span>
+    <h3>Better workflows. <span>Built with AI.</span></h3>
     <p class="sub">I use AI to build, automate and double-check my work, and I review everything before it goes live.</p>
     <div class="duo2">
       <div class="col"><h4>How I use it</h4><ul class="uses">
@@ -404,7 +416,7 @@ a{color:inherit}
 
   <article class="panel" id="p-career" aria-label="My career and résumé">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow">Stop 5 · My career &amp; résumé <b id="ck-resume"></b></span>
+    <span class="eyebrow">My career &amp; résumé <b id="ck-resume"></b></span>
     <h3>Where I've done it. <span>With the numbers.</span></h3>
     <p class="sub">From inbound marketing to writing the code, across tech, e-commerce, luxury resale and travel, in Brazil and the US.</p>
     <div class="acts" style="margin-bottom:18px"><a class="btn solid" href="../assets/Gabrielly_Balao_CV.pdf">Download my CV (PDF)</a></div>
@@ -434,25 +446,29 @@ a{color:inherit}
     <div class="nextrow" data-next></div>
   </article>
 
-  <article class="panel sendp" id="p-send" aria-label="Contact">
+  <article class="panel sendp" id="p-send" aria-label="Results and contact">
     <button class="x" data-close aria-label="Close">✕</button>
-    <span class="eyebrow" id="sendEyebrow">Fri 00:00 · <b>delivered on time</b></span>
-    <p class="big" id="sendBig">On time. <span>Scheduled days early.</span></p>
-    <div class="stats" id="sendStats"><span><b>✓</b> every customer's version checked</span><span><b>✓</b> every segment proofed in Litmus</span><span><b>✓</b> scheduled Tuesday</span><span><b>✓</b> zero errors</span></div>
-    <p>That's how I work on every launch. Based in Curitiba, Brazil, working remotely with teams in the US and Brazil. Email me or find me on LinkedIn.</p>
+    <span class="eyebrow" id="sendEyebrow">CRM &amp; MARKETING OPERATIONS</span>
+    <h3 class="big" id="sendBig">Strategy to send.<br><span>I connect the pieces.</span></h3>
+    <div class="stats" id="sendStats" hidden><span><b>✓</b> eligible audience</span><span><b>✓</b> relevant message</span><span><b>✓</b> checked before launch</span></div>
+    <p id="sendStory">I bring strategy, hands-on CRM development and reliable operations together. Eight years across tech, e-commerce, luxury resale and travel, working with teams in Brazil and the US.</p>
+    <div class="results-proof"><div><b>+39%</b><span>BFCM orders year over year at Rebag</span><small>Alongside +10% revenue YoY</small></div><div><b>3–4 h → ~10 min</b><span>Weekly campaign data preparation</span><small>Office Scripts workflow at Royal Caribbean Group</small></div></div>
+    <div class="acts" style="margin-bottom:24px"><a class="btn" href="../projects/dynamic-email-proof/">Try the email project</a><a class="btn" href="../projects/matrix-updater/">Try the automation project</a></div>
+    <p>Need someone who can plan the journey, build the logic and get it live? Let’s talk. Based in Curitiba, Brazil; experienced with remote teams.</p>
     <div class="acts">
-      <a class="btn solid" href="mailto:gabr.oliveira@icloud.com">gabr.oliveira@icloud.com</a>
-      <button class="btn" id="copyMail">Copy email</button>
-      <a class="btn" href="https://www.linkedin.com/in/gabrielly-balao">LinkedIn ↗</a>
-      <a class="btn" href="../assets/Gabrielly_Balao_CV.pdf">CV (PDF)</a>
-      <span id="copied" role="status"></span>
+      <a class="btn solid" href="mailto:gabr.oliveira@icloud.com">Let’s work together</a>
+      <a class="btn" href="../assets/Gabrielly_Balao_CV.pdf">Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/gabrielly-balao">LinkedIn</a>
+      <button class="btn" id="copyMail">Copy email</button><span id="copied" role="status"></span>
     </div>
+    <p class="note">gabr.oliveira@icloud.com · Real career results above; the launch mission uses fictional guests and a sample campaign.</p>
   </article>
 </div>
 
-<div id="nogl"><div><h2>This room needs 3D graphics</h2><p>Your browser couldn't start WebGL. You can still open every part of the portfolio from the checklist, or read the classic site.</p><a class="btn" href="../">View the classic site</a></div></div>
+<div id="nogl"><div><h2>This room needs 3D graphics</h2><p>3D is unavailable. The mission and full portfolio still work.</p><a class="btn" href="../">View the classic site</a></div></div>
 
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
-<script type="module" src="launch.js?v=7"></script>
+<script type="module" src="launch.js?v=8"></script>
+<noscript><style>#intro{display:block}#enter,#explore,.load{display:none}</style><p style="position:fixed;bottom:12px;left:24px;z-index:50">Enable JavaScript to play, or <a href="../">read my portfolio</a>.</p></noscript>
 </body>
 </html>

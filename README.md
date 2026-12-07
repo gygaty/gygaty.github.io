@@ -16,6 +16,19 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Visit http://127.0.0.1:8000. No build, package installation or third-party services are required.
 
+## Launch night
+
+Visit `/launch/` for the interactive 3D résumé. Visitors can browse the portfolio, download the CV or contact Gabrielly without playing. The optional mission asks them to choose an eligible audience, personalize an email and fix three QA issues. Each completed decision reveals related career evidence; browsing alone never advances the mission.
+
+`/launch/?view=2d` runs the same content and mission without rendering the room. WebGL failures also fall back to 2D. Reduced-motion preferences shorten transitions and skip the launch animation. Progress lasts for the current page session and resets on refresh.
+
+- `launch/index.html`: introduction, résumé panels and contact content.
+- `launch/launch.js`: room, navigation, accessibility and launch celebration.
+- `launch/mission.js` and `launch/mission.css`: mission interface and responsive layout.
+- `launch/mission-model.mjs`: eligibility, personalization and completion rules.
+
+Run the mission rule tests with `node --test launch/mission-model.test.mjs` (Node.js required only for testing). All mission guests, offers and campaign outcomes are fictional; real career figures are labeled separately.
+
 ## GitHub Pages
 
 Publish this folder at the root of a GitHub repository. In **Settings → Pages**, select **Deploy from a branch**, **main**, and **/(root)**. The `.nojekyll` file keeps the HTML/CSS/JavaScript site buildless. Relative asset links support both a personal domain and a repository subpath.

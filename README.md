@@ -34,7 +34,7 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
 - `assets/favicon.svg`: Original typographic favicon.
 - `projects/dynamic-email-proof/`: Interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers).
-- `office/`: "The Pitch", an interactive 3D version of the portfolio: a 1960s Madison Avenue corner office at sunset where the binder, projector, flip chart, awards shelf, bar cart, typewriter and phone open each section. Built with three.js (vendored in `assets/vendor/three/`, MIT) and vendored fonts in `assets/fonts/` (Anton, Special Elite, Permanent Marker; licences included). Falls back to a message and the classic site without WebGL.
+- `office/`: "Day One", an interactive 3D version of the portfolio: her corner office at sunset, on her first day on the visitor's team, where the binder, projector, flip chart, awards shelf, bar cart, typewriter and phone open each section. Built with three.js (vendored in `assets/vendor/three/`, MIT) and vendored fonts in `assets/fonts/` (Anton, Special Elite, Permanent Marker; licences included). Falls back to a message and the classic site without WebGL.
 - `projects/matrix-updater/`: Interactive recreation of the Office Scripts workflow (four standard scripts plus an on-demand one for new categories) that prepares and validates weekly campaign data (fictional data, simplified logic).
 
 No analytics, cookies, forms, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA to launch · one email, start to scheduled</title>
+<meta name="description" content="Interactive walkthrough of how Gabrielly Balão takes one Salesforce Marketing Cloud email from brief to a scheduled send: test plan, debug, per-segment proofs in Litmus, checks, sign-off. Fictional brand and data.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE work: a calm QA run sheet; every step shows the artifact, not a description of it
+   IDEA one email (D29 from the dynamic-email demo) moves through eight stages to a send scheduled six days early
+   PICTURE the stage workspace: proofs, client renders, the checklist, the sign-off ticket
+   COLOUR the project viewer palette (grey canvas, white panels); green only for passed checks, coral for issues
+   TYPE Helvetica Neue stack, monospace for logs and IDs
+   LAYOUT laptop: stages left, workspace centre, notes right; tablet: stages on top; phone: stages scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#e7eaee,#14171b);--panel:light-dark(#ffffff,#1d2126);--panel2:light-dark(#f4f6f8,#171a1e);--ink:light-dark(#141a21,#e8ecf0);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#d5dae0,#2c3238);--ok:light-dark(#0f7a4a,#46c98b);--bad:light-dark(#b3402f,#ef8c7c);--acc:light-dark(#0b6e99,#5cc8f2);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px max(3vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+.back{color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}.back:hover{color:var(--ink)}
+.top h1{font-size:clamp(20px,2.4vw,26px);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--st) 14%,transparent);color:var(--st);--st:var(--mute)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{--st:var(--ok)}.pill.acc{--st:var(--acc)}
+.top .sub{color:var(--mute);font-size:13px;flex-basis:100%;margin:0}
+.top .sub a{color:var(--acc)}
+
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px max(3vw,16px) 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.days div{padding:10px 14px;border-right:1px solid var(--line);font-size:13px;color:var(--mute)}
+.days div:last-child{border-right:0}
+.days b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.days .now{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.days .now b{color:var(--acc)}
+.days .send{background:var(--panel2)}
+
+.wrap{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr) minmax(240px,300px);gap:20px;padding:16px max(3vw,16px) 40px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+/* stages */
+.steps{position:relative;list-style:none;margin:0;padding:8px;display:grid;gap:2px}
+.steps button{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 10px}
+.steps button:disabled{cursor:default;opacity:.45}
+.steps button[aria-current=step]{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.steps i{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--mute)}
+.steps .done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps [aria-current=step] i{border-color:var(--acc);color:var(--acc)}
+.steps .done[aria-current=step] i{color:#fff}
+.steps b{font-weight:600;font-size:14px}
+.steps small{color:var(--mute);font-size:12px}
+
+/* workspace */
+.ws h2{font-size:20px;font-weight:600}
+.ws .lead{color:var(--mute);margin:6px 0 16px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.msg{font-size:14px;color:var(--mute)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12.5px}
+.tick{color:var(--ok);font-weight:600}
+.cross{color:var(--bad);font-weight:600}
+.chip{display:inline-block;font:12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;color:var(--mute)}
+.chip.on{border-color:var(--ok);color:var(--ok)}
+.log{background:#0f1317;color:#cfd6dd;border-radius:10px;padding:14px;font:12.5px/1.65 var(--mono);min-height:230px;overflow:auto}
+.log .g{color:#46c98b}.log .r{color:#ef8c7c}.log .d{color:#7c8792}
+.fade{animation:fade .35s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* mini email */
+.proofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.proof{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.proof .meta{padding:8px 10px;font-size:12px;line-height:1.4}
+.proof .meta b{display:block;font-size:12.5px}
+.proof .meta span{color:var(--mute)}
+.mm{background:#0b2236;color:#fff;font-size:9px;line-height:1.3;padding:0 0 8px}
+.mm .lg{font:700 9px/1 "Helvetica Neue",sans-serif;letter-spacing:.2em;text-align:center;padding:8px 0 6px;color:#fff}
+.mm .lg.lost{color:#0b2236}
+.mm .hero{background:linear-gradient(180deg,#123a5c,#1d5f8a 70%,#e2896c);padding:12px 8px;text-align:center;font-weight:600;font-size:10px}
+.mm .obc{background:#ffd166;color:#1c1405;text-align:center;font-weight:700;padding:4px}
+.mm .tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px 8px}
+.mm .tiles i{height:18px;background:#14324d;border-radius:2px;display:block}
+.mm .cc{margin:2px 8px 6px;padding:5px;border-radius:3px;background:linear-gradient(90deg,#0d6fd6,#22c1e8);text-align:center;font-weight:600}
+.mm .cta{margin:6px auto 0;width:70%;text-align:center;padding:5px;border-radius:4px;background:#2ec4f1;color:#06202f;font-weight:700}
+.mm .cta.flat{background:none;color:#2ec4f1;text-decoration:underline;border:0}
+.mm.dark{background:#000}
+.mm.dark .hero{filter:brightness(.85)}
+
+.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.client{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2);text-align:left;padding:0}
+.client .meta{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12.5px}
+.client .meta span{color:var(--mute)}
+.client.issue{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.client.issue .meta b{color:var(--bad)}
+.client.sel{outline:3px solid var(--acc)}
+.fixbox{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);font-size:14px}
+.fixbox b{display:block;margin-bottom:2px}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--panel)}
+.checks li span{color:var(--mute);font-size:13px;display:block}
+.checks .st{font-weight:700;text-align:center}
+.checks .pass{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.checks .pass .st{color:var(--ok)}
+.checks .fail{border-color:var(--bad)}
+.checks .fail .st{color:var(--bad)}
+.checks .wait .st{color:var(--mute)}
+
+.ticket{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ticket .th{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:13px}
+.ticket .th b{font-family:var(--mono);font-weight:600}
+.cmt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.cmt:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#5b6672}
+.cmt small{color:var(--mute);display:block;font-size:12px}
+.tag{color:var(--acc);font-weight:600}
+
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2)}
+.sched small{color:var(--mute);display:block;font-size:12px}
+.sched b{font-size:17px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.sum div{border-top:2px solid var(--ok);padding-top:8px}
+.sum b{display:block;font-size:26px;letter-spacing:-.02em}
+.sum span{color:var(--mute);font-size:13px}
+
+/* notes */
+.notes h3{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.notes p{margin:0 0 16px;font-size:14.5px}
+.notes .tools{display:flex;flex-wrap:wrap;gap:6px}
+.notes .tools span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.nav{display:flex;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.nav .btn{white-space:nowrap}
+.nav [data-nav=next]{flex:1}
+
+@media (max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}.wrap>.stepcard{grid-column:1/-1}.steps{grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto}}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.grid2,.sched{grid-template-columns:minmax(0,1fr)}.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.days div:nth-child(2){border-right:0}.days div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="../../#work">&larr; Portfolio</a>
+  <h1>D29 · Cyber Week flash sale: QA to launch</h1>
+  <span class="pill" id="status">In planning</span>
+  <p class="sub">Portfolio recreation of how I take one email from brief to a scheduled send. Same fictional brand and guests as the <a href="../dynamic-email-proof/">dynamic email demo</a>; the steps are the ones I follow.</p>
+</header>
+
+<div class="days" id="days" aria-label="Timeline">
+  <div><b>Mon, Nov 23</b>Brief · test plan · build</div>
+  <div><b>Tue, Nov 24</b>Test sends · Litmus · checks</div>
+  <div><b>Wed, Nov 25</b>Sign-off · scheduled</div>
+  <div class="send"><b>Tue, Dec 1 · 06:00</b>Send goes out on its own</div>
+</div>
+
+<main class="wrap">
+  <nav class="card stepcard" aria-label="QA stages" style="padding:0"><ol class="steps" id="steps"></ol></nav>
+  <section class="card ws" id="ws" aria-live="polite"></section>
+  <aside class="card notes" id="notes"></aside>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+/* fictional guests: the three from the dynamic-email demo plus two edge cases */
+const G = [
+  { id: 'Daniel', first: 'Daniel', seg: 'Caribbean', tier: 'Gold', card: false, obc: 75, why: 'Typical guest: credit banner and card offer both show' },
+  { id: 'Helena', first: 'Helena', seg: 'Europe', tier: 'Platinum', card: true, obc: 0, why: 'Cardholder with no credit: both modules hidden' },
+  { id: 'Marcus', first: 'Marcus', seg: 'Alaska', tier: '', card: false, obc: 140, why: 'No loyalty tier: default badge' },
+  { id: 'Blank', first: '', seg: 'Caribbean', tier: 'Gold', card: false, obc: 50, why: 'No first name, credit at exactly $50.00' },
+  { id: 'Priya', first: 'Priya', seg: 'Europe', tier: '', card: false, obc: 49.99, why: 'Credit just under the threshold: $49.99' }
+];
+const PHRASE = { Caribbean: 'your Caribbean escape', Europe: 'your European voyage', Alaska: 'your Alaska adventure' };
+const subject = g => g.first ? `${g.first}, extras for ${PHRASE[g.seg]} are up to 50% off` : `Extras for ${PHRASE[g.seg]} are up to 50% off`;
+const label = g => g.first || 'No first name';
+const money = n => '$' + n.toFixed(2);
+
+function mail(g, o = {}) {
+  return `<div class="mm ${o.dark ? 'dark' : ''}" aria-hidden="true">
+    <div class="lg ${o.lostLogo ? 'lost' : ''}">LUMARA</div>
+    <div class="hero">${g.first ? g.first + ', your' : 'Your'} extras are up to 50% off</div>
+    ${g.obc >= 50 ? `<div class="obc">You have ${money(g.obc)} in onboard credit</div>` : ''}
+    <div class="tiles"><i></i><i></i><i></i><i></i></div>
+    ${!g.card ? '<div class="cc">Get the Lumara card · 30,000 points</div>' : ''}
+    <div class="cta ${o.flatCta ? 'flat' : ''}">Shop extras</div></div>`;
+}
+
+/* rules and the branches each test profile covers */
+const RULES = [
+  ['Subject line', 'Copy row by itinerary segment', [['Caribbean', g => g.seg === 'Caribbean'], ['Europe', g => g.seg === 'Europe'], ['Alaska', g => g.seg === 'Alaska']]],
+  ['Greeting', 'First name, or "Hi there," when blank', [['has name', g => !!g.first], ['blank', g => !g.first]]],
+  ['Credit banner', 'Shown only at $50.00 or more', [['shown', g => g.obc >= 50], ['hidden', g => g.obc < 50], ['exactly $50', g => g.obc === 50], ['$49.99', g => g.obc === 49.99]]],
+  ['Card offer', 'Only for guests not in the cardholder data', [['shown', g => !g.card], ['hidden', g => g.card]]],
+  ['Loyalty badge', 'Tier badge, default when empty', [['tier', g => !!g.tier], ['default', g => !g.tier]]]
+];
+const BRANCHES = RULES.reduce((n, r) => n + r[2].length, 0);
+
+const S = { at: 0, reached: 0, done: new Set(), litmus: { fixed: new Set(), sel: null }, checks: { ran: false, fixed: false } };
+
+const STAGES = [
+  { t: 'Brief', s: 'what, who, how we measure', status: ['In planning', ''],
+    what: 'Agree what we are sending, to whom, when, and how we will know it worked, before anything gets built.',
+    why: 'Most launch problems start as unclear requirements, not as bad code.',
+    tools: ['Ticket', 'Campaign brief'],
+    view: () => `<h2>Brief</h2><p class="lead">D29 is a pre-cruise flash sale for cruise extras. One email, personalised per guest.</p>
+      <dl class="kv">
+        <dt>Send</dt><dd>Tuesday, December 1, 06:00 ET, scheduled in advance</dd>
+        <dt>Audience</dt><dd>Booked guests sailing in the next 12 months, opted in, with no extras bought yet</dd>
+        <dt>Offer</dt><dd>Up to 50% off cruise extras, December 1–10</dd>
+        <dt>Copy</dt><dd>One version per itinerary: Caribbean, Europe, Alaska</dd>
+        <dt>Personalised</dt><dd>Greeting, onboard credit banner ($50+), card offer (non-cardholders), loyalty badge</dd>
+        <dt>Success</dt><dd>Clicks and extras purchased. Opens are a secondary signal.</dd>
+        <dt>Roles</dt><dd>Me: build and QA. Reviewers: copy, offers, CRM lead.</dd>
+      </dl>
+      <div class="act"><button class="btn pri" data-a="brief">Confirm the brief</button></div>`,
+    act: { brief: () => complete(0) } },
+
+  { t: 'Test plan', s: 'rules and test profiles', status: ['In planning', ''],
+    what: 'Write every rule down, then pick test profiles that take every path, including the edges: no first name, credit at exactly $50 and just under.',
+    why: 'If no test profile takes a path, nobody sees that version until a customer does.',
+    tools: ['Data Extensions', 'Test profiles'],
+    view: () => `<h2>Test plan</h2><p class="lead">${BRANCHES} branches across ${RULES.length} rules. Five test profiles should cover all of them.</p>
+      <div class="grid2"><div><table><thead><tr><th>Module</th><th>Rule</th><th>Branches</th></tr></thead><tbody>
+        ${RULES.map(([m, r, bs]) => `<tr><td><b>${m}</b></td><td>${r}</td><td>${bs.map(([b, f]) => `<span class="chip ${S.cov ? 'on' : ''}" title="${G.filter(f).map(label).join(', ')}">${b}</span>`).join('')}</td></tr>`).join('')}
+      </tbody></table></div><div><table><thead><tr><th>Test profile</th><th>Why it is in the plan</th></tr></thead><tbody>
+        ${G.map(g => `<tr><td><b>${label(g)}</b><br><small style="color:var(--mute)">${g.seg} · ${g.card ? 'cardholder' : 'no card'} · ${money(g.obc)}</small></td><td>${g.why}</td></tr>`).join('')}
+      </tbody></table></div></div>
+      <div class="act"><button class="btn pri" data-a="cov" ${S.cov ? 'disabled' : ''}>Check coverage</button><span class="msg ${S.cov ? 'ok' : ''}">${S.cov ? `✓ ${BRANCHES} of ${BRANCHES} branches covered by ${G.length} profiles` : ''}</span></div>`,
+    act: { cov: () => { S.cov = true; complete(1); } } },
+
+  { t: 'Build & debug', s: 'Marketing Cloud, dev data', status: ['In build', 'acc'],
+    what: 'Build in Marketing Cloud with reusable content blocks, then run every test profile through debug mode on dev data before a single test send.',
+    why: 'An error found here costs minutes. Found after the send, it costs trust.',
+    tools: ['AMPscript', 'SQL', 'Data Extensions', 'Content Builder'],
+    view: () => `<h2>Build &amp; debug</h2><p class="lead">Each profile runs through the email's logic on dev data. The log shows what every rule decided.</p>
+      <div class="log" id="log">${S.log || '<span class="d">// debug mode · DE_D29_DEV · waiting to run</span>'}</div>
+      <div class="act"><button class="btn pri" data-a="debug" ${S.debugRunning || S.done.has(2) ? 'disabled' : ''}>${S.debugFix ? 'Re-run debug' : 'Run debug'}</button>
+      ${S.debugErr && !S.debugFix ? '<button class="btn" data-a="fixcopy">Add the missing copy row</button>' : ''}<span class="msg ${S.done.has(2) ? 'ok' : S.debugErr ? 'bad' : ''}">${S.done.has(2) ? '✓ All 5 profiles render without errors' : S.debugErr && !S.debugFix ? 'One profile failed: copy row missing for Alaska' : ''}</span></div>`,
+    act: {
+      debug: async () => {
+        S.debugRunning = true; S.log = ''; render();
+        for (const g of G) {
+          const missing = g.seg === 'Alaska' && !S.debugFix;
+          const lines = [`<span class="d">› ${label(g)} · ${g.seg}</span>`,
+            missing ? '<span class="r">  ✕ LookupRows(DE_D29_COPY, "SEGMENT", "ALASKA") returned 0 rows</span>' : `  subject: "${subject(g)}"`,
+            missing ? '<span class="r">  ✕ render stopped</span>' : `  greeting: ${g.first ? '"Hi ' + g.first + ',"' : '"Hi there," (fallback)'} · banner: ${g.obc >= 50 ? 'shown' : 'hidden'} · card offer: ${g.card ? 'hidden' : 'shown'}`];
+          for (const l of lines) { S.log += l + '\n'; const el = $('log'); if (el) { el.innerHTML = S.log; el.scrollTop = 9e9; } await wait(160); }
+          if (missing) S.debugErr = true;
+        }
+        S.log += S.debugErr && !S.debugFix ? '<span class="r">1 of 5 profiles failed</span>' : '<span class="g">✓ 5 of 5 profiles rendered</span>';
+        S.debugRunning = false;
+        if (!S.debugErr || S.debugFix) complete(2); else render();
+      },
+      fixcopy: () => { S.debugFix = true; S.log += '\n<span class="g">+ added row SEGMENT=ALASKA to DE_D29_COPY</span>\n'; render(); }
+    } },
+
+  { t: 'Test sends', s: 'one proof per profile', status: ['In QA', 'acc'],
+    what: 'Send one test per profile from Marketing Cloud straight to Litmus, named by drop and segment so every reviewer finds the right one.',
+    why: 'Reviewers see exactly what each guest will receive, not one generic version.',
+    tools: ['Marketing Cloud test send', 'Litmus'],
+    view: () => `<h2>Test sends</h2><p class="lead">Five sends, five different emails. Same build, different data.</p>
+      <div class="proofs" id="proofs">${(S.sent || []).map(i => proof(G[i])).join('')}</div>
+      <div class="act"><button class="btn pri" data-a="send" ${S.sending || S.done.has(3) ? 'disabled' : ''}>Send tests to Litmus</button><span class="msg ${S.done.has(3) ? 'ok' : ''}">${S.done.has(3) ? '✓ 5 proofs in Litmus · D29 / per segment' : ''}</span></div>`,
+    act: { send: async () => { S.sending = true; S.sent = []; render(); for (let i = 0; i < G.length; i++) { S.sent.push(i); $('proofs').insertAdjacentHTML('beforeend', proof(G[i])); await wait(260); } S.sending = false; complete(3); } } },
+
+  { t: 'Litmus', s: 'every client, light and dark', status: ['In QA', 'acc'],
+    what: 'Check the email in the clients the audience actually uses, in light and dark mode. Anything that breaks gets fixed and re-tested.',
+    why: 'A button that disappears in Outlook disappears for a big share of inboxes.',
+    tools: ['Litmus', 'HTML/CSS for email'],
+    view: () => {
+      const C = LIT.map((c, i) => { const bad = c.issue && !S.litmus.fixed.has(i);
+        return `<button class="client ${bad ? 'issue' : ''} ${S.litmus.sel === i ? 'sel' : ''}" data-a="pick" data-i="${i}" aria-label="${c.n}${bad ? ': issue found' : ': looks right'}">${mail(G[0], { dark: c.dark, flatCta: bad && c.issue === 'cta', lostLogo: bad && c.issue === 'logo' })}
+          <div class="meta"><b>${bad ? '✕ ' : '✓ '}${c.n}</b><span>${c.dark ? 'dark' : 'light'}</span></div></button>`; }).join('');
+      const sel = S.litmus.sel != null ? LIT[S.litmus.sel] : null, open = LIT.filter((c, i) => c.issue && !S.litmus.fixed.has(i)).length;
+      return `<h2>Litmus</h2><p class="lead">Daniel's proof in six clients. ${open ? `${open} need${open > 1 ? '' : 's'} a fix. Click a red one.` : 'Every client renders correctly.'}</p>
+        <div class="clients">${C}</div>
+        ${sel ? `<div class="fixbox fade">${sel.issue && !S.litmus.fixed.has(S.litmus.sel) ? `<b>${sel.n}: ${sel.prob}</b>${sel.fix}<div class="act" style="margin-top:10px"><button class="btn pri" data-a="litfix">Apply the fix and re-test</button></div>` : `<b>${sel.n}</b>${sel.issue ? '✓ Fixed and re-tested.' : '✓ Renders as designed.'}</div>`}</div>` : ''}`;
+    },
+    act: {
+      pick: b => { S.litmus.sel = +b.dataset.i; render(); },
+      litfix: () => { S.litmus.fixed.add(S.litmus.sel); if (LIT.every((c, i) => !c.issue || S.litmus.fixed.has(i))) complete(4); else render(); }
+    } },
+
+  { t: 'QA checklist', s: 'the same list, every send', status: ['In QA', 'acc'],
+    what: 'Run the same written checklist on every send, so nothing depends on memory or on a good day.',
+    why: 'The mistakes that reach customers are usually small: a blank name, a wrong number, a dead link.',
+    tools: ['Checklist', 'Litmus link check', 'Data Extensions'],
+    view: () => `<h2>QA checklist</h2><p class="lead">Eight checks across all five proofs.</p>
+      <ul class="checks">${CHECKS.map((c, i) => { const st = !S.checks.ran ? 'wait' : (c.fail && !S.checks.fixed) ? 'fail' : 'pass';
+        return `<li class="${st}"><span class="st">${st === 'wait' ? '○' : st === 'pass' ? '✓' : '✕'}</span><div>${c.n}<span>${st === 'fail' ? c.fail : c.d}</span></div></li>`; }).join('')}</ul>
+      <div class="act">${!S.checks.ran ? '<button class="btn pri" data-a="run">Run the checklist</button>' : !S.checks.fixed ? '<button class="btn pri" data-a="fixoffer">Correct the Alaska offer and re-check</button><span class="msg bad">1 check failed</span>' : '<span class="msg ok">✓ 8 of 8 checks passed</span>'}</div>`,
+    act: { run: () => { S.checks.ran = true; render(); }, fixoffer: () => { S.checks.fixed = true; complete(5); } } },
+
+  { t: 'Sign-off', s: 'proofs ready for review', status: ['Ready for review', 'acc'],
+    what: 'Hand reviewers everything in one place: the proofs per segment, what changed, and what is still open. Ideally, nothing.',
+    why: 'Clear reviews are fast reviews. Nobody should have to hunt for the right proof.',
+    tools: ['Ticket comment', 'Litmus links'],
+    view: () => `<h2>Sign-off</h2><p class="lead">One comment with the proofs, tagged to the people who approve.</p>
+      <div class="ticket"><div class="th"><b>MKT-2931</b><span>D29 · Cyber Week flash sale</span></div>
+        <div class="cmt"><span class="av" style="background:#0b6e99">GB</span><div><b>Gabrielly Balão</b><small>Wed, Nov 25 · 10:12</small>
+          Proofs ready for review <span class="tag">@Copy</span> <span class="tag">@Offers</span> <span class="tag">@CRM lead</span>.<br>
+          Litmus, one proof per profile: Caribbean, Europe, Alaska, no first name, $49.99 credit. Fixed during QA: Alaska copy row, Outlook button, dark-mode logo, Alaska offer value. Open issues: 0.</div></div>
+        ${(S.approvals || []).map(a => `<div class="cmt fade"><span class="av" style="background:${a[2]}">${a[0].slice(0, 2).toUpperCase()}</span><div><b>${a[0]}</b><small>Wed, Nov 25 · ${a[3]}</small><span class="tick">✓ Approved.</span> ${a[1]}</div></div>`).join('')}
+      </div>
+      <div class="act"><button class="btn pri" data-a="post" ${S.posting || S.done.has(6) ? 'disabled' : ''}>Post the comment</button><span class="msg ${S.done.has(6) ? 'ok' : ''}">${S.done.has(6) ? '✓ 3 of 3 approvals' : ''}</span></div>`,
+    act: { post: async () => { S.posting = true; S.approvals = []; render();
+      for (const a of [['Copy', 'Subject lines read well in all three segments.', '#7a4bc2', '11:03'], ['Offers', '50% matches the offer sheet everywhere.', '#c2562f', '11:40'], ['CRM lead', 'Good to go. Schedule it.', '#0f7a4a', '12:15']]) { await wait(550); S.approvals.push(a); render(); }
+      S.posting = false; complete(6); } } },
+
+  { t: 'Schedule', s: 'days before launch', status: ['Scheduled', 'ok'],
+    what: 'Schedule the send as soon as it is approved, days ahead. Launch day is for watching results, not for building.',
+    why: 'Last-minute sends are where mistakes slip through. A scheduled send has already passed every check.',
+    tools: ['Journey Builder', 'Send scheduling'],
+    view: () => `<h2>Schedule</h2><p class="lead">${S.done.has(7) ? 'Scheduled. Nothing left to do before launch.' : 'Everything is approved. Schedule it now, not on launch day.'}</p>
+      <div class="sched"><div><small>Goes out</small><b>Tue, Dec 1 · 06:00 ET</b></div><div><small>Audience</small><b>Eligible booked guests</b></div><div><small>Scheduled</small><b>${S.done.has(7) ? 'Wed, Nov 25 · 6 days early' : '—'}</b></div></div>
+      ${S.done.has(7) ? `<div class="sum fade"><div><b>5</b><span>test profiles, every branch</span></div><div><b>6</b><span>email clients, light and dark</span></div><div><b>4</b><span>issues caught before launch</span></div><div><b>0</b><span>issues after</span></div></div>
+        <div class="act"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="../dynamic-email-proof/">See the email itself ↗</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="../../#work">Back to the portfolio</a></div>`
+        : '<div class="act"><button class="btn go" data-a="schedule">Schedule the send</button></div>'}`,
+    act: { schedule: () => complete(7) } }
+];
+
+const LIT = [
+  { n: 'Apple Mail · iPhone' }, { n: 'Gmail · Android' }, { n: 'Gmail · web' },
+  { n: 'Outlook 2021 · Windows', issue: 'cta', prob: 'the button loses its background.', fix: 'Outlook ignores CSS backgrounds on links. Fix: a bulletproof button with a VML fallback, so it renders as a real button.' },
+  { n: 'Outlook.com', dark: true }, { n: 'Apple Mail · iPhone', dark: true, issue: 'logo', prob: 'the logo disappears on the dark background.', fix: 'The dark logo turns invisible in dark mode. Fix: swap in a light version of the logo for dark mode.' }
+];
+const CHECKS = [
+  { n: 'Subject and preheader per segment', d: 'Three versions, each from its own copy row' },
+  { n: 'First-name fallback', d: 'Blank names read "Hi there,", never "Hi ,"' },
+  { n: 'Offer matches the offer data', d: '50% in every segment', fail: 'Alaska shows 70%. The offer sheet says 50%.' },
+  { n: 'Links tracked and working', d: 'Every link tagged, no 404s' },
+  { n: 'Unsubscribe and legal footer', d: 'Present and correct in every proof' },
+  { n: 'Image alt text', d: 'Readable with images off' },
+  { n: 'From name and reply-to', d: 'Lumara Cruises · monitored reply-to' },
+  { n: 'Suppression lists applied', d: 'Opted-out and recent-purchase guests excluded' }
+];
+
+function proof(g) { return `<div class="proof fade">${mail(g)}<div class="meta"><b>${label(g)} · ${g.seg}</b><span>${subject(g)}</span></div></div>`; }
+
+function complete(i) { S.done.add(i); S.reached = Math.max(S.reached, i + 1); render(); const n = document.querySelector('[data-nav="next"]'); if (n && !n.disabled) n.focus({ preventScroll: true }); }
+
+function render() {
+  const st = STAGES[S.at];
+  $('steps').innerHTML = STAGES.map((s, i) => `<li><button ${i > S.reached ? 'disabled' : ''} class="${S.done.has(i) ? 'done' : ''}" ${i === S.at ? 'aria-current="step"' : ''} data-go="${i}"><i>${S.done.has(i) ? '✓' : i + 1}</i><b>${s.t}</b><small>${s.s}</small></button></li>`).join('');
+  $('ws').innerHTML = st.view();
+  const last = S.at === STAGES.length - 1;
+  $('notes').innerHTML = `<h3>What I do</h3><p>${st.what}</p><h3>Why it matters</h3><p>${st.why}</p><h3>Tools</h3><div class="tools">${st.tools.map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="nav"><button class="btn" data-nav="prev" aria-label="Previous step" ${S.at === 0 ? 'disabled' : ''}>←</button>${last ? '' : `<button class="btn pri" data-nav="next" ${S.done.has(S.at) ? '' : 'disabled'}>Next: ${STAGES[S.at + 1].t} →</button>`}</div>`;
+  const done7 = S.done.has(7), [txt, cls] = done7 ? ['Scheduled', 'ok'] : st.status;
+  const p = $('status'); p.textContent = txt; p.className = 'pill ' + cls;
+  const cur = $('steps').querySelector('[aria-current]'), box = $('steps');
+  if (cur && box.scrollWidth > box.clientWidth) box.scrollLeft = cur.parentElement.offsetLeft - 8;
+  const day = S.at <= 2 ? 0 : S.at <= 5 ? 1 : 2;
+  [...$('days').children].forEach((d, i) => d.classList.toggle('now', i === (done7 ? 3 : day)));
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go && !go.disabled) { S.at = +go.dataset.go; render(); $('ws').focus?.(); return; }
+  const nav = e.target.closest('[data-nav]');
+  if (nav && !nav.disabled) { S.at += nav.dataset.nav === 'next' ? 1 : -1; render(); if (innerWidth < 1100) $('ws').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+  const a = e.target.closest('[data-a]'); if (a && !a.disabled) { const f = STAGES[S.at].act?.[a.dataset.a]; if (f) f(a); }
+});
+render();
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css?v=hero-2">
   <script src="assets/site.js?v=contact-3" defer></script>
+  <link rel="stylesheet" href="assets/rebag-emails.css?v=3">
+  <script src="assets/rebag-emails.js?v=1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,6 +27,7 @@
       <a class="wordmark" href="#top">Gabrielly Balão</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#work">Work</a>
+        <a href="#emails" class="hide-s">Emails</a>
         <a href="#approach" class="hide-s">Approach</a>
         <a href="#experience" class="hide-s">Experience</a>
         <a href="#contact">Contact</a>
@@ -134,6 +137,14 @@ SET @obc = AttributeValue("REMAINING_OBC")
       <p class="work-note">More on the way: a QA flow that takes one email through per-segment proofs, from Marketing Cloud to Litmus.</p>
     </section>
 
+    <section id="emails" class="section wrap" aria-labelledby="emails-title">
+      <div class="sec-head">
+        <h2 id="emails-title">Emails I built at Rebag. <span>Real sends, in Klaviyo.</span></h2>
+        <p>Campaigns from Rebag's email program: a four-email Labor Day sequence, seasonal sales, a back-in-stock alert and a sell-side offer. Click any email to see it in full.</p>
+      </div>
+      <div data-rebag-emails data-base=""></div>
+    </section>
+
     <section id="approach" class="section wrap" aria-labelledby="approach-title">
       <div class="sec-head">
         <h2 id="approach-title">How I start a CRM program. <span>Data before tactics.</span></h2>
@@ -187,7 +198,7 @@ SET @obc = AttributeValue("REMAINING_OBC")
               <li>Built CRM reporting on repeat purchase, LTV, revenue contribution and campaign performance (Looker, Rockerbox, Simon Data, Google Analytics).</li>
             </ul>
           </div>
-          <div class="proof"><div><b>900K+</b><span>sends a month</span></div><div><b>+39%</b><span>BFCM orders, +10% revenue YoY</span></div><div><b>~97%</b><span>deliverability</span></div></div>
+          <div class="proof"><div><b>900K+</b><span>sends a month</span></div><div><b>+39%</b><span>BFCM orders, +10% revenue YoY</span></div><div><b>~97%</b><span>deliverability</span></div><a href="#emails">See the emails I built ↑</a></div>
         </article>
         <article id="ifood">
           <div class="when"><b>iFood</b>Aug 2022 – Jul 2023<br>São Paulo</div>

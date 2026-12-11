@@ -15,6 +15,11 @@ The email is **D29 · Cyber Week flash sale** for Lumara Cruises, the same ficti
 7. **Sign-off**: one comment with every proof, tagged to the reviewers, then three approvals.
 8. **Schedule**: scheduled on Wednesday, November 25 for Tuesday, December 1. That is six days early, so launch day is for watching results.
 
+## Two ways to view it
+
+- **Watch it (about 1 minute):** the simulation plays by itself, step by step, with a caption explaining each one. Pause, go back or skip with the buttons or the arrow keys and space. There's also a full-screen button for screen sharing. Link straight to it with `?play`: https://gygaty.github.io/projects/qa-to-launch/?play
+- **Click through it yourself:** run each step and fix each issue yourself.
+
 ## How it's built
 
 A single static HTML file with no dependencies. It works in light and dark mode, keyboard only and with reduced motion, and on phones.

@@ -148,6 +148,48 @@ th{color:var(--mute);font-weight:500;font-size:12.5px}
 
 @media (max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}.wrap>.stepcard{grid-column:1/-1}.steps{grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto}}
 @media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.grid2,.sched{grid-template-columns:minmax(0,1fr)}.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.days div:nth-child(2){border-right:0}.days div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* presentation mode */
+.watch{margin-left:auto;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:transparent;font-weight:600;font-size:14px}
+.watch:hover{border-color:var(--ink)}
+body.present .watch{visibility:hidden}
+body.present .notes{display:none}
+body.present .wrap{grid-template-columns:minmax(200px,240px) minmax(0,1fr);padding-bottom:240px}
+body.present :is(.fixbox,.act,.sum,.checks,.proofs,.ticket,.log){scroll-margin:90px 0 240px}
+@media (max-width:1100px){body.present .wrap{grid-template-columns:minmax(0,1fr)}}
+.cap{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(940px,calc(100% - 24px));z-index:20;background:#101418;color:#eef2f5;border-radius:16px;padding:14px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none}
+body.present .cap{display:block}
+.cap .segs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.cap .segs i{height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.cap .segs i.d{background:#46c98b}.cap .segs i.c{background:#5cc8f2}
+.cap .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.cap .meta{font-size:12.5px;color:#9aa5b1;letter-spacing:.02em}
+.cap .txt{margin:3px 0 0;font-size:18px;line-height:1.4;min-height:2.8em}
+.cap .ctl{display:flex;gap:6px}
+.cap .ctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#eef2f5;display:grid;place-items:center;padding:0}
+.cap .ctl button:hover{background:rgba(255,255,255,.08)}
+.cap .ctl button:disabled{opacity:.35;cursor:default}
+.cap .ctl svg{width:18px;height:18px;fill:currentColor}
+.cap .ctl .pp{background:#eef2f5;color:#101418;border-color:#eef2f5}
+.cap .ctl .pp:hover{background:#fff}
+.cap .end{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cap .end[hidden]{display:none}
+.cap .end button,.cap .end a{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#eef2f5;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.cap .end .pri{background:#eef2f5;color:#101418;border-color:#eef2f5}
+.cap :focus-visible{outline-color:#5cc8f2}
+@media (max-width:760px){.cap{bottom:8px;padding:12px 14px}.cap .row{grid-template-columns:minmax(0,1fr);gap:10px}.cap .txt{font-size:15.5px;min-height:0}.cap .ctl{justify-content:space-between}.cap .ctl .fs{display:none}body.present .wrap{padding-bottom:280px}}
+.cover{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.cover[hidden]{display:none}
+.cv{max-width:580px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.cv-k{margin:0 0 8px;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.cv h2{font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.2}
+.cv>p{color:var(--mute);margin:10px 0 0}
+.cv-s{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cv-s li{border-top:2px solid var(--ok);padding-top:6px;font-size:12.5px;color:var(--mute);line-height:1.3}
+.cv-s b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.cv-a{display:flex;flex-wrap:wrap;gap:10px}
+.cv>p.cv-n{font-size:12.5px;margin-top:16px}
+@media (max-width:520px){.cv{padding:22px}.cv-s{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-a .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -156,6 +198,7 @@ th{color:var(--mute);font-weight:500;font-size:12.5px}
   <a class="back" href="../../#work">&larr; Portfolio</a>
   <h1>D29 · Cyber Week flash sale: QA to launch</h1>
   <span class="pill" id="status">In planning</span>
+  <button class="watch" id="watchBtn" type="button">▶ Watch the walkthrough</button>
   <p class="sub">Portfolio recreation of how I take one email from brief to a scheduled send. Same fictional brand and guests as the <a href="../dynamic-email-proof/">dynamic email demo</a>; the steps are the ones I follow.</p>
 </header>
 
@@ -172,11 +215,38 @@ th{color:var(--mute);font-weight:500;font-size:12.5px}
   <aside class="card notes" id="notes"></aside>
 </main>
 
+<aside class="cap" id="cap" aria-label="Walkthrough">
+  <div class="segs" aria-hidden="true"></div>
+  <div class="row">
+    <div><div class="meta"></div><p class="txt" aria-live="polite"></p></div>
+    <div class="ctl">
+      <button type="button" data-p="back" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7-1.4 1.4L5.7 12l8.4-8.4z"/></svg></button>
+      <button type="button" data-p="toggle" class="pp" aria-label="Pause"></button>
+      <button type="button" data-p="skip" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5l7 7-7 7 1.4 1.4 8.4-8.4-8.4-8.4z"/></svg></button>
+      <button type="button" data-p="fs" class="fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+      <button type="button" data-p="exit" aria-label="Exit the walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
+    </div>
+  </div>
+  <div class="end" hidden><button type="button" class="pri" data-p="again">↺ Watch again</button><button type="button" data-p="self">Try it yourself</button><a href="../dynamic-email-proof/">See the email itself ↗</a></div>
+</aside>
+
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cv-t" hidden>
+  <div class="cv">
+    <p class="cv-k">Portfolio project · Email QA</p>
+    <h2 id="cv-t">One email, from brief to a scheduled send</h2>
+    <p>Follow a flash-sale email through the eight steps I run before every send: testing every version, fixing what breaks, getting sign-off, and scheduling it days before it goes out.</p>
+    <ul class="cv-s"><li><b>8</b>steps</li><li><b>4</b>issues caught before launch</li><li><b>0</b>issues after launch</li><li><b>6 days</b>scheduled early</li></ul>
+    <div class="cv-a"><button type="button" class="btn pri" data-p="start">▶ Watch it · about 1 min</button><button type="button" class="btn" data-p="close">Click through it myself</button></div>
+    <p class="cv-n">Fictional brand, guests and people. The steps are the ones I follow.</p>
+  </div>
+</div>
+
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+let gen = 0, playing = false, ended = false, FAST = false;
+const wait = ms => new Promise(r => setTimeout(r, reduce || FAST ? 0 : ms));
 
 /* fictional guests: the three from the dynamic-email demo plus two edge cases */
 const G = [
@@ -211,7 +281,9 @@ const RULES = [
 ];
 const BRANCHES = RULES.reduce((n, r) => n + r[2].length, 0);
 
-const S = { at: 0, reached: 0, done: new Set(), litmus: { fixed: new Set(), sel: null }, checks: { ran: false, fixed: false } };
+let S;
+function fresh() { S = { at: 0, reached: 0, done: new Set(), litmus: { fixed: new Set(), sel: null }, checks: { ran: false, fixed: false }, cap: null }; }
+fresh();
 
 const STAGES = [
   { t: 'Brief', s: 'what, who, how we measure', status: ['In planning', ''],
@@ -368,6 +440,7 @@ function render() {
   if (cur && box.scrollWidth > box.clientWidth) box.scrollLeft = cur.parentElement.offsetLeft - 8;
   const day = S.at <= 2 ? 0 : S.at <= 5 ? 1 : 2;
   [...$('days').children].forEach((d, i) => d.classList.toggle('now', i === (done7 ? 3 : day)));
+  if (document.body.classList.contains('present')) drawCap();
 }
 
 document.addEventListener('click', e => {
@@ -376,7 +449,124 @@ document.addEventListener('click', e => {
   if (nav && !nav.disabled) { S.at += nav.dataset.nav === 'next' ? 1 : -1; render(); if (innerWidth < 1100) $('ws').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
   const a = e.target.closest('[data-a]'); if (a && !a.disabled) { const f = STAGES[S.at].act?.[a.dataset.a]; if (f) f(a); }
 });
+
+/* ---------- presentation mode: the same simulation, played step by step with captions ---------- */
+const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' };
+const DAY = ['Mon, Nov 23', 'Mon, Nov 23', 'Mon, Nov 23', 'Tue, Nov 24', 'Tue, Nov 24', 'Tue, Nov 24', 'Wed, Nov 25', 'Wed, Nov 25'];
+const READ = [5200, 4600, 3600, 3400, 3600, 3400, 3400, 3400];
+const SAY = [
+  'Every send starts with a brief: who gets it, what the offer is, when it goes out, and how we will measure it. For me that means clicks and purchases, not only opens.',
+  'Before I build anything, I write down every rule in the email and pick test profiles: made-up guests who take every path, including the edge cases.',
+  'I build the email in Marketing Cloud, then run every test profile through it on test data, before a single real send.',
+  'Next, one test send per profile, straight to Litmus, so reviewers see exactly what each guest will get.',
+  'Litmus shows the email in the apps people actually use, in light and dark mode. Anything that breaks gets fixed and re-tested.',
+  'Then the same checklist I run on every send, so nothing depends on memory or on a good day.',
+  'I post every proof in one place and tag the people who approve it: copy, offers and my CRM lead.',
+  'Approved on Wednesday, scheduled right away for the following Tuesday. Launch day is for watching results, not for building.'
+];
+const END = "That's the whole process: 4 issues caught and fixed before launch, none after, and the send scheduled six days early.";
+const act = (k, a) => STAGES[S.at].act[k](a);
+const pick = i => ({ dataset: { i: String(i) } });
+const PLAY = [
+  [{ when: () => !S.done.has(0), run: () => act('brief'), after: 800 }],
+  [{ when: () => !S.cov, run: () => act('cov'), cap: '13 of 13 paths covered by 5 test profiles. If no test profile takes a path, nobody sees that version until a customer does.', show: '.act', after: 4600 }],
+  [{ when: () => !S.debugErr && !S.done.has(2), run: () => act('debug'), cap: 'The debug run catches a problem: there is no copy for the Alaska segment, so those guests would get a broken email.', show: '.act', after: 3800 },
+   { when: () => !S.debugFix && !S.done.has(2), run: () => act('fixcopy'), cap: 'I add the missing copy row and run it again.', after: 1400 },
+   { when: () => !S.done.has(2), run: () => act('debug'), cap: 'All 5 test profiles now render without errors.', show: '.act', after: 2600 }],
+  [{ when: () => !S.done.has(3), run: () => act('send'), cap: 'Five test sends, five different emails: same build, different data.', show: '.proofs', after: 2800 }],
+  [{ when: () => !S.litmus.fixed.has(3), run: () => act('pick', pick(3)), cap: 'In Outlook the button loses its colour, because Outlook ignores CSS backgrounds on links. I swap in a button Outlook can draw.', show: '.fixbox', after: 4200 },
+   { when: () => !S.litmus.fixed.has(3), run: () => { S.litmus.sel = 3; act('litfix'); }, after: 900 },
+   { when: () => !S.litmus.fixed.has(5), run: () => act('pick', pick(5)), cap: 'On iPhone in dark mode the logo disappears into the background. I add a light version of the logo for dark mode.', show: '.fixbox', after: 4000 },
+   { when: () => !S.litmus.fixed.has(5), run: () => { S.litmus.sel = 5; act('litfix'); }, cap: 'Re-tested: all six apps show the email correctly.', after: 2200 }],
+  [{ when: () => !S.checks.ran, run: () => act('run'), cap: 'One check fails: the Alaska version says 70% off, but the offer sheet says 50%. I correct it and run the checks again.', show: '.act', after: 4600 },
+   { when: () => !S.checks.fixed, run: () => act('fixoffer'), cap: '8 of 8 checks pass.', show: '.act', after: 2000 }],
+  [{ when: () => !S.done.has(6), run: () => act('post'), cap: 'Copy, offers and my CRM lead each approve. Same day, nothing to chase.', show: '.act', after: 2600 }],
+  [{ when: () => !S.done.has(7), run: () => act('schedule'), after: 400 }]
+];
+const idle = () => !S.debugRunning && !S.sending && !S.posting;
+const until = async f => { while (!f()) await new Promise(r => setTimeout(r, 60)); };
+const sleep = (ms, g) => new Promise(r => { const t0 = Date.now(); (function tick() { if (g !== gen) return r(false); if (Date.now() - t0 >= ms) return r(true); setTimeout(tick, 80); })(); });
+const smooth = () => (reduce ? 'auto' : 'smooth');
+const present = () => document.body.classList.contains('present');
+function toStage() { if (innerWidth < 1100) $('ws').scrollIntoView({ block: 'start', behavior: smooth() }); else scrollTo({ top: 0, behavior: smooth() }); }
+function reveal(sel) { const el = $('ws').querySelector(sel); if (el) el.scrollIntoView({ block: 'nearest', behavior: smooth() }); }
+
+function drawCap() {
+  const c = $('cap'), i = S.at;
+  c.querySelector('.segs').innerHTML = STAGES.map((s, k) => `<i class="${S.done.has(k) ? 'd' : k === i ? 'c' : ''}"></i>`).join('');
+  c.querySelector('.meta').textContent = ended ? 'Done · scheduled six days before launch' : `Step ${i + 1} of ${STAGES.length} · ${STAGES[i].t} · ${DAY[i]}`;
+  const t = ended ? END : (S.cap || SAY[i]), tx = c.querySelector('.txt'); if (tx.textContent !== t) tx.textContent = t;
+  const pp = c.querySelector('.pp'); pp.innerHTML = playing ? ICON.pause : ICON.play; pp.setAttribute('aria-label', ended ? 'Watch again' : playing ? 'Pause' : 'Play');
+  c.querySelector('[data-p=back]').disabled = i === 0;
+  c.querySelector('[data-p=skip]').disabled = ended;
+  c.querySelector('.fs').hidden = !document.fullscreenEnabled;
+  c.querySelector('.end').hidden = !ended;
+}
+
+async function play() {
+  const g = ++gen; playing = true; ended = false;
+  while (g === gen) {
+    const i = S.at; S.cap = null; render(); toStage();
+    if (!await sleep(READ[i], g)) return;
+    for (const s of PLAY[i]) {
+      await until(idle); if (g !== gen) return;
+      if (!s.when()) continue;
+      await s.run(); if (g !== gen) return;
+      if (s.cap) { S.cap = s.cap; drawCap(); }
+      if (s.show) reveal(s.show);
+      if (!await sleep(s.after, g)) return;
+    }
+    if (i === STAGES.length - 1) { finish(); return; }
+    S.at = i + 1;
+  }
+}
+function finish() { playing = false; ended = true; drawCap(); reveal('.sum'); }
+function pause() { if (!playing) return; gen++; playing = false; drawCap(); }
+function toggle() { if (ended) start(); else if (playing) pause(); else play(); }
+async function skip() {
+  if (ended) return;
+  const was = playing, g = ++gen; playing = false; drawCap();
+  FAST = true;
+  try { await until(idle); for (const s of PLAY[S.at]) if (s.when()) await s.run(); } finally { FAST = false; }
+  if (g !== gen) return;
+  if (S.at === STAGES.length - 1) { finish(); return; }
+  S.at++; S.cap = null; render(); toStage();
+  if (was) play();
+}
+function back() {
+  if (S.at === 0) return;
+  const was = playing; gen++; playing = false; ended = false;
+  S.at--; S.cap = null; render(); toStage();
+  if (was) play();
+}
+function start() { closeCover(); fresh(); ended = false; document.body.classList.add('present'); render(); play(); }
+function exitPresent() {
+  gen++; playing = false; ended = false; S.cap = null;
+  document.body.classList.remove('present');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  render();
+}
+function trySelf() { exitPresent(); fresh(); render(); scrollTo({ top: 0 }); }
+function fullscreen() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+function closeCover() { $('cover').hidden = true; document.querySelectorAll('.top,.days,.wrap').forEach(el => { el.inert = false; }); }
+function openCover() { $('cover').hidden = false; document.querySelectorAll('.top,.days,.wrap').forEach(el => { el.inert = true; }); $('cover').querySelector('[data-p=start]').focus(); }
+const PRES = { start, close: closeCover, back, toggle, skip, fs: fullscreen, exit: exitPresent, again: start, self: trySelf };
+
+document.addEventListener('click', e => {
+  const pb = e.target.closest('[data-p]'); if (pb) { if (!pb.disabled) PRES[pb.dataset.p](); return; }
+  if (e.target.closest('#watchBtn')) { start(); return; }
+  if (playing && e.target.closest('.wrap')) pause();
+});
+document.addEventListener('keydown', e => {
+  if (!$('cover').hidden) { if (e.key === 'Escape') closeCover(); return; }
+  if (!present() || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); skip(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+  else if (e.key === 'Escape' && !document.fullscreenElement) exitPresent();
+});
 render();
+if (new URLSearchParams(location.search).has('play')) start(); else openCover();
 </script>
 </body>
 </html>

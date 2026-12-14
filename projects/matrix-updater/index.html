@@ -46,11 +46,11 @@ button{font:inherit;color:inherit}
   <header class="intro">
     <div>
       <h1>Matrix Updater.<br><span>Four scripts, one checked data set.</span></h1>
-      <p>I built a weekly campaign workflow in Excel with TypeScript Office Scripts. Claude helped me write the code. Fixed rules process each row. <a href="#case">Read the case study ↓</a></p><p>Press <b>Run scripts</b> to aggregate the category worksheets, merge them, check completeness and validate. Then press <b>Add a new category</b> to replay what happened after launch, or <b>Break the data</b> to watch validation catch planted errors.</p>
+      <p>I used Claude to help write four TypeScript Office Scripts in Excel. They apply fixed rules to prepare weekly campaign data, cutting the work from 3–4 hours to about 10 minutes. <a href="#case">Read the case study ↓</a></p><p>Press <b>Run scripts</b> to aggregate the category worksheets, merge them, check completeness and validate. Then press <b>Add a new category</b> to replay what happened after launch, or <b>Break the data</b> to watch validation catch planted errors.</p>
     </div>
     <div class="kpi">
-      <div><b>~3 h</b><small>manual, each week</small></div>
-      <div><b>~5 min</b><small>with the scripts</small></div>
+      <div><b>3–4 h</b><small>manual, each week</small></div>
+      <div><b>~10 min</b><small>with the scripts</small></div>
       <div><b id="kDemo">—</b><small>this demo run</small></div>
     </div>
   </header>
@@ -164,11 +164,11 @@ tr.hit td{outline:1px solid var(--ink);outline-offset:-1px}
 @media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap notes" id="case" aria-label="Matrix Updater case study">
-  <div><h2>The weekly bottleneck</h2><p>Each promotion arrived across category worksheets. My teammate had to combine them by hand, apply the offer rules and check the final matrix before it could feed a campaign. That took about three hours a week.</p></div>
+  <div><h2>The weekly bottleneck</h2><p>Each promotion arrived across category worksheets. My teammate had to combine them by hand, apply the offer rules and check the final matrix before it could feed a campaign. That took about three to four hours a week.</p></div>
   <div><h2>Mapping the handoff</h2><p>I worked backwards from the fields the campaign needed. Which sheets supplied them? Which values followed a lookup rule? Which gaps needed a person? I kept the solution in Excel so my teammate could use the same workbook.</p></div>
   <div><h2>Four scripts, two outcomes</h2><p>The scripts aggregate worksheets, merge values by rule, report missing data and validate the result. In this demo, a known category and segment can supply a missing offer code. An unknown segment needs review. Only checked rows go into the upload-ready set.</p></div>
-  <div><h2>How I checked the result</h2><p>I compared the output cell by cell with matrices prepared by hand. In one validation test, <strong>29,325 of 29,325 rows matched</strong>. A future promotion can introduce a new exception, so the completeness and validation checks still run every time.</p></div>
-  <div><h2>What changed for the team</h2><p>Weekly preparation now takes about five minutes. My teammate can focus on flagged rows instead of rebuilding the whole matrix. Try “Break the data”, run the scripts and select a flagged row to locate the problem.</p></div>
+  <div><h2>How I checked the result</h2><p>I compared the output cell by cell with matrices prepared by hand. In one documented validation test, <strong>29,325 of 29,325 rows matched</strong>. A future promotion can introduce a new exception, so the completeness and validation checks still run every time.</p></div>
+  <div><h2>What changed for the team</h2><p>Weekly preparation now takes about 10 minutes. My teammate can focus on flagged rows instead of rebuilding the whole matrix. Try “Break the data”, run the scripts and select a flagged row to locate the problem.</p></div>
   <div><h2>The category I missed</h2><p>A new promotion introduced a worksheet outside the original list. My teammate merged it manually and flagged the gap on Teams. I added an on-demand category script, kept the four weekly steps intact and updated the README.</p></div>
 </section>
 

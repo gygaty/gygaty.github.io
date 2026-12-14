@@ -46,7 +46,7 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 - `assets/Gabrielly_Balao_CV.pdf`: CRM and lifecycle CV at the original public URL.
 - `assets/Gabrielly_Balao_Automation.pdf`: Company-neutral automation and product engineering CV.
 - `projects/qa-to-launch/`: Interactive QA and release walkthrough.
-- `projects/stylen-club/`: Independent product case, public storefront capture and local catalogue exercise. The simplified rules operate only on three fictional records.
+- `projects/stylen-club/`: Independent product case, public storefront capture and local catalogue exercise. The simplified rules operate only on three fictional records. The demo has no connection to Stylen Club’s Cloudflare D1 catalogue database.
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
 - `assets/favicon.svg`: Original typographic favicon.
 - `projects/dynamic-email-proof/`: Interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers).
@@ -57,7 +57,7 @@ No analytics, cookies, forms, tracking pixels, embedded services, external fonts
 
 ## Evidence boundaries
 
-Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. The owner reports approximately 3 hours to 5 minutes for the complete Matrix workflow. The 29,325 / 29,325 row figure reflects one reported test. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
+Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. Four TypeScript Office Scripts developed with AI assistance reduced weekly Matrix preparation from 3–4 hours to about 10 minutes. In one reported comparison with manually prepared matrices, 29,325 of 29,325 rows matched. The browser timer measures only the fictional demo run. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
 
 ## Ownership
 

@@ -1,4 +1,4 @@
-import { mountMission } from "./mission.js?v=2";
+import { mountMission } from "./mission.js?v=3";
 import * as THREE from "three";
 import { OrbitControls } from "../assets/vendor/three/OrbitControls.js";
 import { EffectComposer } from "../assets/vendor/three/postprocessing/EffectComposer.js";

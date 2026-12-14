@@ -42,13 +42,13 @@
     <section class="section" id="architecture" aria-labelledby="flow-title">
       <div class="sec-head">
         <h2 id="flow-title">One search. <span>Many sellers.</span></h2>
-        <p>A shopper needs to compare price, condition and availability. I work backwards from those decisions to define the fields each integration needs to supply.</p>
+        <p>I built automated integrations to collect listings from resale stores. Stylen Club uses Cloudflare D1 as its relational catalogue database, storing structured records so shoppers can compare price, condition and availability.</p>
       </div>
       <ol class="flow" aria-label="High-level catalogue data flow">
         <li><small>01 / Sources</small><b>Resale stores</b>Product details, prices and seller references</li>
         <li><small>02 / Ingestion</small><b>Scheduled jobs</b>Discover new listings and recheck known pieces</li>
         <li><small>03 / Curation</small><b>Catalogue fields</b>Group by category and review ambiguous details</li>
-        <li><small>04 / Storage</small><b>Cloudflare D1</b>Store structured product records for lookup</li>
+        <li><small>04 / Storage</small><b>Cloudflare D1</b>Store and query structured catalogue records</li>
         <li><small>05 / Discovery</small><b>Public site</b>Search and browse by category across stores</li>
       </ol>
       <p class="label">Conceptual data flow. Editorial review can also follow a recheck.</p>
@@ -57,7 +57,7 @@
     <section id="demo" class="section" aria-labelledby="demo-title">
       <div class="sec-head">
         <h2 id="demo-title">Would you list it <span>under that brand?</span></h2>
-        <p>Try three fictional seller records. This exercise runs locally with simplified rules. It never reads or changes the live catalogue.</p>
+        <p>Try three fictional seller records. This exercise runs in your browser with simplified rules and has no connection to the live Cloudflare D1 catalogue.</p>
       </div>
       <noscript>Enable JavaScript to try the listing exercise. A style comparison alone cannot establish a brand.</noscript>
       <div id="exercise" hidden>
@@ -98,7 +98,7 @@
       </div>
       <ol class="steps">
         <li><span class="n">01</span><div><h3>Decide which details shoppers can trust</h3><p>“In the style of” tells me what a seller thinks a piece looks like. Treating that phrase as a brand would put the item in the wrong search results. I review unclear attributions and keep editorial judgement separate from authentication.</p></div></li>
-        <li><span class="n">02</span><div><h3>Keep the catalogue useful during failures</h3><p>Discovery and availability checks run separately. I use run reports to see what changed, what failed and what still needs checking. A failed request leaves the previous record intact. The last check date matters because a failed refresh tells me nothing about whether a piece sold.</p></div></li>
+        <li><span class="n">02</span><div><h3>Keep the catalogue useful during failures</h3><p>Discovery and availability checks run separately. I monitor production runs and investigate integration failures using reports of what changed, what failed and what still needs checking. A failed request leaves the previous record intact. The last check date matters because a failed refresh tells me nothing about whether a piece sold.</p></div></li>
         <li><span class="n">03</span><div><h3>Use AI during development</h3><p>I use coding agents to explore implementation options, draft changes and debug integrations. I review the code and test what shoppers see. Scheduled imports run as automation. I keep decisions about uncertain pieces with a person.</p></div></li>
       </ol>
     </section>

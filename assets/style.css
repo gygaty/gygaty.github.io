@@ -11,7 +11,7 @@
   --panel-2: #1a1a1a;
   --ink: #ededed;
   --muted: #a1a1a1;
-  --dim: #6f6f6f;
+  --dim: #939393;
   --line: #2d2d2d;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -232,10 +232,25 @@ h1, h2, h3, h4, p { margin: 0; }
 .contact .actions .btn:hover { border-color: var(--paper); }
 .contact .actions .btn.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 #copy-status { align-self: center; font-size: 14px; color: #444; }
-.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 26px 0 40px; color: var(--dim); font-size: 13px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px 40px; color: var(--dim); font-size: 13px; }
 .footer a { color: var(--muted); }
 
 @media print {
   .header, .actions, .hero-links, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* The public storefront sits in the same frame as the campaign proofs. */
+.storefront { width: auto; height: 210px; max-width: 100%; object-fit: contain; }
+.hero .lead a, .box a { color: var(--ink); text-underline-offset: .17em; }
+.contact :focus-visible { outline-color: var(--paper); }
+@media (max-width: 540px) {
+  .hero .actions { gap: 8px; }
+  .hero .btn { padding: 0 10px; font-size: 14px; }
+  .hero.wrap .btn.solid { flex-basis: 100%; justify-content: center; }
+  .hero.wrap .btn[download] { flex: 1 1 auto; justify-content: center; }
+  .hero-links { gap: 10px 18px; }
+  .build pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .contact .btn { padding: 10px 14px; }
+}
+.diagonal { display: inline-block; line-height: 1; transform: rotate(-45deg); }

@@ -1,0 +1,37 @@
+.showcase { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5%; align-items: center; }
+.showcase .lead { margin-top: 20px; }
+figure { margin: 0; }
+figure img { display: block; height: auto; }
+figcaption { margin-top: 8px; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; padding: 0; margin: 0 0 12px; border: 1px solid var(--line); }
+.flow li { position: relative; padding: 20px; color: var(--muted); font-size: 14px; }
+.flow li + li { border-left: 1px solid var(--line); }
+.flow li + li::before { content: '→'; position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); background: var(--paper); color: var(--ink); font-size: 18px; }
+.flow small { font: 12px var(--mono); }
+.flow b { display: block; color: var(--ink); margin: 10px 0 4px; font-weight: 500; font-size: 17px; }
+.flow li:last-child, .flow li:last-child b { background: var(--ink); color: var(--paper); }
+[hidden] { display: none; }
+.chooser { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+select { font: inherit; padding: 10px; background: var(--panel); border: 1px solid var(--muted); color: var(--ink); min-height: 46px; }
+.box p { color: var(--muted); }
+.mono { white-space: pre-wrap; font-size: 14px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin-bottom: 0; font-size: 15px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+button:disabled { opacity: .65; cursor: default; }
+.footer { padding-top: 52px; }
+@media (max-width: 940px) {
+  .showcase, .flow { grid-template-columns: 1fr; gap: 0; }
+  figure { margin-top: 32px; }
+  .flow li + li { border-left: none; border-top: 1px solid var(--line); }
+  .flow li + li::before { content: '↓'; left: auto; top: 0; right: 12px; padding: 0 6px; }
+}
+@media (max-width: 560px) {
+  .nav { gap: 12px; }
+  .chooser label { width: 100%; }
+  .chooser select { flex: 1; }
+  .btn { padding: 8px 12px; }
+  .box { padding: 18px; }
+  .showcase .btn { flex: 1 1 auto; justify-content: center; }
+  .box .actions { gap: 8px; }
+}

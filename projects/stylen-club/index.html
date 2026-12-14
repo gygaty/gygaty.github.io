@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stylen Club — Independent Product Development | Gabrielly Balão</title>
+  <meta name="description" content="How Gabrielly Balão built a fashion discovery catalogue with scheduled imports, Cloudflare D1 and human review. Try a fictional listing in your browser.">
+  <meta property="og:title" content="Stylen Club — Independent Product Development">
+  <meta property="og:description" content="Follow a resale listing from a seller’s description to a searchable catalogue.">
+  <meta property="og:image" content="https://gygaty.github.io/assets/img/stylen-club.webp">
+  <meta property="og:image:alt" content="The Stylen Club discovery homepage">
+  <meta property="og:url" content="https://gygaty.github.io/projects/stylen-club/">
+  <link rel="canonical" href="https://gygaty.github.io/projects/stylen-club/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css?v=product-1">
+  <link rel="stylesheet" href="case.css">
+  <script src="catalogue.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="wordmark" href="../../#work">← Portfolio</a>
+      <nav class="nav" aria-label="Case study"><a href="#architecture">Architecture</a><a class="cv" href="#demo">Try it ↓</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="role"><b>Independent product development</b> · Founder &amp; Product Developer</p>
+      <div class="showcase">
+        <div>
+          <h1 id="title">Stylen Club<span>.</span></h1>
+          <p class="lead">I wanted to browse vintage, archive and pre-owned fashion without searching each resale store separately. I built one catalogue where shoppers can compare pieces and see who’s selling them.</p>
+          <div class="actions"><a class="btn solid" href="#demo">Review a listing ↓</a><a class="btn" href="https://stylenclub.com/">Visit Stylen Club <span class="diagonal" aria-hidden="true">→</span></a></div>
+        </div>
+        <figure>
+          <img src="../../assets/img/stylen-club.webp" width="1280" height="850" alt="Stylen Club’s English homepage with designer search, category navigation and an invitation to explore pre-owned pieces.">
+          <figcaption class="label">Public storefront, December 2026</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="flow-title">
+      <div class="sec-head">
+        <h2 id="flow-title">One search. <span>Many sellers.</span></h2>
+        <p>A shopper needs to compare price, condition and availability. I work backwards from those decisions to define the fields each integration needs to supply.</p>
+      </div>
+      <ol class="flow" aria-label="High-level catalogue data flow">
+        <li><small>01 / Sources</small><b>Resale stores</b>Product details, prices and seller references</li>
+        <li><small>02 / Ingestion</small><b>Scheduled jobs</b>Discover new listings and recheck known pieces</li>
+        <li><small>03 / Curation</small><b>Catalogue fields</b>Group by category and review ambiguous details</li>
+        <li><small>04 / Storage</small><b>Cloudflare D1</b>Store structured product records for lookup</li>
+        <li><small>05 / Discovery</small><b>Public site</b>Search and browse by category across stores</li>
+      </ol>
+      <p class="label">Conceptual data flow. Editorial review can also follow a recheck.</p>
+    </section>
+
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <div class="sec-head">
+        <h2 id="demo-title">Would you list it <span>under that brand?</span></h2>
+        <p>Try three fictional seller records. This exercise runs locally with simplified rules. It never reads or changes the live catalogue.</p>
+      </div>
+      <noscript>Enable JavaScript to try the listing exercise. A style comparison alone cannot establish a brand.</noscript>
+      <div id="exercise" hidden>
+        <div class="chooser">
+          <label for="sample">Sample listing</label>
+          <select id="sample">
+            <option value="ambiguous">01 · Style reference</option>
+            <option value="complete">02 · Named brand</option>
+            <option value="missing">03 · Missing price</option>
+          </select>
+          <button class="btn" id="reset" type="button">Reset</button>
+        </div>
+        <div class="duo">
+          <div class="box">
+            <h3>Seller input</h3>
+            <p class="mono" id="raw"></p>
+            <div class="actions"><button class="btn solid" type="button" id="run">Normalise &amp; validate →</button></div>
+          </div>
+          <div class="box" id="preview" tabindex="-1" role="region" aria-labelledby="preview-title">
+            <h3 id="preview-title">Catalogue preview</h3>
+            <div role="status" aria-atomic="true">
+              <p id="result"></p>
+              <dl id="fields"></dl>
+            </div>
+            <div class="actions" id="review" hidden>
+              <button type="button" class="btn" id="remove">Keep brand unknown</button>
+              <button type="button" class="btn" id="hold">Hold for evidence</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="owner">
+      <div class="sec-head">
+        <h2 id="owner">What I own <span>after launch.</span></h2>
+        <p>I set priorities, choose how to implement each change, test it and deploy it. The work continues when a retailer changes a listing or an import fails.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Decide which details shoppers can trust</h3><p>“In the style of” tells me what a seller thinks a piece looks like. Treating that phrase as a brand would put the item in the wrong search results. I review unclear attributions and keep editorial judgement separate from authentication.</p></div></li>
+        <li><span class="n">02</span><div><h3>Keep the catalogue useful during failures</h3><p>Discovery and availability checks run separately. I use run reports to see what changed, what failed and what still needs checking. A failed request leaves the previous record intact. The last check date matters because a failed refresh tells me nothing about whether a piece sold.</p></div></li>
+        <li><span class="n">03</span><div><h3>Use AI during development</h3><p>I use coding agents to explore implementation options, draft changes and debug integrations. I review the code and test what shoppers see. Scheduled imports run as automation. I keep decisions about uncertain pieces with a person.</p></div></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="footer wrap"><a href="../../#work">← All projects</a><a href="../../#automation">How I use AI</a><a href="https://stylenclub.com/">Visit Stylen Club <span class="diagonal" aria-hidden="true">→</span></a></footer>
+</body>
+</html>

@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#1a0f1f">
 <title>Day One — Gabrielly Balão</title>
 <meta name="description" content="Walk into Gabrielly Balão's office on her first day on your team, rebuilt in 3D, and explore her CRM and marketing operations portfolio: binder, projector, flip chart and more.">
+<link rel="canonical" href="https://gygaty.github.io/office/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -35,12 +36,13 @@ a{color:inherit}
 #intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:
   radial-gradient(120% 80% at 70% 110%,rgba(255,61,127,.55),transparent 60%),
   radial-gradient(90% 70% at 10% 0%,rgba(18,50,74,.95),transparent 70%),
-  linear-gradient(180deg,#1b0f24 0%,#3a1438 45%,#ff7a59 100%);overflow:hidden;transition:opacity .7s,visibility .7s}
+  linear-gradient(180deg,#1b0f24 0%,#3a1438 45%,#ff7a59 100%);overflow:auto;transition:opacity .7s,visibility .7s}
 #intro.gone{opacity:0;visibility:hidden}
 #intro svg.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.95}
 .poster{position:relative;display:grid;gap:18px;justify-items:start;max-width:880px;width:100%}
 .poster .kick{font:15px var(--sans);letter-spacing:.02em;background:var(--ink);color:var(--dark);padding:4px 10px;transform:rotate(-2deg)}
 .poster h1{font:400 clamp(54px,11vw,138px)/.86 var(--disp);margin:0;text-transform:uppercase;transform:skewY(-4deg);color:var(--ink);text-shadow:0 4px 0 #000,0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:640px){.poster h1{line-height:1.05}.poster .acts{gap:18px}.poster{gap:22px}}
 .poster h1 span{display:block;color:var(--amber);-webkit-text-stroke:2px #000}
 .poster p{max-width:560px;font-size:clamp(16px,2vw,19px);margin:6px 0 0;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .poster .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
@@ -262,11 +264,11 @@ a{color:inherit}
     <h3>The awards shelf</h3>
     <p class="sub">Results, as reported. Every plaque comes with its context.</p>
     <div class="plaques">
-      <div class="plq"><b>8+ yrs</b><span>CRM and lifecycle</span><small>Tech, e-commerce, luxury resale, travel</small></div>
+      <div class="plq"><b>8+ yrs</b><span>Marketing and CRM</span><small>Tech, e-commerce, luxury resale, travel</small></div>
       <div class="plq"><b>900K+</b><span>email + SMS sends a month</span><small>Rebag, New York</small></div>
       <div class="plq"><b>+39%</b><span>BFCM orders year over year</span><small>Rebag, with +10% revenue</small></div>
       <div class="plq"><b>~97%</b><span>deliverability</span><small>Rebag, list health and sender reputation</small></div>
-      <div class="plq"><b>~10 min</b><span>weekly data prep, from 3–4 h</span><small>Royal Caribbean Group, Office Scripts</small></div>
+      <div class="plq"><b>~5 min</b><span>weekly data prep, from 3 h</span><small>Royal Caribbean Group, Office Scripts</small></div>
       <div class="plq"><b>29,325</b><span>of 29,325 rows matched</span><small>One reported test of that workflow</small></div>
     </div>
     <p class="src">Figures from my CV and project reports; timings approximate.</p>
@@ -320,7 +322,7 @@ a{color:inherit}
     <button class="x" data-close aria-label="Close" style="color:#fff">✕</button>
     <h3>Résumé, typed fresh</h3>
     <pre id="typed"></pre>
-    <div class="acts"><a class="dark" href="../assets/Gabrielly_Balao_CV.pdf">Download the CV (PDF)</a><button class="line" id="skipType">Skip typing</button></div>
+    <div class="acts"><a class="dark" href="../assets/Gabrielly_Balao_CV.pdf">CRM CV (PDF)</a><button class="line" id="skipType">Skip typing</button></div>
   </article>
 
 <style>
@@ -342,7 +344,8 @@ a{color:inherit}
       <a class="dark" href="mailto:gabr.oliveira@icloud.com">gabr.oliveira@icloud.com</a>
       <button class="line" id="copyMail">Copy email</button>
       <a class="line" href="https://www.linkedin.com/in/gabrielly-balao">LinkedIn ↗</a>
-      <a class="line" href="../assets/Gabrielly_Balao_CV.pdf">CV (PDF)</a>
+      <a class="line" download href="../assets/Gabrielly_Balao_CV.pdf">CRM CV (PDF)</a>
+      <a class="line" download href="../assets/Gabrielly_Balao_Automation.pdf">Automation CV (PDF)</a>
       <span id="copied" role="status"></span>
     </div>
   </article>
@@ -358,6 +361,6 @@ a{color:inherit}
 <div id="nogl"><div><h2>The office needs 3D graphics</h2><p>Your browser couldn't start WebGL. You can still open every part of the portfolio from the objectives list, or read the classic site.</p><a class="ghost" href="../" style="transform:none">View the classic site</a></div></div>
 
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
-<script type="module" src="office.js?v=day-one-1"></script>
+<script type="module" src="office.js?v=day-one-2"></script>
 </body>
 </html>

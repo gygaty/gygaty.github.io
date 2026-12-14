@@ -1,4 +1,4 @@
-import { mountMission } from "./mission.js";
+import { mountMission } from "./mission.js?v=2";
 import * as THREE from "three";
 import { OrbitControls } from "../assets/vendor/three/OrbitControls.js";
 import { EffectComposer } from "../assets/vendor/three/postprocessing/EffectComposer.js";
@@ -133,7 +133,7 @@ function setSendCopy(){
   $("sendEyebrow").textContent = sent ? "MISSION COMPLETE · SIMULATED LAUNCH" : "CRM & MARKETING OPERATIONS";
   $("sendBig").innerHTML = sent ? "Ready. Checked. Launched.<br><span>Now, the real impact.</span>" : "Strategy to send.<br><span>I connect the pieces.</span>";
   $("sendStats").hidden = !sent;
-  $("sendStory").textContent = sent ? "You chose an eligible audience, made the message relevant, and fixed the proof. That’s a small part of how I connect strategy, development and QA. Here’s the work behind the mission." : "I bring strategy, hands-on CRM development and reliable operations together. Eight years across tech, e-commerce, luxury resale and travel, working with teams in Brazil and the US.";
+  $("sendStory").textContent = sent ? "You chose an eligible audience, made the message relevant, and fixed the proof. That’s a small part of how I connect strategy, development and QA. Here’s the work behind the mission." : "I bring strategy, hands-on CRM development and reliable operations together. Over eight years across tech, e-commerce, luxury resale and travel, working with teams in Brazil and the US.";
 }
 function setBackgroundInert(value) {
   ["hudL", "hudR", "hint", "labels", "c"].forEach(id => $(id).inert = value);
@@ -206,7 +206,7 @@ const DRAW = {
     g.fillStyle = "#6f6f6f"; g.font = `24px ${MONO}`; g.fillText("HI, I'M", 330, 130);
     g.fillStyle = "#ededed"; g.font = `500 60px ${SANS}`; g.fillText("Gabrielly", 326, 196); g.fillText("Balão", 326, 258);
     g.fillStyle = "#a1a1a1"; g.font = `28px ${SANS}`; g.fillText("CRM & Marketing Operations", 330, 314);
-    g.font = `24px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("8+ YEARS IN CRM · SALESFORCE MARKETING CLOUD", 40, 420); g.fillText("CURITIBA, BRAZIL · REMOTE", 40, 460); },
+    g.font = `24px ${MONO}`; g.fillStyle = "#6f6f6f"; g.fillText("8+ YEARS · MARKETING AND CRM OPERATIONS", 40, 420); g.fillText("CURITIBA, BRAZIL · REMOTE", 40, 460); },
 
   build(g, w, h){
     frame(g, w, h, "LAUNCH NIGHT", sent ? "✓ MISSION COMPLETE" : "PLAY THE MISSION", sent ? GO : null);

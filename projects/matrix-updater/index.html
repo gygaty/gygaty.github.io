@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matrix Updater Demo</title>
+<title>Matrix Updater | Excel workflow automation | Gabrielly Balão</title>
 <meta name="description" content="Interactive recreation of an Excel + Office Scripts workflow that aggregates, merges, checks and validates the data behind weekly promotional campaigns. Fictional data.">
+<link rel="canonical" href="https://gygaty.github.io/projects/matrix-updater/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>
 /* VOICE work: an engineering demo, exact and quiet, in the portfolio's own black/white/grey identity
@@ -13,7 +14,7 @@
    COLOUR #090909 ground, #ededed ink, greys; inverted white cells mark problems (no extra hues)
    TYPE Helvetica Neue stack (as the portfolio), monospace for code and cells
    LAYOUT laptop: pipeline left, sheet right, log and QA under; phone: title, controls, sheet, pipeline */
-:root{--bg:#090909;--panel:#131313;--ink:#ededed;--mute:#a1a1a1;--dim:#6f6f6f;--line:#2d2d2d;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
+:root{--bg:#090909;--panel:#131313;--ink:#ededed;--mute:#a1a1a1;--dim:#949494;--line:#2d2d2d;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip}
@@ -45,11 +46,11 @@ button{font:inherit;color:inherit}
   <header class="intro">
     <div>
       <h1>Matrix Updater.<br><span>Four scripts, one checked data set.</span></h1>
-      <p>A recreation of the Excel + Office Scripts workflow I built for a teammate who prepares the data behind our weekly promotional campaigns. Press <b>Run scripts</b> to aggregate the category worksheets, merge them, check completeness and validate. Then press <b>Add a new category</b> to replay what happened after launch, or <b>Break the data</b> to watch validation catch planted errors.</p>
+      <p>I built a weekly campaign workflow in Excel with TypeScript Office Scripts. Claude helped me write the code. Fixed rules process each row. <a href="#case">Read the case study ↓</a></p><p>Press <b>Run scripts</b> to aggregate the category worksheets, merge them, check completeness and validate. Then press <b>Add a new category</b> to replay what happened after launch, or <b>Break the data</b> to watch validation catch planted errors.</p>
     </div>
     <div class="kpi">
-      <div><b>3–4 h</b><small>manual, each week</small></div>
-      <div><b>~10 min</b><small>with the scripts</small></div>
+      <div><b>~3 h</b><small>manual, each week</small></div>
+      <div><b>~5 min</b><small>with the scripts</small></div>
       <div><b id="kDemo">—</b><small>this demo run</small></div>
     </div>
   </header>
@@ -102,7 +103,7 @@ button{font:inherit;color:inherit}
 <style>
 .sheetbox{border:1px solid var(--line);background:var(--panel)}
 .tabs{display:flex;border-bottom:1px solid var(--line);font-size:12.5px;overflow-x:auto}
-.tabs span{padding:9px 14px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tabs span{flex:none;padding:9px 14px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .tabs span.on{color:var(--ink);background:var(--bg)}
 .tabs span.new{color:var(--bg);background:var(--ink)}
 .sheet{max-height:520px;overflow:auto}
@@ -123,8 +124,8 @@ tr.hit td{outline:1px solid var(--ink);outline-offset:-1px}
 </style>
     <section aria-label="Workbook">
       <div class="sheetbox">
-        <div class="tabs" id="tabs"></div>
-        <div class="sheet" id="sheet"></div>
+        <div class="tabs" id="tabs" tabindex="0" role="group" aria-label="Worksheets"></div>
+        <div class="sheet" id="sheet" tabindex="0" role="region" aria-label="Campaign rows"></div>
       </div>
     </section>
   </div>
@@ -152,21 +153,24 @@ tr.hit td{outline:1px solid var(--ink);outline-offset:-1px}
 @media(max-width:760px){.under{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap under">
-  <section class="panel"><h2>Run log</h2><pre class="log" id="log"></pre></section>
+  <section class="panel"><h2>Run log</h2><pre class="log" id="log" role="log"></pre></section>
   <section class="panel"><h2>Completeness and QA</h2><div id="qa"><p class="empty">The completeness report appears after script 3, validation after script 4.</p></div></section>
 </div>
 
 <style>
-.notes{border-top:1px solid var(--line);padding-top:40px;padding-bottom:60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.notes{scroll-margin-top:170px;border-top:1px solid var(--line);padding-top:40px;padding-bottom:60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .notes h2{font-size:18px;font-weight:600;margin:0 0 8px}
 .notes p{color:var(--mute);margin:0;font-size:14.5px}
 @media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap notes">
-  <div><h2>What I built</h2><p>Four TypeScript Office Scripts, built with Claude as a development partner, for the teammate who prepares the data extension behind our weekly promotional campaigns: aggregation, rule-based merging, completeness reporting and final validation. I kept it inside Excel to avoid adoption friction and wrote a step-by-step README.</p></div>
-  <div><h2>How I tested it</h2><p>I compared the output cell by cell with data prepared by hand. In one reported test, 29,325 of 29,325 rows matched. The completeness report and validation flag anything the scripts can't resolve, so a person reviews it before it reaches a send.</p></div>
-  <div><h2>What changed after launch</h2><p>A promotion introduced a product category the scripts didn't support. My teammate noticed the missing worksheet, merged it by hand and told me on Teams. I added an on-demand script for new categories without touching the standard flow, and updated the README. The process went from 3–4 hours to about ten minutes.</p></div>
-</div>
+<section class="wrap notes" id="case" aria-label="Matrix Updater case study">
+  <div><h2>The weekly bottleneck</h2><p>Each promotion arrived across category worksheets. My teammate had to combine them by hand, apply the offer rules and check the final matrix before it could feed a campaign. That took about three hours a week.</p></div>
+  <div><h2>Mapping the handoff</h2><p>I worked backwards from the fields the campaign needed. Which sheets supplied them? Which values followed a lookup rule? Which gaps needed a person? I kept the solution in Excel so my teammate could use the same workbook.</p></div>
+  <div><h2>Four scripts, two outcomes</h2><p>The scripts aggregate worksheets, merge values by rule, report missing data and validate the result. In this demo, a known category and segment can supply a missing offer code. An unknown segment needs review. Only checked rows go into the upload-ready set.</p></div>
+  <div><h2>How I checked the result</h2><p>I compared the output cell by cell with matrices prepared by hand. In one validation test, <strong>29,325 of 29,325 rows matched</strong>. A future promotion can introduce a new exception, so the completeness and validation checks still run every time.</p></div>
+  <div><h2>What changed for the team</h2><p>Weekly preparation now takes about five minutes. My teammate can focus on flagged rows instead of rebuilding the whole matrix. Try “Break the data”, run the scripts and select a flagged row to locate the problem.</p></div>
+  <div><h2>The category I missed</h2><p>A new promotion introduced a worksheet outside the original list. My teammate merged it manually and flagged the gap on Teams. I added an on-demand category script, kept the four weekly steps intact and updated the README.</p></div>
+</section>
 
 <script>
 {
@@ -379,7 +383,7 @@ async function runAll(append){
   clearInterval(tick);
   const secs = ((performance.now()-t0)/1000).toFixed(1); $("clk").textContent = secs + " s"; $("kDemo").textContent = secs + " s";
   log([`✓ Done in ${secs}s on ${S.rows.length} fictional rows`]);
-  lock(false); renderPipe(-1); $("run").textContent = "Run again";
+  lock(false); $("add").disabled = EXTRA.length > 0; renderPipe(-1); $("run").textContent = "Run again";
 }
 
 async function runOnDemand(){
@@ -388,7 +392,7 @@ async function runOnDemand(){
   CATS[NEWCAT[0]] = NEWCAT[1]; await wait(700); lock(false); runAll(true);
 }
 
-function reset(){ BASE = makeRows(); EXTRA = []; CATS = {...BASECATS}; fresh();
+function reset(){ $("kDemo").textContent = "—"; BASE = makeRows(); EXTRA = []; CATS = {...BASECATS}; fresh();
   renderPipe(-1); renderSheet(); renderQA(); $("run").textContent = "Run scripts"; $("clk").textContent = "0.0 s"; $("add").disabled = false;
   note("Raw category worksheets loaded: messy dates, casing, blanks and 5 planted errors. Press Run scripts."); }
 

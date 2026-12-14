@@ -8,7 +8,7 @@ export function mountMission(root, { onProgress, onLaunch, onSound }) {
   const evidence = [
     ['Strategy that starts with the customer.', 'I build segments from purchase behaviour, engagement and lifecycle stage. At Rebag, I owned email and SMS operations at 900K+ sends a month.', 'SQL · segmentation · lifecycle strategy'],
     ['One build. Relevant to each customer.', 'At Royal Caribbean Group, I translate business rules into personalized SFMC emails with AMPscript, SQL and data extensions. This is a simplified example of that logic.', 'AMPscript · Salesforce Marketing Cloud · HTML/CSS'],
-    ['The launch is only as good as the checks.', 'I own end-to-end QA and per-segment Litmus proofs. I also built a weekly data-prep workflow that brought approximately 3–4 hours down to about 10 minutes.', 'Litmus · Office Scripts · TypeScript · automation'],
+    ['The launch is only as good as the checks.', 'I own end-to-end QA and per-segment Litmus proofs. I also built a weekly data-prep workflow that brought approximately 3 hours down to about 5 minutes.', 'Litmus · Office Scripts · TypeScript · automation'],
   ];
   function announce(text, ok = false) { feedback = text; positive = ok; onSound(ok); }
   const completed = () => state.completed.includes(['audience', 'personal', 'qa'][state.step]);

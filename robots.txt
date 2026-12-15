@@ -1,4 +1,12 @@
+# Keep HTML crawlable so search engines can see the noindex meta tag.
 User-agent: *
-Allow: /
+Disallow: /assets/*.pdf
+Disallow: /assets/img/
+Disallow: /README.md
+Disallow: /projects/*/README.md
 
-Sitemap: https://gygaty.github.io/sitemap.xml
+# Opt out of discovery by dedicated AI search crawlers.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Disallow: /

@@ -2,7 +2,7 @@
 
 An interactive recreation of a personalised pre-cruise flash-sale email that I build and QA in Salesforce Marketing Cloud. It works like a testing proof: pick a subscriber and the email renders again with that person's data, the same way AMPscript personalises it when it is sent.
 
-**Live demo:** https://gygaty.github.io/projects/dynamic-email-proof/
+Open `/projects/dynamic-email-proof/` on the preview server.
 
 > The brand (Lumara Cruises), the passengers and the offers are fictional. The structure and the personalisation logic follow the production work.
 

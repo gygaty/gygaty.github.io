@@ -17,7 +17,7 @@ The email is **D29 · Cyber Week flash sale** for Lumara Cruises, the same ficti
 
 ## Two ways to view it
 
-- **Watch it (about 1 minute):** the simulation plays by itself, step by step, with a caption explaining each one. Pause, go back or skip with the buttons or the arrow keys and space. There's also a full-screen button for screen sharing. Link straight to it with `?play`: https://gygaty.github.io/projects/qa-to-launch/?play
+- **Watch it (about 1 minute):** the simulation plays by itself, step by step, with a caption explaining each one. Pause, go back or skip with the buttons or the arrow keys and space. There's also a full-screen button for screen sharing. Open `/projects/qa-to-launch/?play` to start playback directly.
 - **Click through it yourself:** run each step and fix each issue yourself.
 
 ## How it's built

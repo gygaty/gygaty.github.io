@@ -1,10 +1,10 @@
-# Gabrielly Balão — Professional Portfolio
+# CRM and automation portfolio
 
-English-language portfolio for Gabrielly de Oliveira Balão, CRM & Marketing Operations: Salesforce Marketing Cloud, lifecycle email and journeys, AI-assisted automation and independent product development. Built to show work that hiring teams can open and try.
+An interactive portfolio covering Salesforce Marketing Cloud, lifecycle email, AI-assisted automation and independent product development.
 
-Live site: https://gygaty.github.io/
+## Search visibility
 
-Source repository: https://github.com/gygaty/gygaty.github.io
+Every HTML page includes a robots meta tag requesting exclusion from search results. Keep HTML crawlable so search engines can read the tag when revisiting existing URLs. The site publishes no sitemap. The robots file restricts crawling of PDFs and images. Direct links remain public and crawlers may ignore these requests.
 
 ## Preview
 
@@ -18,7 +18,7 @@ Visit http://127.0.0.1:8000. No build, package installation or third-party servi
 
 ## Launch night
 
-Visit `/launch/` for the interactive 3D résumé. Visitors can browse the portfolio, download the CV or contact Gabrielly without playing. The optional mission asks them to choose an eligible audience, personalize an email and fix three QA issues. Each completed decision reveals related career evidence; browsing alone never advances the mission.
+Visit `/launch/` for the interactive 3D résumé. Visitors can browse the portfolio, download the CV or contact the portfolio owner without playing. The optional mission asks them to choose an eligible audience, personalize an email and fix three QA issues. Each completed decision reveals related career evidence; browsing alone never advances the mission.
 
 `/launch/?view=2d` runs the same content and mission without rendering the room. WebGL failures also fall back to 2D. Reduced-motion preferences shorten transitions and skip the launch animation. Progress lasts for the current page session and resets on refresh.
 
@@ -43,8 +43,7 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 
 - `index.html`: English copy, case studies, contact information and page metadata.
 - `assets/style.css`: Responsive design, reduced-motion support and print layout.
-- `assets/Gabrielly_Balao_CV.pdf`: CRM and lifecycle CV at the original public URL.
-- `assets/Gabrielly_Balao_Automation.pdf`: Company-neutral automation and product engineering CV.
+- `assets/*.pdf` contains both CVs. Keep the existing filenames to preserve shared download links.
 - `projects/qa-to-launch/`: Interactive QA and release walkthrough.
 - `projects/stylen-club/`: Independent product case, public storefront capture and local catalogue exercise. The simplified rules operate only on three fictional records. The demo has no connection to Stylen Club’s Cloudflare D1 catalogue database.
 - `assets/site.js`: Copy-email feedback and expansion of case details for printing.
@@ -58,10 +57,10 @@ No analytics, cookies, form submissions, tracking pixels, embedded services, ext
 
 ## Evidence boundaries
 
-Gabrielly estimates that the creative updater saves about three hours per campaign, including corrections. She used it on live campaigns and completed final testing during Black Friday and Cyber Monday 2026 after about two months of development. Team rollout is planned for January 2027. The public demo was built independently with fictional artwork and campaign data.
+The portfolio owner estimates that the creative updater saves about three hours per campaign, including corrections. She used it on live campaigns and completed final testing during Black Friday and Cyber Monday 2026 after about two months of development. Team rollout is planned for January 2027. The public demo was built independently with fictional artwork and campaign data.
 
 Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. Four TypeScript Office Scripts developed with AI assistance reduced weekly Matrix preparation from 3–4 hours to about 10 minutes. In one reported comparison with manually prepared matrices, 29,325 of 29,325 rows matched. The browser timer measures only the fictional demo run. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
 
 ## Ownership
 
-Portfolio content and design are prepared for Gabrielly de Oliveira Balão. Company names identify professional experience; no company affiliation, endorsement or ownership of internal company materials is implied.
+Portfolio content and design were prepared for the repository owner. Company names identify professional experience; no company affiliation, endorsement or ownership of internal company materials is implied.

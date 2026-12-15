@@ -51,11 +51,14 @@ Permanent dark theme (no switch), entirely sans-serif, and strictly black, white
 - `assets/favicon.svg`: Original typographic favicon.
 - `projects/dynamic-email-proof/`: Interactive recreation of a personalised SFMC flash-sale email (fictional brand, passengers and offers).
 - `office/`: "The Pitch", an interactive 3D version of the portfolio: a 1960s Madison Avenue corner office at sunset where the binder, projector, flip chart, awards shelf, bar cart, typewriter and phone open each section. Built with three.js (vendored in `assets/vendor/three/`, MIT) and vendored fonts in `assets/fonts/` (Anton, Special Elite, Permanent Marker; licences included). Falls back to a message and the classic site without WebGL.
+- `projects/creative-automation/` contains the fictional Wayline editor. Manual settings and simulated AI prefill use the same local code generator. The preview models the output in JavaScript. No Salesforce, design service, AI or messaging account is connected. Run `node --test projects/creative-automation/model.test.mjs` to check the example rules.
 - `projects/matrix-updater/`: Interactive recreation of the Office Scripts workflow (four standard scripts plus an on-demand one for new categories) that prepares and validates weekly campaign data (fictional data, simplified logic).
 
-No analytics, cookies, forms, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.
+No analytics, cookies, form submissions, tracking pixels, embedded services, external fonts or confidential project assets are included. Public email and phone details were supplied and approved by the portfolio owner.
 
 ## Evidence boundaries
+
+Gabrielly estimates that the creative updater saves about three hours per campaign, including corrections. She used it on live campaigns and completed final testing during Black Friday and Cyber Monday 2026 after about two months of development. Team rollout is planned for January 2027. The public demo was built independently with fictional artwork and campaign data.
 
 Case content comes from the owner's CV and supplied project descriptions. Rebag figures (900K+ monthly sends, +39% BFCM orders and +10% revenue year over year, ~97% deliverability) are as reported in the CV. Four TypeScript Office Scripts developed with AI assistance reduced weekly Matrix preparation from 3–4 hours to about 10 minutes. In one reported comparison with manually prepared matrices, 29,325 of 29,325 rows matched. The browser timer measures only the fictional demo run. There is no derived revenue, conversion, annual-hours-saved or guaranteed accuracy claim. The dynamic email proof and the Matrix Updater are recreations with fictional brands and sample data; they reproduce no company template, assets, code or customer data.
 

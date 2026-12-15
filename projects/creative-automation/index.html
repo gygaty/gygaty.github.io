@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash Sale Creative Automation — Gabrielly Balão</title>
+<meta name="description" content="Configure a fictional travel campaign, preview responsive creative and generate sample AMPscript. A case study in email automation by Gabrielly Balão.">
+<link rel="canonical" href="https://gygaty.github.io/projects/creative-automation/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Project"><a class="back" href="../../#work">← <span>Gabrielly Balão</span></a><a href="#demo">Demo</a><a href="#workflow">Workflow</a><a href="#case">Case study</a></nav></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="kicker">CRM engineering &nbsp; / &nbsp; Salesforce Marketing Cloud</div>
+      <h1>Flash Sale Creative Automation</h1>
+      <p>I built a browser tool that turns a design brief into AMPscript for a reusable email template. Try it with a fictional travel campaign below.</p>
+    </div>
+    <aside><strong>~3 hours</strong>estimated time I save per campaign</aside>
+  </section>
+  <noscript>Enable JavaScript to run the interactive example. The case study is available below.</noscript>
+  <section id="demo" aria-label="Creative editor">
+    <div class="config">
+      <div class="bar"><h2>Campaign settings</h2><button id="jump">Preview ↓</button><button id="reset" title="Reset the entire demo">↺ &nbsp;Reset</button></div>
+      <div class="inputs">
+        <div class="switch" id="modes" role="group" aria-label="Configuration method">
+          <button data-mode="manual" aria-pressed="true">Manual</button>
+          <button data-mode="assisted" aria-pressed="false">✧ &nbsp;AI-assisted</button>
+        </div>
+        <div id="assist" hidden>
+          <label>Design brief<select id="brief"><option>Alpine weekend</option><option>Coastal escape</option></select></label>
+          <div class="briefCard"><img src="peaks.svg" id="swatch" alt=""><div><b>Wayline / March 2027</b><p id="briefText"></p></div></div>
+          <button class="outline" id="apply">Apply brief to all four sends</button>
+          <small>Simulated prefill using local examples. You can edit the result before generating code.</small>
+        </div>
+        <div class="row">
+          <label>Send<select id="drop"></select></label>
+          <label>Send date<input id="date" type="date" required min="2020-01-01" max="2099-12-31"></label>
+        </div>
+        <label>Headline<input id="title" required maxlength="36" autocomplete="off"></label>
+        <div class="row">
+          <label>Discount (%)<input id="discount" type="number" min="1" max="90" required></label>
+          <label>Type size<select id="size"><option>Compact</option><option>Large</option></select></label>
+        </div>
+        <div>
+          <span class="label">Hero artwork</span>
+          <div id="art" role="group" aria-label="Hero artwork">
+            <button data-art="peaks"><img src="peaks.svg" alt="">Alpine</button>
+            <button data-art="coast"><img src="coast.svg" alt="">Coastal</button>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="clock">Show countdown for this send</label>
+        <details>
+          <summary>Regional variation</summary>
+          <label>Island region artwork<select id="island"><option value="">Use main artwork</option><option value="coast">Coastal</option><option value="peaks">Alpine</option></select></label>
+          <small>Choose Island in the preview to test this override.</small>
+        </details>
+        <div id="error" role="alert" hidden></div>
+        <button class="primary" id="generate">Generate AMPscript <span>→</span></button>
+      </div>
+    </div>
+    <div class="output" id="output">
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="Output view">
+          <button aria-pressed="true" id="previewBtn">Live preview</button>
+          <button aria-pressed="false" id="codeBtn">&lt;/&gt; &nbsp;AMPscript</button>
+        </div>
+        <div class="switch devices" id="devices" role="group" aria-label="Device">
+          <button aria-label="Desktop" title="Desktop" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M6 21h12"/></svg></button>
+          <button aria-label="Mobile" title="Mobile" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></button>
+        </div>
+        <button hidden id="copy">Copy code</button>
+      </div>
+      <div id="preview">
+        <div class="selectors">
+          <label>Region<select id="region"><option>Mainland</option><option>Island</option></select></label>
+          <label>Guest<select id="guest"><option>New guest</option><option>Already booked</option></select></label>
+        </div>
+        <div class="stage">
+          <div id="mail">
+            <div class="mast"><b><i></i>Wayline</b><span id="stamp"></span></div>
+            <div id="poster">
+              <img id="scenery" src="peaks.svg" alt="">
+              <div id="message">
+                <div id="eyebrow"></div>
+                <strong id="offer"></strong>
+                <div id="headline"></div>
+                <span id="cta"></span>
+              </div>
+            </div>
+            <div id="timer" hidden>Offer ends in &nbsp; <b>06 : 42 : 18</b></div>
+            <div class="mailfoot">WAYLINE TRAVEL &nbsp; · &nbsp; FICTIONAL EMAIL</div>
+          </div>
+        </div>
+        <p class="caption" id="logic" aria-live="polite"></p>
+      </div>
+      <div id="codeView" hidden>
+        <p class="caption">Sample AMPscript for this send. The template supplies the guest attributes and renders these values. This demo never connects to Salesforce.</p>
+        <pre tabindex="0" aria-label="Generated AMPscript"><code id="code"></code></pre>
+      </div>
+    </div>
+  </section>
+  <div class="under"><a id="edit" href="#demo">↑ Edit settings</a><span>Local simulation · Fictional data · No emails sent</span><span id="status" role="status"></span></div>
+  <section class="section" id="workflow">
+    <div class="kicker">Connected workflow</div>
+    <h2>From design to proof</h2>
+    <p>I can use the generator offline or let Claude prepare the inputs and run the same tool. Select a step to see where the work changes hands.</p>
+    <div id="steps" role="group" aria-label="Workflow steps"></div>
+    <div class="stepinfo"><div><h3 id="stepTitle"></h3><p id="stepBody" aria-live="polite"></p></div><button class="outline" id="next">Next step →</button></div>
+  </section>
+  <section class="section" id="case">
+    <div class="kicker">Case study &nbsp; / &nbsp; December 2026</div>
+    <h2>One template, many sends</h2>
+    <div class="notes">
+      <article><h3>What I built</h3><p>Over about two months, I designed and built the updater with Claude. I moved recurring creative changes into a form so I could generate a block of AMPscript for each send and reuse the master template.</p></article>
+      <article><h3>What changed</h3><p>I estimate I save about three hours per campaign across setup and corrections. When I spot a mistake, I can fix the settings and regenerate the code. I still review the proofs before release.</p></article>
+      <article><h3>Team readiness</h3><p>I use the tool on live campaigns. It passed final testing during Black Friday and Cyber Monday 2026, when creative changed frequently. The first team version is ready, with rollout planned for January 2027.</p></article>
+    </div>
+  </section>
+  <footer><a href="../dynamic-email-proof/">Try the dynamic email →</a><a href="../qa-to-launch/">Explore QA to launch →</a><a href="../../#work">All projects ↑</a></footer>
+</main>
+</body>
+</html>

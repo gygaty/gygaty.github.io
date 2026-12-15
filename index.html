@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gygaty.github.io/">
   <meta property="og:title" content="Gabrielly Balão — CRM & Lifecycle Engineering, AI Automation and Product Development">
-  <meta property="og:description" content="Try a personalised email, validate a campaign matrix or review a fashion listing with Gabrielly Balão.">
+  <meta property="og:description" content="Try a personalised email, generate AMPscript, validate a campaign matrix or review a fashion listing with Gabrielly Balão.">
   <meta property="og:image" content="https://gygaty.github.io/assets/img/gabrielly-balao.jpg">
   <meta property="og:image:alt" content="Portrait of Gabrielly Balão">
   <meta name="twitter:card" content="summary">
@@ -91,7 +91,7 @@ SET @obc = AttributeValue("REMAINING_OBC")
     <section id="work" class="section wrap" aria-labelledby="work-title">
       <div class="sec-head">
         <h2 id="work-title">Work you can try. <span>See the logic.</span></h2>
-        <p>Switch a subscriber, break a spreadsheet, test an email or review a listing. Each demo runs in your browser with fictional data.</p>
+        <p>Switch a subscriber, generate AMPscript, break a spreadsheet, test an email or review a listing. Each demo runs in your browser with fictional data.</p>
       </div>
       <div class="work-grid">
         <a class="wcard" href="projects/dynamic-email-proof/">
@@ -113,6 +113,20 @@ SET @obc = AttributeValue("REMAINING_OBC")
               <dt>Tested</dt><dd>Test sends per subscriber profile to Litmus, cardholder and non-cardholder, plus render checks before anything went live.</dd>
             </dl>
             <div class="tags"><span>AMPscript</span><span>Data Extensions</span><span>HTML/CSS</span><span>Litmus</span></div>
+          </div>
+        </a>
+        <a class="wcard" href="projects/creative-automation/">
+          <div class="shot" aria-hidden="true">
+            <img class="storefront" src="assets/img/wayline.png" alt="" width="577" height="455" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>Flash Sale Creative Automation <span class="diagonal" aria-hidden="true">→</span></h3>
+            <p>Turn a design brief into AMPscript. Configure four sends, switch between desktop and mobile and see how the email changes for a guest who has already booked.</p>
+            <dl>
+              <dt>Built</dt><dd>I designed and built a browser tool with Claude. I can enter settings myself or use Claude and Playwright to prepare the campaign from Figma.</dd>
+              <dt>Impact</dt><dd>I estimate I save three hours per campaign. The tool passed final testing during Black Friday and Cyber Monday 2026. Team rollout is planned for January 2027.</dd>
+            </dl>
+            <div class="tags"><span>JavaScript</span><span>AMPscript</span><span>Claude</span><span>Playwright</span></div>
           </div>
         </a>
         <a class="wcard" href="projects/matrix-updater/">
@@ -159,7 +173,7 @@ SET @obc = AttributeValue("REMAINING_OBC")
             <div class="tags"><span>Marketing Cloud</span><span>Litmus</span><span>QA</span><span>Release process</span></div>
           </div>
         </a>
-        <a class="wcard" href="projects/stylen-club/">
+        <a class="wcard wide" href="projects/stylen-club/">
           <div class="shot" aria-hidden="true">
             <img class="storefront" src="assets/img/stylen-club.webp" width="1280" height="850" alt="" loading="lazy">
           </div>
@@ -222,11 +236,12 @@ SET @obc = AttributeValue("REMAINING_OBC")
               <li>Develop CRM solutions in Salesforce Marketing Cloud for booked-guest engagement, flash sales, promotional journeys and pre-cruise communications.</li>
               <li>Turn business requirements into segmentation, eligibility logic, data extensions and personalised emails with AMPscript, SQL, HTML/CSS and Content Builder.</li>
               <li>Configure Journey Builder and Automation Studio; own end-to-end QA, Litmus testing, troubleshooting and deployment support.</li>
+              <li>Built a flash-sale creative generator with Claude that turns Figma settings into AMPscript. I use it on live campaigns and estimate it saves me three hours per campaign.</li>
               <li>Built four TypeScript Office Scripts with Claude to prepare and validate weekly promotion data in Excel. When a teammate flagged a missing category, I added an on-demand script and updated the guide.</li>
               <li>Work with Marketing, CRM, Data and engineering teams to resolve edge cases before release.</li>
             </ul>
           </div>
-          <div class="proof"><div><b>~10 min</b><span>weekly campaign data prep, down from 3–4 hours</span></div><a href="projects/matrix-updater/">Try the Matrix Updater <span class="diagonal" aria-hidden="true">→</span></a><a href="projects/dynamic-email-proof/">Try the dynamic email <span class="diagonal" aria-hidden="true">→</span></a><a href="projects/qa-to-launch/">See my QA process <span class="diagonal" aria-hidden="true">→</span></a></div>
+          <div class="proof"><div><b>~10 min</b><span>weekly campaign data prep, down from 3–4 hours</span></div><a href="projects/matrix-updater/">Try the Matrix Updater <span class="diagonal" aria-hidden="true">→</span></a><a href="projects/dynamic-email-proof/">Try the dynamic email <span class="diagonal" aria-hidden="true">→</span></a><a href="projects/creative-automation/">Try the creative generator <span class="diagonal" aria-hidden="true">→</span></a><a href="projects/qa-to-launch/">See my QA process <span class="diagonal" aria-hidden="true">→</span></a></div>
         </article>
         <article id="stylen">
           <div class="when"><b>Stylen Club</b>Independent project</div>
@@ -321,6 +336,7 @@ SET @obc = AttributeValue("REMAINING_OBC")
           <h3>How I choose what to automate</h3>
           <ul>
             <li><b>AI-assisted software engineering</b>I use Claude, ChatGPT and Codex to turn requirements into test cases, compare designs, draft and refactor code, investigate errors and document changes. I check the output against the original brief.</li>
+            <li><b>From design to code</b>For <a href="projects/creative-automation/">Flash Sale Creative Automation</a>, Claude reads a Figma brief and fills the settings. Playwright runs the same JavaScript generator I use by hand. I review the resulting email proofs before release.</li>
             <li><b>Workflow automation</b>For the <a href="projects/matrix-updater/">Matrix Updater</a>, I mapped the handoffs between worksheets and kept the workflow in Excel. Claude helped me write the scripts. The same inputs and rules drive each run.</li>
             <li><b>Microsoft Copilot agent for flash-sale QA · in development</b>I’m building an agent to help teammates repeat the same checks on each flash sale. My design starts with a narrow task. Give the model the brief and a proof, limit tool calls to the data it needs, then ask for a list of discrepancies with evidence. I’d test it against known failures and send missing or conflicting evidence to a reviewer.</li>
             <li><b>Reliability and human review</b>I use LLMs to compare data and check email rendering. I send proofs for each segment to Litmus. At <a href="projects/stylen-club/">Stylen Club</a>, I monitor imports and investigate failures. An uncertain brand goes to editorial review.</li>
@@ -331,7 +347,7 @@ SET @obc = AttributeValue("REMAINING_OBC")
           <div class="tools">
             <div><span>CRM &amp; lifecycle</span><span>Salesforce Marketing Cloud, Journey Builder, Automation Studio, Content Builder, Data Extensions, AMPscript, Klaviyo, HubSpot, Attentive and Simon Data. Segmentation, personalisation, loyalty and campaign QA.</span></div>
             <div><span>Development &amp; data</span><span>HTML/CSS, SQL, TypeScript in Office Scripts, Excel, Cloudflare D1 (Stylen Club catalogue), API integrations, Git and GitHub. Working proficiency in fullstack development, with practical knowledge of JavaScript, REST APIs, data modelling, normalisation and deployment.</span></div>
-            <div><span>AI &amp; automation</span><span>Claude, ChatGPT, Codex, Copilot and Zapier. I’m developing my skills in agentic workflows, LLM integration, tool calling, workflow orchestration, context management, structured outputs, guardrails and evaluation. I’m also learning Muse.</span></div>
+            <div><span>AI &amp; automation</span><span>Claude, ChatGPT, Codex, Copilot, Playwright and Zapier. I’m developing my skills in agentic workflows, LLM integration, tool calling, workflow orchestration, context management, structured outputs, guardrails and evaluation. I’m also learning Muse.</span></div>
             <div><span>QA &amp; analytics</span><span>Litmus, Jira, Looker, Rockerbox and Google Analytics 4. Regression checks, troubleshooting, monitoring, performance reporting and technical documentation.</span></div>
             <div><span>Languages</span><span>Portuguese (native), English (fluent), French (beginner)</span></div>
           </div>
